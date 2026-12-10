@@ -17,6 +17,11 @@ Genesis example with its original authored world, run report, agent briefs and
 making-of. It requires the newer SDK/world API documented there and is outside
 this repository's pinned legacy validator scope.
 
+[The Hollow of Feam](packages/spellkave-adventure-hollow-feam/README.md) is the
+2026-12-10 tool-only Pi Genesis adventure, with a curated retrospective and
+per-tool token measurements comparing it with The Last Bell. It has the same
+newer-format validation boundary.
+
 Use Node 24 and pnpm 11.13.1. The manifests and the asset paths can be checked
 offline with the grimoire Wasm validator. The compendium build projects
 committed TOML to JSON and puts the licence and credits beside the outputs.

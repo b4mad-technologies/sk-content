@@ -1,0 +1,1438 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[action_definitions]]
+action_id = "genesis/kindle"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Feed one live ember to the Hollow Light's cold lamp. Costs an ember; warms you to the bone; lights the coast for the fisher-folk."
+display_name = "Kindle the Beacon"
+on_failure = ""
+on_success = "genesis/kindle/success"
+required_capability = "genesis/tender"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/glean"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Sift the wreckers' ash bed for buried embers. A gamble: find a live coal, or let the cold ash bite."
+display_name = "Glean the Ash"
+on_failure = "genesis/glean/fail"
+on_success = "genesis/glean/success"
+required_capability = "genesis/forage"
+resolution_mode = "Stochastic"
+resolution_predicate_source = "d20 >= 13"
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/warm_hands"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Warm your hands at the old ash fire. Restores warmth."
+display_name = "Warm Hands at the Ash Fire"
+on_failure = ""
+on_success = "genesis/warm_hands/success"
+required_capability = "genesis/forage"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/ring_bell"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Ring the Tidal Bell in the Drowned Heart. The old sea answers; something down here will know your name."
+display_name = "Ring the Tidal Bell"
+on_failure = ""
+on_success = "genesis/ring_bell/success"
+required_capability = "genesis/walk"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/watch_the_light"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Stand at the lamp gallery and watch your light carry across the dark water. Offers only while the beacon burns."
+display_name = "Watch the Light From the Gallery"
+on_failure = ""
+on_success = "genesis/watch_the_light/success"
+required_capability = "genesis/walk"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/douse_lamp"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Smother the Hollow Light's flame. The beacon-kindled mark leaves you, the Kelp Throat opens again to a live ember — and the dark costs warmth. Relight simply by kindling again."
+display_name = "Douse the Lamp"
+on_failure = ""
+on_success = "genesis/douse_lamp/success"
+required_capability = "genesis/tender"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/call_out"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Raise a line over the surf — to the sea, the dark, or no one at all. Whatever you say is left hanging in the air where you stood, for a moment."
+display_name = "Call Out to the Dark Sea"
+on_failure = ""
+on_success = "genesis/call_out/success"
+required_capability = "genesis/voice"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/pickup"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Take up a loose item from the ground or an open container into your carriage."
+display_name = "Take Up the Shard"
+on_failure = ""
+on_success = "genesis/pickup/success"
+required_capability = "genesis/forage"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[actor_capabilities]]
+actor_entity_key = "genesis/hero"
+bundle_id = "genesis"
+capability_id = "genesis/walk"
+elevation_class = ""
+extent_kind_ref = ""
+extent_ref = ""
+source = "manifest"
+source_args_hash = ""
+
+[[actor_capabilities]]
+actor_entity_key = "genesis/hero"
+bundle_id = "genesis"
+capability_id = "genesis/tender"
+elevation_class = ""
+extent_kind_ref = ""
+extent_ref = ""
+source = "manifest"
+source_args_hash = ""
+
+[[actor_capabilities]]
+actor_entity_key = "genesis/hero"
+bundle_id = "genesis"
+capability_id = "genesis/forage"
+elevation_class = ""
+extent_kind_ref = ""
+extent_ref = ""
+source = "manifest"
+source_args_hash = ""
+
+[[actor_capabilities]]
+actor_entity_key = "genesis/hero"
+bundle_id = "genesis"
+capability_id = "genesis/voice"
+elevation_class = ""
+extent_kind_ref = ""
+extent_ref = ""
+source = "manifest"
+source_args_hash = ""
+
+[[actor_spatial_locations]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+place_node_id = "genesis/feam/shingle"
+selection_path = "manifest:genesis/hero"
+
+[[actors]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+name = "The Shore-Walker"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/walk"
+display_name = "Walk the Hollow"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/passable"
+outcome_template_id = "genesis/step/outcome"
+predicate_bool = true
+predicate_source = ""
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/step"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/tender"
+display_name = "Kindle the Beacon"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/flue"
+outcome_template_id = "genesis/kindle/outcome"
+predicate_bool = false
+predicate_source = 'actor.stat("genesis/embers") >= 1'
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/kindle/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/forage"
+display_name = "Glean the Ash"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/ashbed"
+outcome_template_id = "genesis/glean/outcome"
+predicate_bool = true
+predicate_source = ""
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/glean/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/forage"
+display_name = "Warm Hands at the Ash Fire"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/ashbed"
+outcome_template_id = "genesis/warm_hands/outcome"
+predicate_bool = true
+predicate_source = ""
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/warm_hands/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/walk"
+display_name = "Ring the Tidal Bell"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/bellniche"
+outcome_template_id = "genesis/ring_bell/outcome"
+predicate_bool = true
+predicate_source = ""
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/ring_bell/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/walk"
+display_name = "Watch the Light From the Gallery"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/flue"
+outcome_template_id = "genesis/watch_the_light/outcome"
+predicate_bool = false
+predicate_source = 'actor.status("genesis/beaconlit") == true'
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/watch_the_light/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = ""
+display_name = "Swim the Kelp Throat"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/passable"
+outcome_template_id = "genesis/swim/outcome"
+predicate_bool = false
+predicate_source = 'actor.stat("genesis/embers") >= 1 && actor.has_capability("genesis/lamplight") == false'
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/swim"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/tender"
+display_name = "Douse the Lamp"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/flue"
+outcome_template_id = "genesis/douse_lamp/outcome"
+predicate_bool = false
+predicate_source = 'actor.status("genesis/beaconlit") == true'
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/douse_lamp/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/voice"
+display_name = "Call Out to the Dark Sea"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "capability:genesis/voice"
+outcome_template_id = "genesis/call_out/outcome"
+predicate_bool = true
+predicate_source = ""
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/call_out/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/forage"
+display_name = "Take Up the Shard"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/item"
+outcome_template_id = "genesis/pickup/outcome"
+predicate_bool = false
+predicate_source = 'target.has_niche("genesis.item") && target.grounded || target.has_niche("genesis.item") && target.contained'
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/pickup/affordance"
+
+[[area_shape_definitions]]
+bundle_id = "genesis"
+description = "A nine-metre square cell of ground"
+geometry = "Cube"
+parameter_schema_json = '{"extent_m": 9}'
+shape_id = "genesis/area/cell"
+
+[[bundles]]
+allow_flat_tags = false
+author = "genesis-god"
+bundle_id = "genesis"
+default_extent_params_json = '{"extent_m": 9}'
+default_extent_shape_id = "genesis/area/cell"
+depends_on = []
+description = "The Hollow of Feam: a drowned coast, one cold beacon, and the Kelp Throat. Foundational bundle — no dependencies."
+display_name = "The Hollow of Feam"
+version = "1.0.0"
+
+[[bundles.tag_prefixes]]
+prefix = "srd"
+
+[[bundles.tag_prefixes]]
+prefix = "genesis"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/walk"
+default_visibility = "Public"
+description = "Walk the shingle, the stair, and the tower floors of the Hollow of Feam."
+display_name = "Walk"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/tender"
+default_visibility = "Public"
+description = "Tend a fire: feed an ember to a lamp or hearth."
+display_name = "Tender"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/forage"
+default_visibility = "Public"
+description = "Sift ash and wrack for buried embers."
+display_name = "Forage"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/lamplight"
+default_visibility = "Public"
+description = "Carried while the Hollow Light burns: the mark of the beacon on you. The drowned heart will not open to the lamplit."
+display_name = "Lamplight"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/voice"
+default_visibility = "Public"
+description = "A throat that can be raised over the surf: calling a line out to the dark sea."
+display_name = "Voice"
+
+[[condition_definitions]]
+bundle_id = "genesis"
+claim_contended_outcome_id = ""
+claim_lock = false
+condition_definition_id = "genesis/bellrung"
+description = "You rang the Tidal Bell in the Drowned Heart. The sea answered, and something old knows your name now."
+display_name = "Bell-Rung"
+gate_predicate_source = ""
+grants_capability_while_active = []
+hooks = []
+implies = []
+modifier_template_id = ""
+observable = true
+remove_time_policy = "core/remove_policy/independent_lifetime"
+stacking_rule = "core/stacking/single"
+suppresses_capability_while_active = []
+
+[[condition_definitions]]
+bundle_id = "genesis"
+claim_contended_outcome_id = ""
+claim_lock = false
+condition_definition_id = "genesis/beaconlit"
+description = "You fed an ember to the Hollow Light. The beacon burns, the fisher-folk will find the coast again — and the Kelp Throat is sealed to you while it does. The drowned hate the light."
+display_name = "Beacon-Kindled"
+gate_predicate_source = ""
+grants_capability_while_active = ["genesis/lamplight"]
+hooks = []
+implies = []
+modifier_template_id = ""
+observable = true
+remove_time_policy = "core/remove_policy/independent_lifetime"
+stacking_rule = "core/stacking/single"
+suppresses_capability_while_active = []
+
+[[condition_remove_policy_definitions]]
+bundle_id = "genesis"
+display_name = "Independent Lifetime"
+policy_id = "core/remove_policy/independent_lifetime"
+remove_predicate_source = "0 == 1"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/glean/fail"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "-1"
+resource = "genesis/warmth"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/kindle/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "-1"
+resource = "genesis/embers"
+
+[[consequence_frame_writes]]
+ordinal = 1
+template_id = "genesis/kindle/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "3"
+resource = "genesis/warmth"
+
+[[consequence_frame_writes]]
+ordinal = 2
+template_id = "genesis/kindle/success"
+
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "genesis/beaconlit"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/glean/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "1"
+resource = "genesis/embers"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/warm_hands/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "1"
+resource = "genesis/warmth"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/watch_the_light/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "1"
+resource = "genesis/warmth"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/douse_lamp/success"
+
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "genesis/beaconlit"
+source_match = "Any"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 1
+template_id = "genesis/douse_lamp/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "-1"
+resource = "genesis/warmth"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/ring_bell/success"
+
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "genesis/bellrung"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 1
+template_id = "genesis/ring_bell/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+delta_source = "1"
+resource = "genesis/embers"
+
+[[consequence_frame_writes]]
+ordinal = 2
+template_id = "genesis/ring_bell/success"
+
+[consequence_frame_writes.frame_write.Inscribe]
+kind = "genesis/trace/bell_rung_mark"
+location_kind = "binding"
+location_ref = "ActorSpatialRef"
+payload_json = '{"text":"The Tidal Bell has spoken beneath the sea; the water still carries its hum."}'
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/call_out/success"
+
+[consequence_frame_writes.frame_write.Inscribe]
+carry_dispatch_text = true
+kind = "genesis/speech"
+location_kind = "binding"
+location_ref = "ActorSpatialRef"
+payload_json = "{}"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/pickup/success"
+
+[consequence_frame_writes.frame_write.PickupTargetItem]
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "The ash bites cold: the sift costs warmth even when it finds nothing."
+template_id = "genesis/glean/fail"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "You feed one live ember to the Hollow Light. The lamp catches; warmth floods back into you."
+template_id = "genesis/kindle/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "Your fingers close on a coal that still remembers fire."
+template_id = "genesis/glean/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "You work feeling back into your hands over the wreckers' stubborn fire."
+template_id = "genesis/warm_hands/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "The bell speaks once beneath the sea. The tide answers — and lays a glowing coal at your feet."
+template_id = "genesis/ring_bell/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+template_id = "genesis/watch_the_light/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+template_id = "genesis/douse_lamp/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+template_id = "genesis/call_out/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+template_id = "genesis/pickup/success"
+
+[[coordinate_kind_definitions]]
+bundle_id = "genesis"
+coordinate_kind_id = "genesis/coord/h3"
+description = "H3 res10 outdoor cells"
+encoding = "H3Cell"
+
+[[coordinate_kind_definitions]]
+bundle_id = "genesis"
+coordinate_kind_id = "genesis/coord/graph"
+description = "Graph-local indoor coordinates"
+encoding = "GraphLocal"
+
+[[entities]]
+bundle_id = "genesis"
+description = "The last shore-walker of Feam: salt-burned boots, a shell-box of embers, and the hollow's two roads ahead."
+entity_def_id = ""
+entity_key = "genesis/hero"
+kind = "player"
+name = "The Shore-Walker"
+owned_by_entity_key = ""
+place_node_id = "genesis/feam/shingle"
+quantity = 1
+
+[[entities]]
+bundle_id = "genesis"
+entity_def_id = "genesis/item/bell_shard"
+entity_key = "genesis/bell_shard_1"
+kind = "item"
+name = "Bell Shard"
+owned_by_entity_key = ""
+place_node_id = "genesis/feam/shingle"
+quantity = 1
+
+[[entity_definition_tag]]
+bundle_id = "genesis"
+entity_def_id = "genesis/item/bell_shard"
+source = "manifest"
+tag = "genesis.item"
+
+[[entity_definitions]]
+affordance_seed_id = ""
+bundle_id = "genesis"
+description = "A shard of green bronze, tide-smoothed to a sea-glass edge. It hums, very faintly, when the water moves — a little of the Tidal Bell's voice, carried in your pocket."
+display_name = "Bell Shard"
+entity_def_id = "genesis/item/bell_shard"
+grants_capability_while_equipped = ""
+grants_capability_while_present_in_location = ""
+lineage_id = ""
+on_consume_consequence_id = ""
+on_destroy_consequence_id = ""
+on_equip_consequence_id = ""
+on_unequip_consequence_id = ""
+slot_compatibility_predicate = ""
+stackable = false
+
+[[entity_tag]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+source = "manifest"
+tag = "srd.player_character"
+
+[[movement_defaults]]
+affordance_template_id = "genesis/step"
+bindings_json = '{"movement_reach_resource":"genesis/speed-walk","long_running_move_session":"genesis/long_running_move"}'
+bundle_id = "genesis"
+mode_id = ""
+place_graph_id = ""
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "Any traversable way in the Hollow of Feam: an edge admits walkers where its mode set allows."
+display_name = "Passable Way"
+niche_id = "genesis/passable"
+predicate_source = ""
+provider = "place"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "The flue and cold lamp of the Hollow Light, hungry for fire."
+display_name = "The Cold Lamp"
+niche_id = "genesis/flue"
+predicate_source = ""
+provider = "place"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "The wreckers' bank of ash, warm beneath its crust, seeded with buried embers."
+display_name = "The Ash Bed"
+niche_id = "genesis/ashbed"
+predicate_source = ""
+provider = "place"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "The green Tidal Bell hanging in the Drowned Heart."
+display_name = "The Tidal Bell"
+niche_id = "genesis/bellniche"
+predicate_source = ""
+provider = "place"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "The speaker's own voice, carried wherever they stand. Addressee-less: materialises the place sentinel of the speaker's node, never an entity target."
+display_name = "Call Out (actor-carried)"
+niche_id = "capability:genesis/voice"
+predicate_source = ""
+provider = "actor"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "An item the hollow's shore-walkers can take up: grounded on a node or loose inside a grounded container."
+display_name = "Loose Item"
+niche_id = "genesis/item"
+predicate_source = ""
+provider = "entity"
+
+[[object_state]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+expires_at_tick = 0
+source_template_id = "manifest"
+state_id = "genesis/embers"
+value_bool = true
+value_int = 1
+
+[[object_state]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+expires_at_tick = 0
+source_template_id = "manifest"
+state_id = "genesis/warmth"
+value_bool = true
+value_int = 2
+
+[[object_state]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+expires_at_tick = 0
+source_template_id = "manifest"
+state_id = "genesis/speed-walk"
+value_bool = true
+value_int = 30
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+display_name = "Walk"
+movement_descriptor = "move"
+outcome_bool = true
+outcome_template_id = "genesis/step/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+display_name = "Swim the Kelp Throat"
+movement_descriptor = "move"
+outcome_bool = true
+outcome_template_id = "genesis/swim/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "{actor_name} feeds a live ember to the cold lamp. The wick takes with a breath of brass and salt; light pours up the flue and out across the black water — the Hollow Light burns again, and far off the fisher-boats turn for home. Warmth floods back into {actor_name}'s hands."
+display_name = "Kindle the Beacon"
+manipulation_action_id = "genesis/kindle"
+outcome_bool = true
+outcome_template_id = "genesis/kindle/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "{actor_name} works feeling back into numb fingers over the wreckers' stubborn fire. Old smoke and tar; the wind a little less sharp."
+display_name = "Warm Hands at the Ash Fire"
+manipulation_action_id = "genesis/warm_hands"
+outcome_bool = true
+outcome_template_id = "genesis/warm_hands/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "{actor_name} swings the striker. The Tidal Bell speaks once beneath the sea — a sound felt in the ribs more than heard — and the tide answers, laying a glowing coal at {actor_name}'s feet. Something old, far below, now knows a name."
+display_name = "Ring the Tidal Bell"
+manipulation_action_id = "genesis/ring_bell"
+outcome_bool = true
+outcome_template_id = "genesis/ring_bell/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "From the gallery, the beam of the lit lamp carries across the dark water as far as the eye can follow. The warmth of it steadies {actor_name}."
+display_name = "Watch the Light From the Gallery"
+manipulation_action_id = "genesis/watch_the_light"
+outcome_bool = true
+outcome_template_id = "genesis/watch_the_light/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "{actor_name} digs fingers through the crust of the wreckers' ash bed, sifting for coals that still remember fire. Sometimes the sea leaves one; sometimes only the cold bites through."
+display_name = "Glean the Ash"
+manipulation_action_id = "genesis/glean"
+outcome_bool = true
+outcome_template_id = "genesis/glean/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "{actor_name} closes the brass flue and smothers the flame. The Hollow Light dies and the coast goes dark — the cold of it getting into {actor_name}'s bones. Somewhere below, the drowned stir."
+display_name = "Douse the Lamp"
+manipulation_action_id = "genesis/douse_lamp"
+outcome_bool = true
+outcome_template_id = "genesis/douse_lamp/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+communication_speech_act_id = "genesis/call_out"
+consequence_template_id = ""
+description = "{actor_name} calls a line out over the dark water. The wind takes it; for a breath, the hollow listens."
+display_name = "Call Out to the Dark Sea"
+manipulation_action_id = "genesis/call_out"
+outcome_bool = true
+outcome_template_id = "genesis/call_out/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "{actor_name} takes up {target_name} — a small, cold weight that hums against the palm."
+display_name = "Take Up the Shard"
+manipulation_action_id = "genesis/pickup"
+outcome_bool = true
+outcome_template_id = "genesis/pickup/outcome"
+sense_visibility = "local"
+
+[[place_edge_affordance]]
+affordance_template_id = "genesis/swim"
+bindings_json = '{"movement_reach_resource":"genesis/speed-walk","long_running_move_session":"genesis/long_running_move"}'
+edge_key = "genesis/feam/throat->genesis/feam/heart"
+mode_id = "swim"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 1
+cell_anchor_present = true
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+description = "The tower door between the headland stair and the Hollow Light's interior."
+edge_key = "genesis/feam/stair_foot->genesis/tower/stair_top"
+from_anchor_offset = 0.5
+from_anchor_side = "north"
+from_node_id = "genesis/feam/stair_foot"
+inherit_movement_default = true
+place_graph_id = ""
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = true
+to_anchor_offset = 0.5
+to_anchor_side = "south"
+to_node_id = "genesis/tower/stair_top"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 1
+cell_anchor_present = true
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+description = "The tower door between the headland stair and the Hollow Light's interior."
+edge_key = "genesis/tower/stair_top->genesis/feam/stair_foot"
+from_anchor_offset = 0.5
+from_anchor_side = "north"
+from_node_id = "genesis/tower/stair_top"
+inherit_movement_default = true
+place_graph_id = ""
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = true
+to_anchor_offset = 0.5
+to_anchor_side = "south"
+to_node_id = "genesis/feam/stair_foot"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/throat->genesis/feam/heart"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/throat"
+inherit_movement_default = false
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/heart"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/wreck->genesis/feam/shingle"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/wreck"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/shingle"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/shingle->genesis/feam/wreck"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/shingle"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/wreck"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/stair_foot->genesis/feam/shingle"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/stair_foot"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/shingle"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/shingle->genesis/feam/stair_foot"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/shingle"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/stair_foot"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/throat->genesis/feam/wreck"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/throat"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/wreck"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/feam/wreck->genesis/feam/throat"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/wreck"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/throat"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+description = "The outflow current carries you back up the Kelp Throat — no ember needed going out."
+edge_key = "genesis/feam/heart->genesis/feam/throat"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/feam/heart"
+inherit_movement_default = true
+place_graph_id = "genesis/feam"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/feam/throat"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/tower/lamp_room->genesis/tower/stair_top"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/tower/lamp_room"
+inherit_movement_default = true
+place_graph_id = "genesis/tower"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/tower/stair_top"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/tower/stair_top->genesis/tower/lamp_room"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/tower/stair_top"
+inherit_movement_default = true
+place_graph_id = "genesis/tower"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/tower/lamp_room"
+
+[[place_graphs]]
+anchor_node_id = "genesis/feam/shingle"
+bearing = 0.0
+blueprint_id = ""
+bundle_id = "genesis"
+description = "The drowned coast of Feam: grey shingle under a wind that smells of iron, the black spine of the Hollow Light tower above."
+display_name = "The Hollow of Feam"
+elevation_component_id = "elevation"
+is_ephemeral_instance = false
+metres_per_unit = 1.0
+origin_cell_res10 = 0
+origin_cell_res4 = 0
+origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
+parent_graph_id = ""
+place_graph_id = "genesis/feam"
+placement_node_id = ""
+substrate_id = "outdoor"
+
+[[place_graphs]]
+anchor_node_id = "genesis/tower/stair_top"
+bearing = 0.0
+blueprint_id = ""
+bundle_id = "genesis"
+description = "Inside the Hollow Light: the tower's cold stairs and the lamp room at their head."
+display_name = "The Hollow Light"
+elevation_component_id = "elevation"
+is_ephemeral_instance = false
+metres_per_unit = 1.0
+origin_cell_res10 = 0
+origin_cell_res4 = 0
+origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
+parent_graph_id = ""
+place_graph_id = "genesis/tower"
+placement_node_id = ""
+substrate_id = "indoor"
+
+[[place_node_traces]]
+node_id = "genesis/feam/throat"
+trace_kind_id = "genesis/trace/reef_marks"
+
+[[place_node_traces]]
+node_id = "genesis/feam/heart"
+trace_kind_id = "genesis/trace/bell_resonance"
+
+[[place_node_traces]]
+node_id = "genesis/feam/shingle"
+trace_kind_id = "genesis/trace/keeper_steps"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "A beach of slate-grey shingle. The tide drags at your boots. South-east, the ribs of a wreck; north, a worn stair climbs toward the tower."
+display_name = "Hollow Shore"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "shingle"
+node_id = "genesis/feam/shingle"
+place_graph_id = "genesis/feam"
+pos_present = true
+pos_x = 0
+pos_y = 0
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "outdoor"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "The Marrow's black ribs break the surf. A bank of old ash — the wreckers' fire — still holds a stubborn warmth."
+display_name = "Ribs of the Marrow"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "wreck"
+node_id = "genesis/feam/wreck"
+place_graph_id = "genesis/feam"
+pos_present = true
+pos_x = 24
+pos_y = 7
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "outdoor"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "The foot of the Serpent Stair, three hundred worn steps climbing into the fog toward the tower door."
+display_name = "Stair Foot"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "stair_foot"
+node_id = "genesis/feam/stair_foot"
+place_graph_id = "genesis/feam"
+pos_present = true
+pos_x = -2
+pos_y = 26
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "outdoor"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "A churn of black water where the reef parts. Below, a throat of kelp leads toward the Drowned Heart — no light survives that passage without a live ember."
+display_name = "Kelp Throat"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "throat"
+node_id = "genesis/feam/throat"
+place_graph_id = "genesis/feam"
+pos_present = true
+pos_x = 38
+pos_y = -8
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "outdoor"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "A cold cathedral of stone beneath the sea. At its centre hangs the Tidal Bell, green with age, waiting."
+display_name = "Drowned Heart"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "heart"
+node_id = "genesis/feam/heart"
+place_graph_id = "genesis/feam"
+pos_present = true
+pos_x = 52
+pos_y = -18
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "outdoor"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "The tower door opens onto a spiral of cold iron stairs. Above, the lamp room; below, the stair back down to the headland."
+display_name = "Tower Stair"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "stair_top"
+node_id = "genesis/tower/stair_top"
+place_graph_id = "genesis/tower"
+pos_present = true
+pos_x = 0
+pos_y = 0
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "indoor"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "The great lamp of the Hollow Light stands in its cage of brass — lens, wick, and the flue yawning above it. Whatever state the flame is in, the sea turns slowly beyond the glass."
+display_name = "Lamp Room"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "lamp_room"
+node_id = "genesis/tower/lamp_room"
+place_graph_id = "genesis/tower"
+pos_present = true
+pos_x = 0
+pos_y = 12
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "indoor"
+
+[[pose_component_definitions]]
+bundle_id = "genesis"
+component_id = "elevation"
+description = "Metres above sea level"
+unit = "m"
+
+[[resource_definitions]]
+bundle_id = "genesis"
+description = "Live coals you carry in the shell-box. They buy light: kindle the beacon, or hold one aloft to swim the Kelp Throat."
+display_name = "Embers"
+initial_value = 1
+max_value = 3
+min_value = 0
+recovery_rule = "none"
+resource_definition_id = "genesis/embers"
+value_kind = "int"
+
+[[resource_definitions]]
+bundle_id = "genesis"
+description = "Warmth left in your body. The cold sea and chilled ash drain it; fire and the lit beacon restore it."
+display_name = "Warmth"
+initial_value = 2
+max_value = 3
+min_value = 0
+recovery_rule = "none"
+resource_definition_id = "genesis/warmth"
+value_kind = "int"
+
+[[resource_definitions]]
+bundle_id = "genesis"
+description = "Per-step walking reach budget in place units."
+display_name = "Speed Walk"
+initial_value = 30
+max_value = 60
+min_value = 0
+recovery_rule = "none"
+resource_definition_id = "genesis/speed-walk"
+value_kind = "int"
+
+[[session_definitions]]
+auto_join_on_targeting = false
+bundle_id = "genesis"
+combat_grid_blueprint_id = ""
+description = "Clock-only Sequential travel session for steps that exceed the walker's reach budget."
+initial_state = ""
+legal_moves_csv = ""
+on_terminate = ""
+participants_pred = ""
+round_duration_ms = 6000
+session_def_id = "genesis/long_running_move"
+stakes_required = ""
+termination_pred = ""
+turn_rule = "Sequential"
+turn_scheduler_id = ""
+visibility_policy = "Public"
+winner_predicate = ""
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/passable"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_edge_id = 0
+place_node_id = ""
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/flue"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/tower/lamp_room"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/ashbed"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/feam/wreck"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/bellniche"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/feam/heart"
+visibility = "Public"
+
+[[stacking_discipline_definitions]]
+bundle_id = "genesis"
+discipline_id = "core/stacking/single"
+display_name = "Single Instance"
+expires_at_tick_outcome_source = "-1"
+stack_count_outcome_source = "1"
+
+[[substrate_definitions]]
+bundle_id = "genesis"
+coordinate_kind_id = "genesis/coord/h3"
+description = "Open coast and sea"
+substrate_id = "outdoor"
+
+[[substrate_definitions]]
+bundle_id = "genesis"
+coordinate_kind_id = "genesis/coord/graph"
+description = "Interior floors of the Hollow Light"
+substrate_id = "indoor"
+
+[[trace_kind_definitions]]
+bundle_id = "genesis"
+description = "Deep parallel grooves raked into the reef-stone, some old, some appallingly fresh. Something with many hands climbs out of the throat when the light is dark."
+kind_id = "genesis/trace/reef_marks"
+location_kinds = "place_node"
+schema_json = ""
+
+[[trace_kind_definitions]]
+bundle_id = "genesis"
+description = "The green bronze of the Tidal Bell still holds a hum; the water carries it further than it should."
+kind_id = "genesis/trace/bell_resonance"
+location_kinds = "place_node"
+schema_json = ""
+
+[[trace_kind_definitions]]
+bundle_id = "genesis"
+description = "Boot-prints long hardened to shale, climbing north toward the stair."
+kind_id = "genesis/trace/keeper_steps"
+location_kinds = "place_node"
+schema_json = ""
+
+[[trace_kind_definitions]]
+bundle_id = "genesis"
+description = "The residue of a rung Tidal Bell: the water still hums where the striker fell. Lingers a while, then fades."
+kind_id = "genesis/trace/bell_rung_mark"
+location_kinds = "place_node"
+perceptible_for_ticks = 6
+schema_json = '{"text":"string","ringer":"integer?"}'
+
+[[trace_kind_definitions]]
+bundle_id = "genesis"
+description = "A line called out over the water — heard as it happens, gone when the moment passes."
+kind_id = "genesis/speech"
+location_kinds = "place_node"
+perceptible_for_ticks = 0
+schema_json = '{"text":"string"}'
