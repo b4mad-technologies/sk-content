@@ -1,0 +1,1010 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+applyset = "genesis"
+schema_version = "1.0.0"
+
+[[action_definitions]]
+action_id = "genesis/warm_hands"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Warmth gathers in your fingers. The iron rail will no longer numb your grip."
+display_name = "Cup hands around the ember"
+non_steering = true
+on_failure = ""
+on_success = "genesis/warm_hands/success"
+required_capability = "genesis/genesis/tend"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/learn_tone"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "The reed note settles into memory: low, high, then a patient silence."
+display_name = "Listen to the reed chime"
+non_steering = true
+on_failure = ""
+on_success = "genesis/learn_tone/success"
+required_capability = "genesis/genesis/tend"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/wake_bell"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Your warm hands tune the clapper to the remembered note. The Last Bell answers across the sea; a distant light answers back."
+display_name = "Wake the Last Bell"
+non_steering = true
+on_failure = ""
+on_success = "genesis/wake_bell/success"
+required_capability = "genesis/genesis/tend"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[action_definitions]]
+action_id = "genesis/lend_warmth"
+bundle_id = "genesis"
+cost_time_ms = 0
+description = "Spend your Warm hands to light the stranger's lantern. You will need the Ember Shelter again before the cold rail. This kindness is optional."
+display_name = "Lend warmth (spends Warm hands)"
+non_steering = true
+on_failure = ""
+on_success = "genesis/lend_warmth/success"
+required_capability = "genesis/genesis/tend"
+resolution_mode = "Deterministic"
+resolution_predicate_source = ""
+resumable = false
+self_eligible = false
+self_only = false
+session_def_id = ""
+
+[[actor_capabilities]]
+actor_entity_key = "genesis/hero"
+bundle_id = "genesis"
+capability_id = "genesis/genesis/walk"
+elevation_class = ""
+extent_kind_ref = ""
+extent_ref = ""
+source = "manifest"
+source_args_hash = ""
+
+[[actor_capabilities]]
+actor_entity_key = "genesis/hero"
+bundle_id = "genesis"
+capability_id = "genesis/genesis/tend"
+elevation_class = ""
+extent_kind_ref = ""
+extent_ref = ""
+source = "manifest"
+source_args_hash = ""
+
+[[actor_spatial_locations]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+place_node_id = "genesis/marsh/landing"
+selection_path = "manifest:genesis/hero"
+
+[[actors]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+name = "The Last Bell Keeper"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/genesis/walk"
+display_name = "Walk the causeway"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/path"
+outcome_template_id = "genesis/walk/outcome"
+predicate_bool = true
+predicate_source = "1 == 1"
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/walk/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/genesis/tend"
+display_name = "Cup hands around the ember"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis.hearth"
+outcome_template_id = "genesis/warm_hands/outcome"
+predicate_bool = false
+predicate_source = "actor.status('genesis/warm') == false"
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/warm_hands/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/genesis/tend"
+display_name = "Listen to the reed chime"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis.chime"
+outcome_template_id = "genesis/learn_tone/outcome"
+predicate_bool = false
+predicate_source = "actor.status('genesis/tone') == false"
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/learn_tone/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/genesis/tend"
+display_name = "Wake the Last Bell"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis.bell"
+outcome_template_id = "genesis/wake_bell/outcome"
+predicate_bool = false
+predicate_source = "actor.status('genesis/warm') == true && actor.status('genesis/tone') == true && actor.status('genesis/awakened') == false"
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/wake_bell/affordance"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/warm_grip"
+display_name = "Hold the cold rail"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis/path"
+outcome_template_id = "genesis/walk/outcome"
+predicate_bool = false
+predicate_source = "actor.has_capability('genesis/warm_grip') == true"
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/warm_rail"
+
+[[affordance_templates]]
+accepts_global_storm = false
+bundle_id = "genesis"
+capability_id = "genesis/genesis/tend"
+display_name = "Lend warmth (spends Warm hands)"
+locality_class = ""
+movement_cost_expression_source = ""
+niche_id = "genesis.lantern"
+outcome_template_id = "genesis/lend_warmth/outcome"
+predicate_bool = false
+predicate_source = "actor.status('genesis/warm') == true && target.stat('genesis/lantern_light') == 0"
+range_m = 0.0
+reads_occupancy = false
+stratification_ok = true
+template_id = "genesis/lend_warmth/affordance"
+
+[[area_shape_definitions]]
+bundle_id = "genesis"
+description = "A four-metre resting platform around each landmark."
+geometry = "Sphere"
+parameter_schema_json = '{"radius_m":"f32"}'
+shape_id = "genesis/platform"
+
+[[bundles]]
+allow_flat_tags = false
+author = "Genesis GOD"
+bundle_id = "genesis"
+default_extent_params_json = '{"radius_m":4}'
+default_extent_shape_id = "genesis/platform"
+depends_on = []
+description = "Original salt-marsh exploration and restoration."
+display_name = "The Last Bell"
+version = "1.0.0"
+
+[[bundles.tag_prefixes]]
+prefix = "genesis"
+
+[[bundles.tag_prefixes]]
+prefix = "srd"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/genesis/walk"
+default_visibility = "Public"
+description = "Move along connected marsh platforms without an action budget."
+display_name = "Walk the causeways"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/genesis/tend"
+default_visibility = "Public"
+description = "Warm hands, learn notes and ring the last bell."
+display_name = "Tend old instruments"
+
+[[capability_definitions]]
+actor_kind = "entity"
+bundle_id = "genesis"
+capability_id = "genesis/warm_grip"
+default_visibility = "Public"
+description = "The ability to hold the beacon rail, derived only while Warm hands is active."
+display_name = "Grip cold iron"
+
+[[condition_definitions]]
+bundle_id = "genesis"
+claim_contended_outcome_id = ""
+claim_lock = false
+condition_definition_id = "genesis/warm"
+description = "Your hands hold the ember warmth; the cold iron rail admits you."
+display_name = "Warm hands"
+gate_predicate_source = ""
+grants_capability_while_active = ["genesis/warm_grip"]
+hooks = []
+implies = []
+modifier_template_id = ""
+observable = true
+remove_time_policy = "genesis/independent"
+stacking_rule = "genesis/single"
+suppresses_capability_while_active = []
+
+[[condition_definitions]]
+bundle_id = "genesis"
+claim_contended_outcome_id = ""
+claim_lock = false
+condition_definition_id = "genesis/tone"
+description = "The reed note stays with you. You can tune the last bell."
+display_name = "Remembered tone"
+gate_predicate_source = ""
+grants_capability_while_active = []
+hooks = []
+implies = []
+modifier_template_id = ""
+observable = true
+remove_time_policy = "genesis/independent"
+stacking_rule = "genesis/single"
+suppresses_capability_while_active = []
+
+[[condition_definitions]]
+bundle_id = "genesis"
+claim_contended_outcome_id = ""
+claim_lock = false
+condition_definition_id = "genesis/awakened"
+description = "You have returned the answering note to the sea. The Last Bell is awake."
+display_name = "Beacon awakened"
+gate_predicate_source = ""
+grants_capability_while_active = []
+hooks = []
+implies = []
+modifier_template_id = ""
+observable = true
+remove_time_policy = "genesis/independent"
+stacking_rule = "genesis/single"
+suppresses_capability_while_active = []
+
+[[condition_definitions]]
+bundle_id = "genesis"
+claim_contended_outcome_id = ""
+claim_lock = false
+condition_definition_id = "genesis/kept_a_light"
+description = "You gave your own warmth to a stranger's drifting lantern. Its little light now watches over their paper boat."
+display_name = "Kept another light alive"
+gate_predicate_source = ""
+grants_capability_while_active = []
+hooks = []
+implies = []
+modifier_template_id = ""
+observable = true
+remove_time_policy = "genesis/independent"
+stacking_rule = "genesis/single"
+suppresses_capability_while_active = []
+
+[[condition_remove_policy_definitions]]
+bundle_id = "genesis"
+display_name = "Independent memories"
+policy_id = "genesis/independent"
+remove_predicate_source = "1 == 1"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/warm_hands/success"
+
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "genesis/warm"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/learn_tone/success"
+
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "genesis/tone"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/wake_bell/success"
+
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "genesis/awakened"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 0
+template_id = "genesis/lend_warmth/success"
+
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "genesis/warm"
+source_match = "Any"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+ordinal = 1
+template_id = "genesis/lend_warmth/success"
+
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "TargetActor"
+delta_source = "1"
+resource = "genesis/lantern_light"
+
+[[consequence_frame_writes]]
+ordinal = 2
+template_id = "genesis/lend_warmth/success"
+
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "genesis/kept_a_light"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "Warmth gathers in your fingers. The iron rail will no longer numb your grip."
+template_id = "genesis/warm_hands/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "The reed note settles into memory: low, high, then a patient silence."
+template_id = "genesis/learn_tone/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "Your warm hands tune the clapper to the remembered note. The Last Bell answers across the sea; a distant light answers back."
+template_id = "genesis/wake_bell/success"
+
+[[consequence_templates]]
+bundle_id = "genesis"
+description = "You feed your warmth into the wick. The paper boat rocks beneath a steady gold light, a small guide for someone still at sea. Your fingers are cold again; the ember shelter remains behind you."
+template_id = "genesis/lend_warmth/success"
+
+[[coordinate_kind_definitions]]
+bundle_id = "genesis"
+coordinate_kind_id = "genesis/local"
+description = "Marsh survey metres."
+encoding = "GraphLocal"
+
+[[entities]]
+bundle_id = "genesis"
+description = "A stranded keeper with patient hands and an ear for lost notes."
+entity_def_id = ""
+entity_key = "genesis/hero"
+kind = "player"
+name = "Keeper of the Last Bell"
+owned_by_entity_key = ""
+place_node_id = "genesis/marsh/landing"
+quantity = 1
+
+[[entities]]
+bundle_id = "genesis"
+description = "A small ember in a shell of white salt. Cup your hands to carry its warmth."
+entity_def_id = ""
+entity_key = "genesis/hearth"
+kind = "item"
+name = "Salt-glazed Hearth"
+owned_by_entity_key = ""
+place_node_id = "genesis/marsh/hearth"
+quantity = 1
+
+[[entities]]
+bundle_id = "genesis"
+description = "A narrow bronze tongue sings the missing note. Listen and remember it."
+entity_def_id = ""
+entity_key = "genesis/chime"
+kind = "item"
+name = "Bronze Reed Chime"
+owned_by_entity_key = ""
+place_node_id = "genesis/marsh/reeds"
+quantity = 1
+
+[[entities]]
+bundle_id = "genesis"
+description = "A dark bronze bell, waiting for warm hands and the reed note."
+entity_def_id = ""
+entity_key = "genesis/bell"
+kind = "item"
+name = "The Last Bell"
+owned_by_entity_key = ""
+place_node_id = "genesis/marsh/beacon"
+quantity = 1
+
+[[entities]]
+bundle_id = "genesis"
+description = "A paper boat carries a little lantern and the words: For someone still at sea. Giving it Warm hands will leave your own hands cold; the Ember Shelter can warm them again. You may also leave it here."
+entity_def_id = ""
+entity_key = "genesis/lantern"
+kind = "item"
+name = "Drifting Lantern and Paper Boat"
+owned_by_entity_key = ""
+place_node_id = "genesis/marsh/causeway"
+quantity = 1
+
+[[entity_tag]]
+bundle_id = "genesis"
+entity_key = "genesis/hero"
+source = "manifest"
+tag = "srd.player_character"
+
+[[entity_tag]]
+bundle_id = "genesis"
+entity_key = "genesis/hearth"
+source = "manifest"
+tag = "genesis.hearth"
+
+[[entity_tag]]
+bundle_id = "genesis"
+entity_key = "genesis/chime"
+source = "manifest"
+tag = "genesis.chime"
+
+[[entity_tag]]
+bundle_id = "genesis"
+entity_key = "genesis/bell"
+source = "manifest"
+tag = "genesis.bell"
+
+[[entity_tag]]
+bundle_id = "genesis"
+entity_key = "genesis/lantern"
+source = "manifest"
+tag = "genesis.lantern"
+
+[[movement_defaults]]
+affordance_template_id = "genesis/walk/affordance"
+bindings_json = ""
+bundle_id = "genesis"
+mode_id = "walk"
+place_graph_id = "genesis/marsh"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "Connected walkable causeway."
+display_name = "Marsh path"
+niche_id = "genesis/path"
+predicate_source = "1 == 1"
+provider = "place"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "An instrument that warms the keeper."
+display_name = "A living ember"
+niche_id = "genesis.hearth"
+predicate_source = "target.has_tag('genesis.hearth')"
+provider = "entity"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "An instrument that teaches the beacon tone."
+display_name = "A remembered note"
+niche_id = "genesis.chime"
+predicate_source = "target.has_tag('genesis.chime')"
+provider = "entity"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "An instrument awakened by warmth and a learned tone."
+display_name = "A sleeping bell"
+niche_id = "genesis.bell"
+predicate_source = "target.has_tag('genesis.bell')"
+provider = "entity"
+
+[[niche_definitions]]
+bundle_id = "genesis"
+description = "A lantern beside a stranger's paper boat, offered care rather than required by the beacon."
+display_name = "A drifting light"
+niche_id = "genesis.lantern"
+predicate_source = "target.has_tag('genesis.lantern')"
+provider = "entity"
+
+[[object_state]]
+bundle_id = "genesis"
+entity_key = "genesis/lantern"
+expires_at_tick = 0
+source_template_id = "manifest"
+state_id = "genesis/lantern_light"
+value_bool = true
+value_int = 0
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+display_name = "Arrive along the causeway"
+movement_descriptor = "move"
+outcome_bool = true
+outcome_template_id = "genesis/walk/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "Warmth gathers in your fingers. The iron rail will no longer numb your grip."
+display_name = "Cup hands around the ember"
+manipulation_action_id = "genesis/warm_hands"
+outcome_bool = true
+outcome_template_id = "genesis/warm_hands/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "The reed note settles into memory: low, high, then a patient silence."
+display_name = "Listen to the reed chime"
+manipulation_action_id = "genesis/learn_tone"
+outcome_bool = true
+outcome_template_id = "genesis/learn_tone/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "Your warm hands tune the clapper to the remembered note. The Last Bell answers across the sea; a distant light answers back."
+display_name = "Wake the Last Bell"
+manipulation_action_id = "genesis/wake_bell"
+outcome_bool = true
+outcome_template_id = "genesis/wake_bell/outcome"
+sense_visibility = "local"
+
+[[outcome_templates]]
+bundle_id = "genesis"
+consequence_template_id = ""
+description = "You feed your warmth into the wick. The paper boat rocks beneath a steady gold light, a small guide for someone still at sea. Your fingers are cold again; the ember shelter remains behind you."
+display_name = "Lend warmth (spends Warm hands)"
+manipulation_action_id = "genesis/lend_warmth"
+outcome_bool = true
+outcome_template_id = "genesis/lend_warmth/outcome"
+sense_visibility = "local"
+
+[[place_edge_affordance]]
+affordance_template_id = "genesis/warm_rail"
+bindings_json = ""
+edge_key = "genesis/marsh/causeway->genesis/marsh/beacon"
+mode_id = "walk"
+
+[[place_edge_affordance]]
+affordance_template_id = "genesis/warm_rail"
+bindings_json = ""
+edge_key = "genesis/marsh/beacon->genesis/marsh/causeway"
+mode_id = "walk"
+
+[[place_edge_affordance]]
+affordance_template_id = "genesis/walk/affordance"
+bindings_json = ""
+edge_key = "genesis/marsh/landing->genesis/marsh/hearth"
+mode_id = "walk"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/landing->genesis/marsh/hearth"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/landing"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/hearth"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/hearth->genesis/marsh/landing"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/hearth"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/landing"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/landing->genesis/marsh/reeds"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/landing"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/reeds"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/reeds->genesis/marsh/landing"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/reeds"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/landing"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/hearth->genesis/marsh/causeway"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/hearth"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/causeway"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/causeway->genesis/marsh/hearth"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/causeway"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/hearth"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/reeds->genesis/marsh/causeway"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/reeds"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/causeway"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/causeway->genesis/marsh/reeds"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/causeway"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/reeds"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/causeway->genesis/marsh/beacon"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/causeway"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/beacon"
+
+[[place_edges]]
+bundle_id = "genesis"
+cell_anchor = 0
+cell_anchor_present = false
+cell_anchor_u = 0.0
+cell_anchor_v = 0.0
+edge_key = "genesis/marsh/beacon->genesis/marsh/causeway"
+from_anchor_offset = 0.0
+from_anchor_side = ""
+from_node_id = "genesis/marsh/beacon"
+inherit_movement_default = true
+place_graph_id = "genesis/marsh"
+pose_dt_elevation = 0.0
+pose_dt_elevation_present = false
+substrate_crossing = false
+to_anchor_offset = 0.0
+to_anchor_side = ""
+to_node_id = "genesis/marsh/causeway"
+
+[[place_graphs]]
+anchor_node_id = "genesis/marsh/landing"
+bearing = 0.0
+blueprint_id = ""
+bundle_id = "genesis"
+description = "A drowned coast waits for its last beacon. Warm your hands, learn the reed tone, then wake the bell."
+display_name = "The Bell Marsh"
+elevation_component_id = "elevation"
+is_ephemeral_instance = false
+metres_per_unit = 1.0
+origin_cell_res10 = 0
+origin_cell_res4 = 0
+origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
+parent_graph_id = ""
+place_graph_id = "genesis/marsh"
+placement_node_id = ""
+substrate_id = "genesis/marsh"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "Your skiff lies beyond repair. A slate reads: 'A warm hand and a remembered note can wake the Last Bell.' Smoke rises west; reeds sing east; a broken causeway points north."
+display_name = "Wreck Landing"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "landing"
+node_id = "genesis/marsh/landing"
+place_graph_id = "genesis/marsh"
+pos_present = true
+pos_x = 0
+pos_y = 0
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "genesis/marsh"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "A salt-glazed hearth shelters one stubborn ember. Cup your hands around it before approaching the cold iron beacon."
+display_name = "Ember Shelter"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "hearth"
+node_id = "genesis/marsh/hearth"
+place_graph_id = "genesis/marsh"
+pos_present = true
+pos_x = -12
+pos_y = 8
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "genesis/marsh"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "Hollow reeds hum around a bronze chime. Listen closely: its note belongs to the sleeping beacon."
+display_name = "Singing Reeds"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "reeds"
+node_id = "genesis/marsh/reeds"
+place_graph_id = "genesis/marsh"
+pos_present = true
+pos_x = 12
+pos_y = 8
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "genesis/marsh"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "Black water reflects the stars. A plaque warns: 'Cold hands cannot hold the rail to the bell.' Paths return toward the shelter and reeds."
+display_name = "Mirror Causeway"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "causeway"
+node_id = "genesis/marsh/causeway"
+place_graph_id = "genesis/marsh"
+pos_present = true
+pos_x = 0
+pos_y = 18
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "genesis/marsh"
+
+[[place_nodes]]
+bundle_id = "genesis"
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
+description = "The Last Bell hangs silent above the sea. Its clapper waits for warm hands and the note remembered from the reeds."
+display_name = "Last Bell Platform"
+extent_params_json = ""
+extent_shape_id = ""
+is_ephemeral = false
+local_id = "beacon"
+node_id = "genesis/marsh/beacon"
+place_graph_id = "genesis/marsh"
+pos_present = true
+pos_x = 0
+pos_y = 30
+pose_elevation = 0.0
+pose_elevation_present = true
+substrate_id = "genesis/marsh"
+
+[[pose_component_definitions]]
+bundle_id = "genesis"
+component_id = "elevation"
+description = "Height above the marsh survey plane; author_place selects this component."
+unit = "m"
+
+[[resource_definitions]]
+bundle_id = "genesis"
+description = "The drifting lantern remains dark until a keeper voluntarily gives it their warmth."
+display_name = "Lantern light (0 dark, 1 shining)"
+initial_value = 0
+max_value = 1
+min_value = 0
+recovery_rule = "persistent"
+resource_definition_id = "genesis/lantern_light"
+value_kind = "int"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/path"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/marsh/landing"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/path"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/marsh/hearth"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/path"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/marsh/reeds"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/path"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/marsh/causeway"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/path"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_node_id = "genesis/marsh/beacon"
+visibility = "Public"
+
+[[spatial_niche_attachments]]
+bundle_id = "genesis"
+condition_bool = true
+ecological_invariant = false
+niche_id = "genesis/path"
+on_entry_action_id = ""
+on_entry_target_entity_key = ""
+place_edge_id = 0
+place_node_id = ""
+visibility = "Public"
+
+[[stacking_discipline_definitions]]
+bundle_id = "genesis"
+discipline_id = "genesis/single"
+display_name = "One enduring memory"
+expires_at_tick_outcome_source = "-1"
+stack_count_outcome_source = "1"
+
+[[substrate_definitions]]
+bundle_id = "genesis"
+coordinate_kind_id = "genesis/local"
+description = "Walkable causeways and platforms above the tide."
+substrate_id = "genesis/marsh"
