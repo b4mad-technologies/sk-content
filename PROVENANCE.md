@@ -128,3 +128,19 @@ server findings appear only as bead IDs with neutral summaries.
 The owner requested this public import under the repository's existing
 first-party content grant. The package records its SDK, server and standalone
 pins and explains why the older repository validator does not cover it.
+## The Hollow of Feam (2026-12-10)
+
+The second Genesis experiment used two `zai/glm-5.3` Pi agents whose only action
+surface was the canonical Spellkave author/player tools. The resulting original
+world is preserved in `packages/spellkave-adventure-hollow-feam/authored/manifest.toml`
+(SHA-256 `33d263c2657c377306bafc4527c9dc2da7faf5d75ed293adbbc40e2589309822`). It retains authored initial placements/resources, not the
+completed player's runtime state. No SRD/core, adventure or NPC fixture was an
+input to the empty-world run.
+
+The owner requested this public import under the existing first-party content
+grant. Its briefs and retrospective curate the driver-mediated experiment and
+owner interventions. The per-tool table contains sizes and failure counts only.
+Raw transcripts, private machine/credential information and runtime diagnostics
+are omitted; private findings appear only by tracking issue reference. The
+retrospective records the newer SDK/world requirements and the repository's
+older-validator coverage boundary. Fresh-world replay was not tested.
