@@ -109,3 +109,22 @@ story captures.
 
 The four public bundle roots are checked with the grimoire Wasm validator.
 The content files state their manifest schema version.
+
+## The Last Bell (2026-12-09)
+
+The Genesis run produced the original salt-marsh world in
+`packages/spellkave-adventure-last-bell/authored/manifest.toml`. This import
+preserves that final authored source byte-for-byte (SHA-256
+`e9dde046e171ade2cac71b04f37b500989f1ef67948af040cd60248c177f11b2`). It is
+initial world state, not the completed player's runtime state. No SRD/core,
+adventure or NPC fixture was an input to the run.
+
+The package's making-of and report curate the run's final report, author notes,
+player log and recorded command outcomes. The two briefs adapt the original
+agent instructions, replacing local paths, endpoints and agent identities
+with placeholders. Raw command records and journals are omitted. Private
+server findings appear only as bead IDs with neutral summaries.
+
+The owner requested this public import under the repository's existing
+first-party content grant. The package records its SDK, server and standalone
+pins and explains why the older repository validator does not cover it.

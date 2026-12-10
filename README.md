@@ -12,6 +12,11 @@ third-party credits and source changes.
 | Kavemouth | `packages/spellkave-adventure-kavemouth/fixtures/adventure.manifest.toml` | SRD, Shared DM |
 | Playtest Mini | `packages/spellkave-adventure-playtest-mini/fixtures/manifest.toml` | SRD |
 
+[The Last Bell](packages/spellkave-adventure-last-bell/README.md) is a separate
+Genesis example with its original authored world, run report, agent briefs and
+making-of. It requires the newer SDK/world API documented there and is outside
+this repository's pinned legacy validator scope.
+
 Use Node 24 and pnpm 11.13.1. The manifests and the asset paths can be checked
 offline with the grimoire Wasm validator. The compendium build projects
 committed TOML to JSON and puts the licence and credits beside the outputs.
