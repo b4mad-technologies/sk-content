@@ -96,8 +96,9 @@ function placeCall(
 	const nodes = opts.nodes.map((n) => ({
 		id: nodeId(opts.graph, n.local),
 		name: n.name,
-		...(n.x !== undefined ? { x: n.x } : {}),
-		...(n.y !== undefined ? { y: n.y } : {}),
+		// The tool takes whole graph units; the layouts use half-cell centres.
+		...(n.x !== undefined ? { x: Math.round(n.x) } : {}),
+		...(n.y !== undefined ? { y: Math.round(n.y) } : {}),
 		...(n.elevation !== undefined ? { elevation: n.elevation } : {}),
 		...(n.description !== undefined ? { description: n.description } : {}),
 		...(n.extent_shape_id !== undefined ? { extent_shape_id: n.extent_shape_id } : {}),

@@ -264,7 +264,7 @@ const SCENES: SceneSpec[] = [
 		description: "Unpositioned rooms — adjacency layout only (phase D).",
 		buildCalls: () => {
 			// author_place always stamps metric positions; topology_only needs
-			// pos_present=false — long-tail write_rows (plan gap A2 / layout:none).
+			// pos_present=true, position 0,0 — long-tail write_rows (plan gap A2 / layout:none).
 			const locals = ["entrance", "guard", "hall", "crypt", "treasury"] as const;
 			const names: Record<(typeof locals)[number], string> = {
 				entrance: "Entrance",
@@ -317,7 +317,9 @@ const SCENES: SceneSpec[] = [
 							bundle_id: PROOF_BUNDLE,
 							substrate_id: "indoor",
 							display_name: names[local],
-							pos_present: false,
+							pos_present: true,
+							pos_x: 0,
+							pos_y: 0,
 							pose_elevation_present: false,
 						})),
 					},

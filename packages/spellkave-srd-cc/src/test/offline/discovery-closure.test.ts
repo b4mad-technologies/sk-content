@@ -71,7 +71,7 @@ describe("discovery funnel (offline, target = committed fixtures/) — content-a
 				if (result.shape === "summary" || result.shape === "list" || result.shape === "detail") {
 					return result;
 				}
-				if (result.shape === "schema" && !("found" in result)) return result;
+				if (result.shape === "schema" && "kinds" in result) return result;
 				throw new Error(`discovery-closure test: unexpected query result '${result.shape}'.`);
 			};
 
