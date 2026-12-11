@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import { driveUnitScene, metadataCall, type VerbCall } from "../chapters/verb-runner";
 import { SRD_ART_AUDIENCE, SRD_ART_BUNDLE_ID, SRD_ART_LICENSE, SRD_ART_NAMESPACE } from "./types";
@@ -44,7 +44,7 @@ function assetPath(outputPath: string): string {
 /** Public srd.art.image namespace + one attachment per ingested sprite. */
 export async function generateSrdArtFragment(target?: AuthorTarget): Promise<string> {
 	const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as ArtManifestFile;
-	const attachmentUpdates: import("@spellkave/tool-authoring").SetMetadataUpdate[] = [];
+	const attachmentUpdates: import("@spellkave/author-tools").SetMetadataUpdate[] = [];
 	for (const entry of manifest.entries) {
 		// Effect-family badge PNGs are versioned composition inputs under art/badge.
 		// Only emitted assets participate in the public srd.art.image attachment surface.

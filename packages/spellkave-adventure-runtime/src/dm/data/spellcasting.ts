@@ -3,7 +3,7 @@
  * and class spell-list tags — creation + level-up casters.
  * `docs/spellcasting-substrate.md`.
  */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { SPELL_SLOT_GRANT_NAMESPACE, SPELLCASTING_PROFILE_NAMESPACE } from "../../srd-ids.ts";
 import { SRD_CASTER_PAYLOADS, SRD_CASTER_PROFILES } from "./srd-catalog.ts";
 

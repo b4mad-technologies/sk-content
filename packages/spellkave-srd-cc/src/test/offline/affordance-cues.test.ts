@@ -1,7 +1,7 @@
 // Public action cues are authored presentation facts. This proves the committed
 // fixture contains exactly the bounded speech/movement examples emitted by the
 // generator, rather than merely exercising a private helper.
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { STEP_AFFORDANCE_ID } from "../../chapters/playing-the-game/fragments/grid";
 import { SPEAK_TO_AFFORDANCE_ID } from "../../chapters/playing-the-game/fragments/speech";

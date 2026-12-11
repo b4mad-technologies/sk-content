@@ -3,7 +3,7 @@
 // pattern: offer-vs-resolution-roll
 // → packages/spellkave-world-author/docs/patterns/mastery-gated-attack-variant.md
 // + docs/substrate-verdicts/weapon-mastery-on-hit-riders.md (Push/Cleave/Nick only)
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { driveUnitScene, type VerbCall } from "../../verb-runner";
 import { PRIMARY_CHANNEL_ID } from "../action-economy-units";

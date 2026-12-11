@@ -6,7 +6,7 @@
  * Present-tense contract: docs/kavemouth-quests.md.
  * No world rows here; terminals evaluate offline/live against a view.
  */
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import { BUNDLE } from "./lib/ids.ts";
 import { COMPILED_QUEST_SOURCE } from "./quests.generated.ts";
 

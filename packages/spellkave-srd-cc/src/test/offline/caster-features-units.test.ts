@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { advancementChoicesForClassLevel } from "@spellkave/adventure-runtime/dm/data/advancement";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { describe, expect, it } from "vitest";
 import {
 	advancementChoiceMembers,

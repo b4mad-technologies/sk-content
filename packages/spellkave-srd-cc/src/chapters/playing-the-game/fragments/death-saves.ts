@@ -4,7 +4,7 @@
 // PC death-save clock (sk-609b.18): resources + turn-gated roll action.
 // Unconscious/Stable conditions and the character-at-0-HP attack fold live
 // in conditions.ts / attacks.ts; this fragment owns the clock machinery.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../../flavor/read";
 import {
 	markdownHeadingBlock,

@@ -28,7 +28,7 @@
 
 import type { VerbCall } from "@spellkave/adventure-runtime/dm/lib";
 import { LEVEL_ID, SRD_BUNDLE_ID } from "@spellkave/adventure-runtime/srd-ids";
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import { kavemouthBundleHeaderCall } from "./bundle-header.ts";
 import { BUNDLE } from "./lib/ids.ts";
 import { STORYLINE_NPC_KEYS } from "./quests.ts";

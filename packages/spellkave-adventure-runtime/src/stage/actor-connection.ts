@@ -11,60 +11,60 @@ import {
 	type SnapshotDb,
 	type SpellkaveSession,
 	snapshotDb,
-} from "@spellkave/sdk";
+} from "@spellkave/world-client";
 import {
 	readActorSnapshotRequiredTables,
 	readEntityTagsRequiredTables,
-} from "@spellkave/sdk/readers";
+} from "@spellkave/world-client/readers";
 import { claimBody } from "./actor-claim.ts";
 
 const movementRequiredTables: RequiredTables<
 	[
-		"visible_actor_spatial_location",
-		"visible_manifest_authored_entity",
-		"visible_manifest_authored_entity_coverage",
-		"visible_place_edge",
-		"visible_place_node",
+		"actor_spatial_location",
+		"manifest_authored_entity",
+		"manifest_authored_entity_coverage",
+		"place_edge",
+		"place_node",
 	]
 > = [
 	// ActorClient.adjacentMoves() reads snapshotFromDb(): actor locations,
 	// manifest aliases, and the place graph.
-	"visible_actor_spatial_location",
-	"visible_manifest_authored_entity",
-	"visible_manifest_authored_entity_coverage",
-	"visible_place_edge",
-	"visible_place_node",
+	"actor_spatial_location",
+	"manifest_authored_entity",
+	"manifest_authored_entity_coverage",
+	"place_edge",
+	"place_node",
 ];
 
 const claimRequiredTables: RequiredTables<
 	[
 		"actor",
-		"visible_actor_identity",
-		"visible_manifest_authored_entity",
-		"visible_manifest_authored_entity_coverage",
+		"actor_identity",
+		"manifest_authored_entity",
+		"manifest_authored_entity_coverage",
 	]
 > = [
 	// claimBody(): readActorPrincipals(), readActorIdentityBindings(), and
 	// resolveEntityId() for npc_ceiling/body-* manifest keys.
-	// `actor_identity` is private (#915 PR-5); readActorIdentityBindings()
-	// reads its self-only `visible_actor_identity` view — sufficient here
+	// `raw_actor_identity` is private (#915 PR-5); readActorIdentityBindings()
+	// reads its self-only `actor_identity` view — sufficient here
 	// since claimBody() only ever checks the claiming identity's OWN binding.
 	"actor",
-	"visible_actor_identity",
-	"visible_manifest_authored_entity",
-	"visible_manifest_authored_entity_coverage",
+	"actor_identity",
+	"manifest_authored_entity",
+	"manifest_authored_entity_coverage",
 ];
 
-const reducerObservationRequiredTables: RequiredTables<["visible_evaluation_provenance"]> = [
+const reducerObservationRequiredTables: RequiredTables<["evaluation_provenance"]> = [
 	// createActorClient().move() classifies reducer outcomes from the SDK
 	// provenance buffer in addition to polling actor_spatial_location.
-	"visible_evaluation_provenance",
+	"evaluation_provenance",
 ];
 
-const driverObservationRequiredTables: RequiredTables<["visible_actor_driver_control"]> = [
+const driverObservationRequiredTables: RequiredTables<["actor_driver_control"]> = [
 	// Every Service decision captures this before perception, including the
 	// DM floor and passive watch profile. Control history is not required.
-	"visible_actor_driver_control",
+	"actor_driver_control",
 ];
 
 export const floorTierReaderManifests: readonly ReaderManifest[] = [

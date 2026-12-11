@@ -18,7 +18,7 @@
  * candidate discovery. `buildSpatialNicheAttachment` is that second,
  * independently-callable step.
  */
-import { DEFINE_NICHE_TOOL, WRITE_ROWS_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_NICHE_TOOL, WRITE_ROWS_TOOL } from "@spellkave/author-tools";
 
 import type { VerbCall } from "./scene-driver.ts";
 

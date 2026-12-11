@@ -16,7 +16,7 @@
  *
  * ONE DOCUMENTED EXCEPTION (dm-generic-advancement-metadata M2,
  * `../../../ledger/designs/dm-generic-advancement-metadata.md`):
- * `advancement.ts` depends on `@spellkave/tool-authoring`'s `AuthorTarget`
+ * `advancement.ts` depends on `@spellkave/author-tools`'s `AuthorTarget`
  * type — `srd.advancement_grant`/`srd.advancement_choice` rows are AUTHORED
  * metadata (ADR-0073), not a `cache/`-derived rule table, so reading them
  * needs the SAME connection-level target `src/dm/creation/seat-steps.ts`

@@ -1,5 +1,5 @@
 // pattern: container-with-loot
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { driveUnitScene, type VerbCall } from "./chapters/verb-runner";
 
 type Row = Record<string, unknown>;

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ROW_KIND_NATURAL_KEY } from "@spellkave/world-author";
+import { ROW_KIND_NATURAL_KEY } from "@spellkave/world-manifest";
 import { parse as parseToml } from "smol-toml";
 import type { ChapterUnitSummary } from "../chapters/chapter-types";
 import { armorWeightClass } from "../chapters/equipment/armor-units";

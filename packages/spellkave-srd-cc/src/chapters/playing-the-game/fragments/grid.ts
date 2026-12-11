@@ -1,5 +1,5 @@
 // pattern: bundle-movement-default
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../../flavor/read";
 import {
 	markdownHeadingBlock,

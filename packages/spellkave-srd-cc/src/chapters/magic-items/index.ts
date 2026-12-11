@@ -9,7 +9,7 @@
 //
 // Book order: Magic Items follows Monsters in this package's registry (SRD
 // free-rules places Magic Items after the monster appendix material).
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

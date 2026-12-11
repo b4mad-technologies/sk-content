@@ -15,7 +15,7 @@ import {
 	resolveEntityId,
 	type SnapshotDb,
 	type SpellkaveSession,
-} from "@spellkave/sdk";
+} from "@spellkave/world-client";
 
 /** Thrown when `r_claim_actor` sent successfully but the binding never landed
  * within the timeout — i.e. the server had the request and either rejected it

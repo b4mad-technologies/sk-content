@@ -1,8 +1,8 @@
 // embedded-manifest: {"category": "exact_parser_oracle", "rationale": "the docs provenance regression parses one minimal root envelope to prove metadata paths never become loader includes"}
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { splitIncludedManifestMetadata } from "@spellkave/tool-authoring";
-import { inspectManifest, loadBundleChainDetailed } from "@spellkave/world-author";
+import { splitIncludedManifestMetadata } from "@spellkave/author-tools";
+import { inspectManifest, loadBundleChainDetailed } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { BUNDLE_ROW } from "../../bundle-row";

@@ -1,5 +1,5 @@
 /** Source-backed physical equipment vocabulary, with no instance writes. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 export function equipmentDefinitions(target: AuthorTarget) {
 	const itemIds = new Set(
 		target

@@ -23,7 +23,7 @@
 //   - mark_condition / remove_condition — ApplyStatus / RemoveCondition
 //
 // DAMAGE ROUTING (BL-57): every damaging write uses routeDamage /
-// routeDamageMagnitude from @spellkave/tool-authoring so immunity /
+// routeDamageMagnitude from @spellkave/author-tools so immunity /
 // resistance / vulnerability tags actually matter.
 // pattern: damage-type-routing
 //
@@ -42,7 +42,7 @@
 //   When plan.upcast and SpellCastingOption has a slot_level_2 row, emit a
 //   sibling action debited from spell_slot_2 with dice/instance count from
 //   the option table (base action keeps plan.cost / base dice).
-import { type AuthorTarget, routeDamage } from "@spellkave/tool-authoring";
+import { type AuthorTarget, routeDamage } from "@spellkave/author-tools";
 
 import { readSpells } from "../../open5e/spell";
 import { castingOptionsBySlot } from "../../open5e/spell-casting-option";

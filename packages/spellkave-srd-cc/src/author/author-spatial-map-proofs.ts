@@ -11,8 +11,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { inspectManifest, renderSchemaManifest } from "@spellkave/world-author";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { inspectManifest, renderSchemaManifest } from "@spellkave/world-manifest";
 import { rasterizeSvgToPng } from "@spellkave/world-map/node";
 import {
 	buildSpatialGraphView,

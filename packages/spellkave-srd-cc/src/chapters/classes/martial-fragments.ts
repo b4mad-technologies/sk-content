@@ -3,7 +3,7 @@
 // `classes/index.ts` into barbarian.toml / monk.toml / rogue.toml.
 // Design: bead sk-609b.3 (design trail).
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../flavor/read";
 import type { ChapterUnitSummary } from "../chapter-types";
 import {

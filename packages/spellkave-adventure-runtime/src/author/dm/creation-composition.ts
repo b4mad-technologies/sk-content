@@ -1,6 +1,6 @@
 /** Build-time actor composition for authored NPC fixtures. Runtime creation uses
  * creationSheetActs, identity acts and the atomic starting-kit act on a spawned vessel. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import type { AbilityScores } from "../../dm/creation/draft-state";
 import {
 	equipmentChoiceMenus,

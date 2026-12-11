@@ -1,5 +1,5 @@
-import type { AuthorTarget } from "@spellkave/tool-authoring";
-import { dsl } from "@spellkave/world-author";
+import type { AuthorTarget } from "@spellkave/author-tools";
+import { dsl } from "@spellkave/world-manifest";
 
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { driveUnitScene, type VerbCall } from "../../verb-runner";

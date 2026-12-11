@@ -78,7 +78,7 @@ import {
 	STANDARD_COMBAT_GRID_ID,
 	XP_VALUE_ID,
 } from "@spellkave/adventure-runtime/srd-ids";
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import {
 	initiativeRollExpr,
 	TAKES_TURN_ELIGIBILITY_PRED,

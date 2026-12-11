@@ -1,4 +1,4 @@
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../../flavor/read";
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { RESOURCEFUL_TRAIT_TAG } from "../../character-origins/trait-units";

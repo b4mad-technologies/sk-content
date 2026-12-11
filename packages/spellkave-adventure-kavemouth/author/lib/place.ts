@@ -26,7 +26,7 @@ export type PlaceNodeSpec = {
 	 * 2026-08-03; closed by wiring the param through rather than a
 	 * `spellkave_write_rows` hand-reconstruction, keeping this on the one
 	 * authoring engine). Read by movement-observation tools (e.g.
-	 * `describeArrival`, `@spellkave/tool-authoring`) as a node's own
+	 * `describeArrival`, `@spellkave/author-tools`) as a node's own
 	 * arrival prose, preferred over the graph's own `description` — see
 	 * `placeGraph`'s own `description` param for that graph-level fallback.
 	 */

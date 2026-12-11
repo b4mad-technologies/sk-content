@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import * as worldAuthor from "@spellkave/world-author";
+import * as worldAuthor from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { FIXTURES_DIR } from "../../pipeline";
@@ -34,7 +34,7 @@ describe("human-readable fixture reference", () => {
 			expected:
 				"The authoring-domain owner exports inspectManifest directly for consumers that need canonical TOML projection.",
 			observed:
-				"Runtime inspection finds inspectManifest on @spellkave/world-author without a companion compatibility hop.",
+				"Runtime inspection finds inspectManifest on @spellkave/world-manifest without a companion compatibility hop.",
 			impact:
 				"Content packages reuse the canonical parser while depending on the domain owner rather than a host facade.",
 			references: [FINDING_DETAILS],

@@ -7,8 +7,8 @@
  */
 
 import type { RunEmitter } from "@spellkave/agent-observability";
-import type { DriverToken } from "@spellkave/sdk";
-import { type createPlayerFacingToolMap, invoke } from "@spellkave/session/player-tools";
+import type { DriverToken } from "@spellkave/world-client";
+import { type createPlayerFacingToolMap, invoke } from "@spellkave/host/player-tools";
 import { LEVEL_UP_ENROLL_ACTION_ID } from "./ids";
 
 export interface EnrollLevelUpTraineeConfig {

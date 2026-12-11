@@ -1,13 +1,14 @@
 // Shared verb-call driver for every chapter generator in this package
 // (AGENTS.md "one authoring engine" invariant): drives the SAME AUTHOR-facing
-// tool an agent would call (`@spellkave/tool-authoring`'s
+// tool an agent would call (`@spellkave/author-tools`'s
 // `createAuthorFacingBoundTools`) against a throwaway in-memory workspace, so
 // every fixture byte is rendered/validated through
-// `@spellkave/tool-authoring` -> `@spellkave/world-author` — never
-// hand-rolled TOML, and never a direct `@spellkave/world-author` dependency
+// `@spellkave/author-tools` -> `@spellkave/world-manifest` — never
+// hand-rolled TOML, and never a direct `@spellkave/world-manifest` dependency
 // (that stays tool-authoring's own re-export surface; see
 // `ledger/findings.md` for the two symbols this package needed and how
 // they got there).
+import { localInvocation } from "@spellkave/adventure-runtime/dm/lib";
 import {
 	type AuthorTarget,
 	type AuthorToolContext,
@@ -18,14 +19,14 @@ import {
 	type SetMetadataUpdate,
 	splitIncludedManifestMetadata,
 	stripManifestHeaders,
-} from "@spellkave/tool-authoring";
+} from "@spellkave/author-tools";
 import {
 	driveManifestScene,
 	nodeToolCapability,
 	type VerbCall,
 	VerbRunnerError,
-} from "@spellkave/tool-node";
-import { inspectManifest, renderManifestToml, renderSchemaManifest } from "@spellkave/world-author";
+} from "@spellkave/author-tools/node";
+import { inspectManifest, renderManifestToml, renderSchemaManifest } from "@spellkave/world-manifest";
 import { parse, stringify } from "smol-toml";
 
 import { BUNDLE_ROW } from "../bundle-row";
@@ -38,8 +39,8 @@ import {
 import { dslMacroDefinitionRows } from "./playing-the-game/macro-units";
 import { buildTagValueDefinitionUnits } from "./playing-the-game/tag-value-vocabulary";
 
-export type { VerbCall } from "@spellkave/tool-node";
-export { VerbRunnerError } from "@spellkave/tool-node";
+export type { VerbCall } from "@spellkave/author-tools/node";
+export { VerbRunnerError } from "@spellkave/author-tools/node";
 
 /**
  * Finding #66 workaround (`ledger/archive/findings-details.md`): a bare
@@ -229,7 +230,9 @@ async function runCalls(
 		target === undefined
 			? { workspace, defaultBundle: bundle }
 			: { workspace, defaultBundle: bundle, target };
-	const tools = createAuthorFacingBoundTools(context, { node: nodeToolCapability });
+	const tools = createAuthorFacingBoundTools(context, localInvocation(), {
+		node: nodeToolCapability,
+	});
 	// Post-#2008, the tag-grammar warnings (MF-VAL-297/298) validate every
 	// tagged row against the bundle's DECLARED vocabulary — but a throwaway
 	// unit workspace would otherwise start from `ensureBundleScaffold`'s bare
@@ -728,7 +731,7 @@ export async function driveEntityBatch(
  * `manifest.toml` text: the rendered `[[bundles]]` header followed by one
  * `[[include]]` block per `includePaths` entry (a pure loader-level directive,
  * never schema-validated content — same convention
- * `@spellkave/world-author`'s `authoring-harness.ts` `renderManifestToml`
+ * `@spellkave/world-manifest`'s `authoring-harness.ts` `renderManifestToml`
  * uses).
  */
 export async function renderManifestRoot(
@@ -792,7 +795,7 @@ export async function renderManifestRoot(
  * bare workspace in isolation (mirrors `commitOrReport`'s own target-aware
  * validation augmentation, `authoring-verbs.ts`).
  *
- * The driver itself is `@spellkave/tool-node`'s `driveManifestScene`, the one
+ * The driver itself is `@spellkave/author-tools/node`'s `driveManifestScene`, the one
  * the runtime uses too (sk-jay0.7.174.1); this adds srd-cc's own
  * `overlayGeneratedToml` step.
  */
@@ -800,5 +803,5 @@ export async function driveSrdScene(
 	calls: readonly VerbCall[],
 	target?: AuthorTarget,
 ): Promise<string> {
-	return overlayGeneratedToml(await driveManifestScene(calls, target));
+	return overlayGeneratedToml(await driveManifestScene(calls, localInvocation(), target));
 }

@@ -64,7 +64,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { SetMetadataUpdate } from "@spellkave/tool-authoring";
+import type { SetMetadataUpdate } from "@spellkave/author-tools";
 import { featureHeadingLevel } from "../../markdown/classes";
 import { readClassFeaturesByParentPk } from "../../open5e/class-feature";
 import type { ChapterUnitSummary } from "../chapter-types";

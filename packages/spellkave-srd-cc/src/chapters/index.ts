@@ -3,7 +3,7 @@
 // per-chapter flag AGENTS.md's "Where things go" table calls for: whether
 // this chapter has moved past identity-only content into authored
 // mechanic/behavior rows.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterReaderProseResult, ReaderSubjectAttachment } from "../compendium-metadata";
 import type { ChapterSlice, ChapterUnitSummary } from "./chapter-types";

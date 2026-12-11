@@ -7,7 +7,7 @@
 //   - archetype-manufactured / archetype-natural → definition equipment seed
 //     (+ natural-weapon item rows in the creature file)
 //   - baked-ordinals → `base/monsters/starter-behaviors.toml` (name kept)
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

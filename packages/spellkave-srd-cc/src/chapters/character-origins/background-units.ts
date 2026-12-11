@@ -31,7 +31,7 @@
 //     equipment cross-referencing the Equipment chapter by name) — no
 //     mechanic backs either yet (`ledger/character-origins.md`'s slice plan).
 
-import type { SetMetadataUpdate } from "@spellkave/tool-authoring";
+import type { SetMetadataUpdate } from "@spellkave/author-tools";
 import { readBackgroundFlavor } from "../../flavor/read";
 import {
 	type BackgroundBenefitRecord,

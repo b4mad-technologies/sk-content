@@ -7,7 +7,7 @@
  * cantrips, prepared spells, kit). Built once per cycle from an
  * `AuthorTarget` + class slug — engine stays class-agnostic.
  */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type AdvancementChoiceGroup,
 	advancementChoicesForClassLevel,

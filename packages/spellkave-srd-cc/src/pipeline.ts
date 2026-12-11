@@ -15,9 +15,9 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import { renderManifestIncludeRoot } from "@spellkave/tool-authoring";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { inspectManifest, loadBundleChainDetailed } from "@spellkave/world-author";
+import { renderManifestIncludeRoot } from "@spellkave/author-tools";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { inspectManifest, loadBundleChainDetailed } from "@spellkave/world-manifest";
 import { generateSrdArtFragment } from "./art";
 import { BUNDLE_ROW } from "./bundle-row";
 import { buildDmGrantFragment } from "./chapters/classes/dm-act-catalog";

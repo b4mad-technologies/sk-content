@@ -18,7 +18,7 @@
  */
 
 import { spellSlotGrantsForClassLevel } from "@spellkave/adventure-runtime/dm/data";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import { fixedHitPointsPerLevelForClass } from "../../markdown/character-creation";
 import type { ChapterUnitSummary } from "../chapter-types";

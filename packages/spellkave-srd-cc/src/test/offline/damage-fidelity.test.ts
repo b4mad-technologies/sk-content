@@ -5,7 +5,7 @@
 // 2d6 - 5. Such a weapon now carries the block's literal bonus.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { parseSchemaManifestToml } from "@spellkave/world-author";
+import { parseSchemaManifestToml } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { buildEquipmentSeeds } from "../../chapters/monsters/bestiary-plan";
 

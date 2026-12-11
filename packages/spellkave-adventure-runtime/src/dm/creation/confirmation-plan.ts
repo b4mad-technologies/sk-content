@@ -1,7 +1,7 @@
 // DOC-IMPL: character-creation#confirm-time-authored-acts
 // pattern: derived-value-mechanism
 /** Source-backed sheet values and receipt-ordered authored initialization. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { SPEED_WALK_RESOURCE_ID } from "../../srd-ids.ts";
 import {
 	abilityModifier,

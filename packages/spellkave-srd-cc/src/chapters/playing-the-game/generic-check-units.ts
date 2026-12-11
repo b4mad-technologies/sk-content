@@ -47,7 +47,7 @@
 // scene's own long-standing `flexed` counter). Operator finding: this forces
 // a fail-closed seed on EVERY possible target (finding #35 tax, O(targets) —
 // bit the live gates twice) and merely duplicates what the substrate ALREADY
-// records per attempt — `visible_evaluation_provenance` (die faces +
+// records per attempt — `evaluation_provenance` (die faces +
 // admit/reject) and `world_event` (outcome). RETIRED: `srd/check_succeeded`
 // and its `ModifyResource` frame_write are gone; every one of the 24 verbs'
 // success consequence is now a NO-OP (a `consequence_templates` row with ZERO
@@ -59,7 +59,7 @@
 // frame_writes is valid) or wire an existing one"). This is the simplest
 // valid shape — an event-only action still resolves a real predicate on the
 // real engine, still emits a `world_event` outcome row, and still records the
-// die-face draw in `visible_evaluation_provenance`; there is nothing left for
+// die-face draw in `evaluation_provenance`; there is nothing left for
 // a shared counter to add. Proofs now assert on the TRACE (the contested
 // check already did this) — see `proof-scene.ts`'s own header note and
 // `src/test/live-self-seeding/playing-the-game/proof-scene.test.ts`.

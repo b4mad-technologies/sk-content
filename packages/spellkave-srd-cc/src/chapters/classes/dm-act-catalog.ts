@@ -11,7 +11,7 @@ import {
 	SRD_BACKGROUND_CATALOG,
 	SRD_CLASS_CATALOG,
 } from "@spellkave/adventure-runtime/dm/data/srd-catalog";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { driveUnitScene, type VerbCall } from "../verb-runner";
 
 export interface DmGrantCatalogue {

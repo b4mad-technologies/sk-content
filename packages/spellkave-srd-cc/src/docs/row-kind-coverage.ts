@@ -159,7 +159,7 @@ export interface CatalogueIdentityShape {
  * page.
  *
  * The natural-key column is READ from the kernel registry rather than restated
- * here; pass `ROW_KIND_NATURAL_KEY` from `@spellkave/world-author`. Taking it
+ * here; pass `ROW_KIND_NATURAL_KEY` from `@spellkave/world-manifest`. Taking it
  * as an argument is deliberate: it keeps this module free of the wasm-backed
  * import, so anything that only needs the classification stays cheap.
  *

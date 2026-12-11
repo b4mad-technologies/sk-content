@@ -8,7 +8,7 @@
  * builder a DM brain calls at dispatch time to grant one or more already-
  * defined capabilities to one actor.
  */
-import { WRITE_ROWS_TOOL } from "@spellkave/tool-authoring";
+import { WRITE_ROWS_TOOL } from "@spellkave/author-tools";
 
 import type { VerbCall } from "./scene-driver.ts";
 

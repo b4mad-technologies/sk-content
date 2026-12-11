@@ -10,8 +10,8 @@
  * Nothing here names a bundle or a story. Tables are kernel/SRD surfaces.
  */
 
-import type { ReaderManifest } from "@spellkave/sdk";
-import { readManipulationContextRequiredTables } from "@spellkave/sdk/readers";
+import type { ReaderManifest } from "@spellkave/world-client";
+import { readManipulationContextRequiredTables } from "@spellkave/world-client/readers";
 
 /** Read-only definition catalog consumed by creation and advancement plans.
  * `createLiveAuthorTarget` supplies the catalog adapter; the DM writes through
@@ -38,7 +38,7 @@ export const DM_LIVE_AUTHOR_READER_MANIFEST = {
 		// `public_reference_metadata` carries; omitting it reintroduces #2417.
 		"metadata_namespace_definition",
 		"public_metadata_attachment",
-		"visible_metadata_attachment",
+		"metadata_attachment",
 		"public_reference_metadata",
 		// Class-list menus (Ranger/Paladin/Wizard prepared + cantrips) read
 		// `srd.spell.list.<class>` via entity_definition_tag. Without this
@@ -48,7 +48,7 @@ export const DM_LIVE_AUTHOR_READER_MANIFEST = {
 		"dsl_macro_definition",
 		"modifier_target_definition",
 		"equipment_slot_definition",
-		"visible_target_condition",
+		"target_condition",
 	],
 } as const;
 
@@ -64,16 +64,16 @@ export const DM_SEAT_FLOOR_READERS: readonly ReaderManifest[] = [
 	{ requiredTables: readManipulationContextRequiredTables },
 	{
 		requiredTables: [
-			"visible_trace",
+			"trace",
 			"affordance_template",
 			"place_edge_affordance",
-			"visible_place_graph_definition",
+			"place_graph_definition",
 			"entity",
-			"visible_entity_tag",
-			"visible_entity_tag_coverage",
+			"entity_tag",
+			"entity_tag_coverage",
 			"entity_description",
-			"visible_entity_location",
-			"visible_target_condition",
+			"entity_location",
+			"target_condition",
 			"seat",
 		],
 	},
@@ -85,28 +85,28 @@ export const DM_SEAT_FLOOR_READERS: readonly ReaderManifest[] = [
  * (`packages/spellkave-sdk/src/connection.ts`), so without this the snapshot
  * is empty and the DM silently never sees a blow. `subscribeReaders` is
  * ADDITIVE, so it composes with the DM floor already on the connection.
- * `actor` (public, world-readable, unlike `visible_actor_identity`) backs the
- * interim seatless rule (sk-h2i / sk-dhu). `visible_target_condition` and
- * `visible_object_state` serve the kill-time XP duty (sk-0m4.27). The last
+ * `actor` (public, world-readable, unlike the scoped `actor_identity` view) backs the
+ * interim seatless rule (sk-h2i / sk-dhu). `target_condition` and
+ * `object_state` serve the kill-time XP duty (sk-0m4.27). The last
  * six are the authored cast, faction membership and present/living roster.
  */
 export const INITIATIVE_WATCH_READERS: readonly ReaderManifest[] = [
 	{
 		requiredTables: [
-			"visible_event_apply_consequence",
-			"visible_event_resource_delta",
+			"event_apply_consequence",
+			"event_resource_delta",
 			"action_definition",
-			"visible_session",
+			"session",
 			"actor",
-			"visible_target_condition",
-			"visible_object_state",
-			"visible_manifest_authored_entity",
-			"visible_manifest_authored_entity_coverage",
-			"visible_actor_spatial_location",
-			"visible_entity_tag",
-			"visible_entity_tag_coverage",
-			"visible_role_binding",
-			"visible_actor_identity",
+			"target_condition",
+			"object_state",
+			"manifest_authored_entity",
+			"manifest_authored_entity_coverage",
+			"actor_spatial_location",
+			"entity_tag",
+			"entity_tag_coverage",
+			"role_binding",
+			"actor_identity",
 		],
 	},
 ];
@@ -117,11 +117,11 @@ export const INITIATIVE_WATCH_READERS: readonly ReaderManifest[] = [
 export const KILL_XP_WATCH_READERS: readonly ReaderManifest[] = [
 	{
 		requiredTables: [
-			"visible_event_resource_delta",
-			"visible_target_condition",
-			"visible_object_state",
-			"visible_manifest_authored_entity",
-			"visible_manifest_authored_entity_coverage",
+			"event_resource_delta",
+			"target_condition",
+			"object_state",
+			"manifest_authored_entity",
+			"manifest_authored_entity_coverage",
 		],
 	},
 ];
@@ -130,47 +130,47 @@ export const KILL_XP_WATCH_READERS: readonly ReaderManifest[] = [
 export const XP_THRESHOLD_WATCH_READERS: readonly ReaderManifest[] = [
 	{
 		requiredTables: [
-			"visible_object_state",
-			"visible_actor_spatial_location",
-			"visible_manifest_authored_entity",
-			"visible_manifest_authored_entity_coverage",
+			"object_state",
+			"actor_spatial_location",
+			"manifest_authored_entity",
+			"manifest_authored_entity_coverage",
 			"entity",
 			"actor",
 		],
 	},
 ];
 
-/** The quest-XP watch's tables. `visible_manifest_authored_entity` maps authored keys
+/** The quest-XP watch's tables. `manifest_authored_entity` maps authored keys
  * onto live ids (without it no terminal ever satisfies); the last two serve a
  * host that answers the present-party resolver by co-location
- * (`visible_actor_spatial_location` via `readActorSnapshot`; without it the
+ * (`actor_spatial_location` via `readActorSnapshot`; without it the
  * resolver sees no companion anywhere and silently rebuilds the hero-only
  * grant it exists to replace, sk-awlo.15). Order is oracle-recorded. */
 export const QUEST_XP_WATCH_READERS: readonly ReaderManifest[] = [
 	{
 		requiredTables: [
-			"visible_manifest_authored_entity",
-			"visible_manifest_authored_entity_coverage",
-			"visible_target_condition",
+			"manifest_authored_entity",
+			"manifest_authored_entity_coverage",
+			"target_condition",
 			"entity",
 			"actor",
-			"visible_object_state",
-			"visible_actor_spatial_location",
-			"visible_entity_containment",
+			"object_state",
+			"actor_spatial_location",
+			"entity_containment",
 		],
 	},
 ];
 
-/** The companion-bond watch's tables: hero markers (`visible_object_state`,
- * an NPC-tool read, not DSL) and id resolution (`visible_manifest_authored_entity`).
+/** The companion-bond watch's tables: hero markers (`object_state`,
+ * an NPC-tool read, not DSL) and id resolution (`manifest_authored_entity`).
  * Neither is in the connection baseline; without them the snapshot is empty
  * and the watch silently never fires. */
 export const COMPANION_BOND_WATCH_READERS: readonly ReaderManifest[] = [
 	{
 		requiredTables: [
-			"visible_object_state",
-			"visible_manifest_authored_entity",
-			"visible_manifest_authored_entity_coverage",
+			"object_state",
+			"manifest_authored_entity",
+			"manifest_authored_entity_coverage",
 		],
 	},
 ];

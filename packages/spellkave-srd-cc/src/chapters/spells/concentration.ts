@@ -28,7 +28,7 @@
 // ConditionDelta hook that removes themselves when concentrating ends on
 // the SAME holder (self-buff / self-target). Cross-entity buffs on a
 // different target than the concentrator are residual honesty.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterUnitSummary } from "../chapter-types";
 import {

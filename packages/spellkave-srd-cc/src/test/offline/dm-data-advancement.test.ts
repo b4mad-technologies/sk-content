@@ -18,9 +18,9 @@ import {
 	advancementGrantsForClassLevel,
 	grantableAdvancementCapabilities,
 } from "@spellkave/adventure-runtime/dm/data/advancement";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { renderSchemaManifest, validateManifestToml } from "@spellkave/world-author";
+import type { AuthorTarget } from "@spellkave/author-tools";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { renderSchemaManifest, validateManifestToml } from "@spellkave/world-manifest";
 import { beforeAll, describe, expect, it } from "vitest";
 import { BUNDLE_ROW } from "../../bundle-row";
 import { advancementMetadataUpdates } from "../../chapters/classes/advancement-metadata-units";

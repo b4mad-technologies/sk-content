@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { loadBundleChainDetailed } from "@spellkave/world-author";
+import { loadBundleChainDetailed } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { magicItemSrdText } from "../../chapters/magic-items";
 import { buildMagicItemUnits } from "../../chapters/magic-items/magic-item-units";

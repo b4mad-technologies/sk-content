@@ -1,6 +1,6 @@
 // Chapter generator: Playing the Game (SRD 5.2.1). Fragment builders live
 // beside their generated review units under ./fragments/.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

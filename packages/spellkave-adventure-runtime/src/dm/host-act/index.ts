@@ -17,7 +17,7 @@
  * (ADR-0103); `dmEntityKey` only names the holder of the may-do capability.
  */
 
-import { DEFINE_ACTION_VERB_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_ACTION_VERB_TOOL } from "@spellkave/author-tools";
 import { CREATURE_NICHE_TAG } from "../../srd-ids.ts";
 import { buildCapabilityGrant, type VerbCall } from "../lib/index.ts";
 

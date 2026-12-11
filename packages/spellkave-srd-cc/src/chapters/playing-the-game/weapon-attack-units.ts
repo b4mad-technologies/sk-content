@@ -50,7 +50,7 @@
 // `proficiencyLevelExpr`/finesse-aware scoring is a real, larger-blast-radius
 // follow-up this probe does not attempt.
 //
-import { routeDamageMagnitude } from "@spellkave/tool-authoring";
+import { routeDamageMagnitude } from "@spellkave/author-tools";
 import {
 	feetToMillimetres,
 	WEAPON_ATTACK_RANGE_SLOT_ID,
@@ -446,7 +446,7 @@ export function monsterDeathFrameWrite(
  * sk-jay0.1.8.63.40: a missed attack used to leave the TARGET perceiving
  * nothing — every `/miss` consequence across this package authored
  * `frame_writes: []` (a miss changes no resource, so
- * `visible_event_resource_delta` has nothing to report — `fragments/
+ * `event_resource_delta` has nothing to report — `fragments/
  * attacks.ts`'s own module header), and no comparable trace existed either.
  * A miss now leaves a perceivable TRACE, the exact shape speech already
  * uses (`fragments/speech.ts`'s `speechInscribeFrameWrite`, the
@@ -478,7 +478,7 @@ export function monsterDeathFrameWrite(
  * the TARGET, and any bystander co-located with them, only. The attacker
  * never gets a duplicate line from their own inscription: the builder skips
  * a trace whose `inscribed_by` is the current actor's own id
- * (`@spellkave/sdk`'s `world-events/builder.ts`, the same rule
+ * (`@spellkave/world-client`'s `world-events/builder.ts`, the same rule
  * `speech_heard` already applies, sk-dms.17).
  */
 export const ATTACK_MISS_TRACE_KIND_ID = `${BUNDLE_ID}/attack-miss`;

@@ -10,7 +10,7 @@
 
 import type { VerbCall } from "@spellkave/adventure-runtime/dm/lib";
 import { FACTION_MONSTERS_TAG, SRD_BUNDLE_ID } from "@spellkave/adventure-runtime/srd-ids";
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import { BUNDLE, GRAPHS, nodeId } from "./lib/ids.ts";
 import { Q4_FANATIC_PROOF_ENTITY_DEF } from "./loot-drop.ts";
 

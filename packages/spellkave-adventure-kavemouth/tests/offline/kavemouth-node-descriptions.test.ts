@@ -2,9 +2,9 @@ import {
 	type AuthorToolContext,
 	type AuthorWorkspace,
 	queryToolDef,
-} from "@spellkave/tool-authoring";
-import { bindTool } from "@spellkave/tool-runtime";
-import { loadFlattened } from "@spellkave/world-author";
+} from "@spellkave/author-tools";
+import { bindTool } from "@spellkave/tool-contracts/runtime";
+import { loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect } from "vitest";
 import { findingEvidence } from "../../../spellkave-srd-cc/src/test/srd-coverage/evidence";
 import { bramble_crypt } from "../../author/bramble-crypt";

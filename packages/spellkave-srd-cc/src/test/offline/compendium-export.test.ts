@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inspectManifest, loadBundleChainDetailed } from "@spellkave/world-author";
+import { inspectManifest, loadBundleChainDetailed } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { SRD_DOCS_PAGE, srdRootMetadata } from "../../compendium-metadata";
 import { catalogueEntriesFromManifest, docsLinkTargetsFromManifest } from "../../docs/catalogue";

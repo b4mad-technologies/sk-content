@@ -2,7 +2,7 @@
 // pattern: mastery-gated-attack-variant
 // → packages/spellkave-world-author/docs/patterns/mastery-gated-attack-variant.md
 // K-A: core/resolution_roll_modifier + peers_near_target (classes.md:7039-7043).
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { WEAPON_SUBJECT } from "../../equipment/weapon-subject";
 import { WEAPON_RANGE_TAG_PREFIX } from "../../equipment/weapon-tag-values";

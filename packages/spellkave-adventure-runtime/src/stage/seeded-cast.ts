@@ -14,7 +14,7 @@
  * over the operator's own `spacetime sql` path: the local CLI identity
  * published the module, so it sees every row. It must not read a player's
  * snapshot. Since
- * 2a6e6dca98 the public `visible_manifest_authored_entity` view admits only
+ * 2a6e6dca98 the public `manifest_authored_entity` view admits only
  * the caller's own subjects, so a freshly claimed hero resolves its own key
  * and nothing else — every NPC looked "missing" (sk-jay0.7.274).
  */

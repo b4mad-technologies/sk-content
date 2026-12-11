@@ -3,7 +3,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { FLAVOR_ROOT, parseFlavorMarkdown, readGearFlavor } from "../../flavor/read";
 import { CACHE_MARKDOWN_DIR } from "../../markdown/paths.ts";
 import {

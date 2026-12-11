@@ -45,7 +45,7 @@
  * the bond (Key B) still gates commanding at all on either channel.
  */
 
-import { DEFINE_ACTION_VERB_TOOL, DEFINE_AFFORDANCE_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_ACTION_VERB_TOOL, DEFINE_AFFORDANCE_TOOL } from "@spellkave/author-tools";
 import { CREATURE_NICHE_TAG, DEAD_CONDITION_ID } from "../../srd-ids.ts";
 import type { VerbCall } from "../lib/index.ts";
 import { type CompanionBondConfig, companionBondIds } from "./bond.ts";

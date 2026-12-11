@@ -1,7 +1,7 @@
 // Walk PLAYER identity, scene, independent manipulation facts and sensing syntax.
 // Every disclosed capability, action and template round-trips through the author
 // query tool. Discovery never asserts that a target/action combination is legal.
-import type { ManipulationContext } from "@spellkave/sdk";
+import type { ManipulationContext } from "@spellkave/world-client";
 import { expect } from "vitest";
 
 import type { DiscoveryDetailResult, DiscoveryQueryExecutor } from "./discovery-closure";

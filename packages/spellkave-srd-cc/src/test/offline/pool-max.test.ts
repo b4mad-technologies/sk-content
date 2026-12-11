@@ -4,7 +4,7 @@
 // generated shape and the table rows a regression would most likely move.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { parseSchemaManifestToml } from "@spellkave/world-author";
+import { parseSchemaManifestToml } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import {
 	poolMaxBodySource,

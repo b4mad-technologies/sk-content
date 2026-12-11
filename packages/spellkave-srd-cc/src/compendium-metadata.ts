@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { renderManifestInclude } from "@spellkave/tool-authoring";
+import { renderManifestInclude } from "@spellkave/author-tools";
 import { parse as parseToml } from "smol-toml";
 import { BUNDLE_ROW } from "./bundle-row";
 import { renderManifestRoot } from "./chapters/verb-runner";

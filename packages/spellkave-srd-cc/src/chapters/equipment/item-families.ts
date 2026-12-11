@@ -1,5 +1,5 @@
 /** Family labels and the few numeric facts the source states. No new action DSL. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import type { ChapterUnitSummary } from "../chapter-types.ts";
 import { driveUnitScene, metadataCall } from "../verb-runner.ts";
 

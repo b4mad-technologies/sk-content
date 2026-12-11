@@ -2,7 +2,7 @@
 // Martial L1-4 slice 2: remaining feature mechanizations.
 // Design: bead sk-609b.3 (design trail) (slice 2 extension).
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../flavor/read";
 import type { ChapterUnitSummary } from "../chapter-types";
 import {

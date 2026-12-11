@@ -7,7 +7,7 @@
 // Design: `bead sk-609b.4 (design trail)` +
 // `docs/caster-features-l1-4.md`. Second Wind shape for spend resources;
 // Help/Dodge for condition grants; shared `srd.advancement_choice` member rows (docs/advancement-choice.md).
-import type { AuthorTarget, SetMetadataUpdate } from "@spellkave/tool-authoring";
+import type { AuthorTarget, SetMetadataUpdate } from "@spellkave/author-tools";
 import { readResourceFlavor, resourceFlavorSlug } from "../../flavor/read";
 import {
 	type ClassFeatureRecord,

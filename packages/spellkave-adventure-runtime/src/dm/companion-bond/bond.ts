@@ -10,7 +10,7 @@
  * helpers. Kavemouth activates through author/dm-acts.ts.
  */
 
-import { DEFINE_ACTION_VERB_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_ACTION_VERB_TOOL } from "@spellkave/author-tools";
 import { CREATURE_NICHE_TAG, ITEM_GEAR_TAG } from "../../srd-ids.ts";
 import { type HostActConfig, personaSlug } from "../host-act/index.ts";
 import type { VerbCall } from "../lib/index.ts";

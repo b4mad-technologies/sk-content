@@ -141,7 +141,7 @@ const GENERIC_CHECK_AFFORDANCE_ANCHOR =
  * (`crates/spellkave-validate/src/refs.rs`) actually validates for a
  * manipulation-dispatchable action's non-empty `on_success` requirement. The
  * predicate still resolves on the real engine either way — `world_event`
- * records the outcome, `visible_evaluation_provenance` records the die-face
+ * records the outcome, `evaluation_provenance` records the die-face
  * draw — so proofs now assert on THAT trace instead of a shared counter.
  *
  * NICHE_ID, REWORKED (slice 3.1, design draft's own "Slice 3" item 1 —
@@ -347,7 +347,7 @@ export async function buildGenericCheckAffordancesFragment(): Promise<{
 		"# fragment used to write on every success is GONE (see",
 		'# generic-check-units.ts\'s own module header, "CONSEQUENCE, RETIRED", for',
 		"# the MF-VAL-222 grounding of the no-op shape). Proofs assert on the",
-		"# TRACE instead — visible_evaluation_provenance + world_event.",
+		"# TRACE instead — evaluation_provenance + world_event.",
 		"#",
 		"# Per-target seed precondition (finding #35) unchanged from",
 		"# the DC-ladder resource rows above: any entity meant to be a legal check",

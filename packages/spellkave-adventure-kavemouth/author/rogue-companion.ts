@@ -17,7 +17,7 @@ import {
 import type { AbilityScores } from "@spellkave/adventure-runtime/dm/creation/draft-state";
 import type { VerbCall } from "@spellkave/adventure-runtime/dm/lib";
 import { SRD_BUNDLE_ID } from "@spellkave/adventure-runtime/srd-ids";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { kavemouthBundleHeaderCall } from "./bundle-header.ts";
 import { ROGUE_COMPANION_ENTITY_KEY } from "./companion-party.ts";
 import { kavemouthCreationStarterKit } from "./creation-kit.ts";

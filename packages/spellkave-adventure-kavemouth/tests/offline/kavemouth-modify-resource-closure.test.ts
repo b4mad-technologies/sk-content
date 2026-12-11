@@ -14,7 +14,7 @@
 
 import { join } from "node:path";
 import { LEVEL_UP_OFFER_ACCEPTED_RESOURCE_ID } from "@spellkave/adventure-runtime/dm/level-up";
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { FIXTURES_DIR } from "../../../spellkave-srd-cc/src/pipeline";
 import { FIXTURE_ROOT } from "../../author/lib/paths";

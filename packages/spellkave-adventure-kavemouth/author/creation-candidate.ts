@@ -15,7 +15,7 @@ import {
 	STANDARD_REACH_MM,
 	VOCAL_COMMUNICATION_TAG,
 } from "@spellkave/adventure-runtime/srd-ids";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { BUNDLE, GRAPHS, nodeId } from "./lib/ids.ts";
 import {
 	questAcceptedState,

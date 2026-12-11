@@ -1,5 +1,5 @@
 // DOC-IMPL: compendium-export#legacy-contract
-import { inspectManifest, ROW_KIND_NATURAL_KEY } from "@spellkave/world-author";
+import { inspectManifest, ROW_KIND_NATURAL_KEY } from "@spellkave/world-manifest";
 
 import { docsForKind, generatorForChapter, patternsFromToml, tomlExcerpt } from "./author";
 import { isCatalogEntityId, kindChapterForId, REQUIRED_RESOURCES, slugFromId } from "./catalog";

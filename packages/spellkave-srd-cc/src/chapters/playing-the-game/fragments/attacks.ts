@@ -1,6 +1,6 @@
 // DOC-IMPL: attack-and-damage#the-pipeline-offer-to-hit
 // pattern: post-commit-hit-reaction
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { MAIN_HAND_SLOT_LOCAL_ID } from "../../equipment/armor-units";

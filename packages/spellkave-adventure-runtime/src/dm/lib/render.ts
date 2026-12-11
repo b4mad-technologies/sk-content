@@ -2,8 +2,8 @@
  * DM Runtime Library core (ADR-0096, S2 — `dm-runtime-library-arc.md`) —
  * the render step: `VerbCall[]` -> manifest TOML, in memory.
  *
- * A thin, deliberate wrapper around `@spellkave/tool-node`'s
- * `driveManifestScene` — the SAME `@spellkave/tool-authoring` authoring-
+ * A thin, deliberate wrapper around `@spellkave/author-tools/node`'s
+ * `driveManifestScene` — the SAME `@spellkave/author-tools` authoring-
  * verb driver the fixtures PIPELINE uses ("one authoring engine",
  * `../../../AGENTS.md`) — over a FRESH in-memory workspace per call. Never
  * writes a file under `fixtures/`: a runtime delta is not a build-time
@@ -21,10 +21,11 @@
  * `resources.ts`) is a pure function of its typed input for exactly this
  * reason.
  */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
+import { localInvocation } from "./invocation.ts";
 import { driveManifestScene, type VerbCall } from "./scene-driver.ts";
 
-export type { AuthorTarget } from "@spellkave/tool-authoring";
+export type { AuthorTarget } from "@spellkave/author-tools";
 export type { VerbCall } from "./scene-driver.ts";
 export { VerbRunnerError } from "./scene-driver.ts";
 
@@ -41,5 +42,5 @@ export async function renderRuntimeDelta(
 	calls: readonly VerbCall[],
 	target?: AuthorTarget,
 ): Promise<string> {
-	return driveManifestScene(calls, target);
+	return driveManifestScene(calls, localInvocation(), target);
 }

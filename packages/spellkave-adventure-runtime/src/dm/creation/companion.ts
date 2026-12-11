@@ -5,7 +5,7 @@
  * fixture deltas avoid duplicate state seeds in one apply (MF-VAL-270).
  */
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type CandidatePlacement,
 	type CreationStarterKit,

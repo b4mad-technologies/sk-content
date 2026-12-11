@@ -47,7 +47,7 @@
 // (`entity_def_id`-keyed) before this chapter ever sees it. The RENDERED
 // file layout is unchanged from the per-entity directive; only the internal
 // render cost is.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { inspectManifest, loadBundleChainDetailed, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadBundleChainDetailed, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { FIXTURES_DIR } from "../../fixture-paths";
 

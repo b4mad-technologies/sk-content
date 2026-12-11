@@ -105,7 +105,7 @@
  * holds two independent watch capabilities — the ADR-0085 upsert key never
  * collides, and the region-wide grant stays untouched. This is what lets
  * Aldwin's own seat read the candidate's presence/state off his OWN
- * connection's ordinary subscribed snapshot (`@spellkave/sdk`'s
+ * connection's ordinary subscribed snapshot (`@spellkave/world-client`'s
  * `readActorSnapshot`) before he ever leaves the inn — see
  * `@spellkave/adventure-runtime/dm/seat` (`create-dm-seat.ts`) for the walk rule this
  * unlocks. UNPROVEN WITHOUT A LIVE NODE: whether a `place_graph` extent

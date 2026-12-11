@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { inspectManifest, loadBundleChainDetailed, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadBundleChainDetailed, loadFlattened } from "@spellkave/world-manifest";
 import { parse as parseToml } from "smol-toml";
 import { describe, expect, it } from "vitest";
 

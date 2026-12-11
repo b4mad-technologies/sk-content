@@ -1,7 +1,7 @@
 // Offline coverage for spellcasting substrate (docs/spellcasting-substrate.md).
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { SetMetadataUpdate } from "@spellkave/tool-authoring";
+import type { SetMetadataUpdate } from "@spellkave/author-tools";
 import { describe, expect } from "vitest";
 
 import {

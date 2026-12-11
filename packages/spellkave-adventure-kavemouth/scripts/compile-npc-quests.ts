@@ -2,11 +2,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import {
 	compileNpcQuestLegacySource,
 	compileNpcQuestSource,
-} from "@spellkave/world-author/npc-quests";
+} from "@spellkave/world-manifest/npc-quests";
 import { QUEST_REFERENCE_ROOTS } from "../author/quest-reference-worlds.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));

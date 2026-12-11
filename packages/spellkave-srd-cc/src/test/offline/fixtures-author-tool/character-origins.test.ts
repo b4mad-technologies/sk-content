@@ -5,7 +5,7 @@
 // `entity_definitions` rows, tagged `srd.species` + `srd.species.<slug>` +
 // `srd.creature_size.<category>`, plus the def-level `srd/size` +
 // `srd/speed-walk` structural facts (`species-units.ts`'s own module header).
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { describe, expect, it } from "vitest";
 
 import { buildBackgroundUnits } from "../../../chapters/character-origins/background-units";

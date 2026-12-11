@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { metadataCall, VerbRunnerError } from "../../chapters/verb-runner";

@@ -1,7 +1,7 @@
 // L12b rest-boundary resource refill + Arcane Recovery / Magical Cunning.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { parseSchemaManifestToml } from "@spellkave/world-author";
+import { parseSchemaManifestToml } from "@spellkave/world-manifest";
 import { describe, expect } from "vitest";
 import {
 	HIT_DICE_SPENT_ID,

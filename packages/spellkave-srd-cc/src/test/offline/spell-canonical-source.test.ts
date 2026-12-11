@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { loadBundleChainDetailed } from "@spellkave/world-author";
+import { loadBundleChainDetailed } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { buildSpellUnits } from "../../chapters/spells/spell-units";

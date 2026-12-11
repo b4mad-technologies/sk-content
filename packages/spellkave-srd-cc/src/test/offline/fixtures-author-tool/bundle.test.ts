@@ -3,7 +3,7 @@
 // ci-allow(embedded-manifest-schema): author-tool malformed bundle inputs - deliberately broken TOML
 import { join } from "node:path";
 
-import * as companionAgent from "@spellkave/tool-authoring";
+import * as companionAgent from "@spellkave/author-tools";
 import { describe, expect, it } from "vitest";
 
 import { BUNDLE_ID } from "../../../chapters/playing-the-game/index";

@@ -21,7 +21,7 @@ import {
 	renderRuntimeDelta,
 	setToExactValueDeltaSource,
 } from "@spellkave/adventure-runtime/dm/lib";
-import { inspectManifest } from "@spellkave/world-author";
+import { inspectManifest } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 const TEST_BUNDLE = "test_dm_lib";

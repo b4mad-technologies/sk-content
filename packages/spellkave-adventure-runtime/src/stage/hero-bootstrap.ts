@@ -8,9 +8,9 @@ import {
 	enqueueAndWaitManifestApply,
 	type SpellkaveSession,
 	snapshotDb,
-} from "@spellkave/sdk";
-import { presenceActRequiredTables } from "@spellkave/session/player-tools";
-import { liveNodeToken } from "@spellkave/tool-node";
+} from "@spellkave/world-client";
+import { presenceActRequiredTables } from "@spellkave/host/player-tools";
+import { liveNodeToken } from "@spellkave/author-tools/node";
 import { stringify } from "smol-toml";
 import {
 	type HeroSeatLocation,
@@ -40,7 +40,7 @@ async function connectPublisher(options: { url: string; db: string }) {
 						"manifest_apply_digest",
 						"manifest_apply_outcome",
 						"entity_definition",
-						"visible_place_node",
+						"place_node",
 					],
 				},
 			],
@@ -91,7 +91,7 @@ export async function bootstrapHeroSeat(
 		const definition = [...publisher.conn.db.entityDefinition.iter()].find(
 			(row) => row.entityDefId === options.blueprintId,
 		);
-		const node = [...publisher.conn.db.visiblePlaceNode.iter()].find(
+		const node = [...publisher.conn.db.placeNode.iter()].find(
 			(row) => row.nodeId === options.nodeId,
 		);
 		if (!definition || !node)
@@ -136,9 +136,9 @@ export async function bootstrapHeroSeat(
 					{
 						requiredTables: [
 							...presenceActRequiredTables,
-							"visible_evaluation_provenance",
-							"visible_role_binding",
-							"visible_actor_identity",
+							"evaluation_provenance",
+							"role_binding",
+							"actor_identity",
 						],
 					},
 				],
@@ -146,7 +146,7 @@ export async function bootstrapHeroSeat(
 			callbacks,
 		);
 		await caller.ready;
-		const binding = [...caller.conn.db.visibleRoleBinding.iter()].find(
+		const binding = [...caller.conn.db.roleBinding.iter()].find(
 			(row) => row.bindingId === bindingId,
 		);
 		if (!binding?.presenceEntityId)
@@ -175,7 +175,7 @@ export async function bootstrapHeroSeat(
 		// Re-subscribe after the receipt so the discovery proof uses committed rows.
 		await caller.replaceReaderManifests([
 			...heroSeatReaderManifests,
-			{ requiredTables: ["visible_role_binding"] },
+			{ requiredTables: ["role_binding"] },
 		]);
 		const opened = seats().filter((seat) => seat.drafting && !seat.claimed);
 		const openedSeat = opened[0];

@@ -6,7 +6,7 @@
  * `targetLevel` is legal when `lastAppliedLevel < targetLevel`. The seat
  * still owns world reads; this module only shapes the draft.
  */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type AdvancementChoiceGroup,
 	advancementChoicesForClassLevel,

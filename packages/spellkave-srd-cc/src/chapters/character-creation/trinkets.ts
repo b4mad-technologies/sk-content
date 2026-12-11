@@ -1,7 +1,7 @@
 /** Trinket table rows. The cell is the identity. No cost or weight is in the source. */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { CACHE_MARKDOWN_DIR } from "../../markdown/paths.ts";
 import type { ChapterUnitSummary } from "../chapter-types.ts";
 import { driveUnitScene } from "../verb-runner.ts";

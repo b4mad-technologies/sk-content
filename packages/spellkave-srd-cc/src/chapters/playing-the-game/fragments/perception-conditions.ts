@@ -5,7 +5,7 @@
 // party's capability facts from the roll-bias gate pool
 // (`manipulation_spatial_gate_facts` → `subject_capability_facts`).
 // Design: docs/substrate-verdicts/perception-kernel-design.md
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { driveUnitScene, type VerbCall } from "../../verb-runner";

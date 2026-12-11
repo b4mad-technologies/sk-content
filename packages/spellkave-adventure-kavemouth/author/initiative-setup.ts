@@ -1,6 +1,6 @@
 // pattern: role-driven-brain
 import type { VerbCall } from "@spellkave/adventure-runtime/dm/lib";
-import { DEFINE_ACTION_VERB_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_ACTION_VERB_TOOL } from "@spellkave/author-tools";
 import { adventureCast } from "./cast.ts";
 import { CALL_INITIATIVE_ACTION_LOCAL_ID, CRYPT_FIGHT_SESSION_DEF_ID } from "./lib/entity-keys.ts";
 import { BUNDLE } from "./lib/ids.ts";

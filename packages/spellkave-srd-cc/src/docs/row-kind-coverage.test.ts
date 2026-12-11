@@ -16,7 +16,7 @@ import {
 	describeManifestSchema,
 	ROW_KIND_COMPOSITE_KEY,
 	ROW_KIND_NATURAL_KEY,
-} from "@spellkave/world-author";
+} from "@spellkave/world-manifest";
 import { parse as parseToml } from "smol-toml";
 import { describe, expect, it } from "vitest";
 

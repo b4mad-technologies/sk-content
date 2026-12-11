@@ -5,8 +5,8 @@ import {
 	readEntityTags,
 	readObjectStateInt,
 	resolveEntityId,
-} from "@spellkave/sdk";
-import type { SnapshotDb } from "@spellkave/sdk/replay";
+} from "@spellkave/world-client";
+import type { SnapshotDb } from "@spellkave/world-client/snapshot";
 import { DEAD_CONDITION_ID, FACTION_MONSTERS_TAG, FACTION_PARTY_TAG } from "../../srd-ids.ts";
 
 /**
@@ -25,8 +25,8 @@ export function encounterParticipants(
 	defender: string,
 	hostileActorKeys: readonly string[],
 ): string[] {
-	const anchor = readActorSnapshot(db, asEntityRef(defender))?.current_node_id;
-	if (!anchor || readActorSnapshot(db, asEntityRef(attacker))?.current_node_id !== anchor)
+	const anchor = readActorSnapshot(db, asEntityRef(defender))?.place_node_id;
+	if (!anchor || readActorSnapshot(db, asEntityRef(attacker))?.place_node_id !== anchor)
 		return [];
 	const hostileIds = new Set(
 		hostileActorKeys.flatMap((key) => {
@@ -50,7 +50,7 @@ export function encounterParticipants(
 		.filter((id) => {
 			const snapshot = readActorSnapshot(db, asEntityRef(id));
 			return (
-				snapshot?.current_node_id === anchor &&
+				snapshot?.place_node_id === anchor &&
 				side(id) !== null &&
 				!snapshot.conditions.some(
 					(condition) => condition.condition_definition_id === DEAD_CONDITION_ID,

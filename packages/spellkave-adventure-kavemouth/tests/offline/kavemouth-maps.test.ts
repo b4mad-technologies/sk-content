@@ -7,7 +7,7 @@
  * - adventure reconstructed row count stays under export margin (3600 < 4000)
  */
 
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { FIXTURES_DIR } from "../../../spellkave-srd-cc/src/pipeline";
 import { bramble_crypt } from "../../author/bramble-crypt";

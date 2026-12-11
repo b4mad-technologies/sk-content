@@ -31,7 +31,7 @@
 // character-creation.md`'s addendum): the proof HERO is tagged with the
 // Soldier background and receives its concrete grants — see
 // `proof-scene/calls/identity.ts`'s own header for the exact rows.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import {
 	type ChapterReaderProseResult,

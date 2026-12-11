@@ -4,8 +4,8 @@
 // Shipped ROW shapes are pinned
 // against the committed `fixtures/` in `fixtures-author-tool/combat.test.ts`.
 // ci-allow(embedded-manifest-schema): unit parser input assembled around one row, not a whole valid manifest
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { inspectManifest } from "@spellkave/world-author";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { inspectManifest } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import {
 	WEAPON_ATTACK_RANGE_SLOT_ID,

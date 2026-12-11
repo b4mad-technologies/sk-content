@@ -3,7 +3,7 @@
  * per-play state; each menu captures its presentation on a directed trace.
  */
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { renderCreationOwnedHandles } from "../../dm/creation/seed";
 import { renderNpcProvidedDialogDefinitions } from "../../dm/dialog";
 import type { VerbCall } from "../../dm/lib/scene-driver.ts";

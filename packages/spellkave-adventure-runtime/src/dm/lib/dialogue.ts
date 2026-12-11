@@ -34,7 +34,7 @@ import {
 	DEFINE_ACTION_VERB_TOOL,
 	DEFINE_CAPABILITY_TOOL,
 	WRITE_ROWS_TOOL,
-} from "@spellkave/tool-authoring";
+} from "@spellkave/author-tools";
 import type { FrameWrite } from "./frame-writes";
 import type { VerbCall } from "./scene-driver.ts";
 

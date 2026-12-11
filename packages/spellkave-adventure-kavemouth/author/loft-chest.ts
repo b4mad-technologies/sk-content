@@ -6,7 +6,7 @@
  * Pattern: container-with-loot. No operation creates or relocates an item.
  */
 import type { VerbCall } from "@spellkave/adventure-runtime/dm/lib";
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import { INNKEEPER_ENTITY_KEY } from "./lib/entity-keys.ts";
 import { BUNDLE, GRAPHS, nodeId } from "./lib/ids.ts";
 

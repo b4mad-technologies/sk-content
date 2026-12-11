@@ -1,7 +1,7 @@
 /** Condition identities that ConditionDescription.json names and this chapter did not yet. */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { CACHE_OPEN5E_DIR } from "../../open5e/paths.ts";
 import type { ChapterUnitSummary } from "../chapter-types.ts";
 import { driveUnitScene } from "../verb-runner.ts";

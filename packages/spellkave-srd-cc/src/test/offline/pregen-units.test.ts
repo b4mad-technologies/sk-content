@@ -4,7 +4,7 @@ import {
 	classCreationDataBySlug,
 	level1Hp,
 } from "@spellkave/adventure-runtime/dm/data";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { describe, expect, it } from "vitest";
 import { standardArrayForClass } from "../../chapters/character-creation/creation-tables-units";
 import {

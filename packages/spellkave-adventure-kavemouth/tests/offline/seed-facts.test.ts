@@ -19,8 +19,8 @@ import {
 import { DIALOG_OPEN_RESOURCE_ID } from "@spellkave/adventure-runtime/dm/dialog";
 import { renderRuntimeDelta } from "@spellkave/adventure-runtime/dm/lib";
 import { ACTION_SURGE_USES_RESOURCE_ID } from "@spellkave/adventure-runtime/srd-ids";
-import type { AuthorTarget, ManifestRow } from "@spellkave/tool-authoring";
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import type { AuthorTarget, ManifestRow } from "@spellkave/author-tools";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { kavemouthBundleHeaderCall } from "../../author/bundle-header";
 import {

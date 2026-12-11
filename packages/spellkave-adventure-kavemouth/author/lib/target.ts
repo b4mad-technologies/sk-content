@@ -14,9 +14,9 @@ import type {
 	AuthorTarget,
 	AuthorTargetLookupFilter,
 	ManifestRow,
-} from "@spellkave/tool-authoring";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { inspectManifest } from "@spellkave/world-author";
+} from "@spellkave/author-tools";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { inspectManifest } from "@spellkave/world-manifest";
 
 /** Row kind → its natural-key id field, for the named `dm`-sourced kinds this wrapper exposes. */
 const DM_SOURCED_ID_FIELDS: Readonly<Record<string, string>> = {

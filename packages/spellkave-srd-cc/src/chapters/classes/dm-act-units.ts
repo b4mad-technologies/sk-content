@@ -9,7 +9,7 @@ import {
 import { equipmentDefinitions } from "@spellkave/adventure-runtime/author/dm/selected-equipment";
 import { creationSheetStateIds } from "@spellkave/adventure-runtime/dm/creation/confirmation-plan";
 import { SRD_CLASS_CATALOG } from "@spellkave/adventure-runtime/dm/data/srd-catalog";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { driveUnitScene } from "../verb-runner";
 import { creationSheetInitializationActs } from "./creation-sheet-acts";
 import { dmGrantCatalog } from "./dm-act-catalog";

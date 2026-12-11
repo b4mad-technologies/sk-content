@@ -15,9 +15,9 @@ import {
 	type AuthorToolContext,
 	type AuthorWorkspace,
 	queryToolDef,
-} from "@spellkave/tool-authoring";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { bindTool } from "@spellkave/tool-runtime";
+} from "@spellkave/author-tools";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { bindTool } from "@spellkave/tool-contracts/runtime";
 import { describe, expect, it } from "vitest";
 
 import { BUNDLE_ID } from "../../chapters/playing-the-game/index";

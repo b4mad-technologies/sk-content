@@ -1,7 +1,7 @@
 /** Remaining character-creation tables as catalogue rows. Numbers only where the cell is a number. */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { CACHE_MARKDOWN_DIR } from "../../markdown/paths.ts";
 import type { ChapterUnitSummary } from "../chapter-types.ts";
 import { costCpFromGpString, itemMeasureResourceCalls } from "../equipment/item-measures.ts";

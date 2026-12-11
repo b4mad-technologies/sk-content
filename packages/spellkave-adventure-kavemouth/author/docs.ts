@@ -1,4 +1,4 @@
-import { inspectManifest } from "@spellkave/world-author";
+import { inspectManifest } from "@spellkave/world-manifest";
 import { CRYPT_FIGHT_SESSION_DEF_ID } from "./crypt-fight.ts";
 import { BUNDLE } from "./lib/ids.ts";
 import { INNKEEPER_ENTITY_KEY } from "./occupancy.ts";

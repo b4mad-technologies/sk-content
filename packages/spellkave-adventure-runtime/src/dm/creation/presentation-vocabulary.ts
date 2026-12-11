@@ -1,4 +1,4 @@
-import type { DmDutyCreationPresentationVocabulary } from "@spellkave/world-author/npc-dm-documents";
+import type { DmDutyCreationPresentationVocabulary } from "@spellkave/world-manifest/npc-dm-documents";
 /** Source-owned creation presentation and candidate text vocabulary.
  * The duty exporter captures this same object; it grants no action authority. */
 export const CREATION_PRESENTATION_VOCABULARY = {

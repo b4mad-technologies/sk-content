@@ -11,7 +11,7 @@
 //
 // pattern: resource-spend-with-option-menu (wand charges)
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor, resourceFlavorSlug } from "../../flavor/read";
 
 import { armorByPk } from "../../open5e/armor";

@@ -6,7 +6,7 @@
  * `target.stat('dm/dialog/open') >= k`. The NPC opens/closes answers with a
  * self-only set-open verb granted by the same tag.
  */
-import { DEFINE_CAPABILITY_TOOL, WRITE_ROWS_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_CAPABILITY_TOOL, WRITE_ROWS_TOOL } from "@spellkave/author-tools";
 import { DM_NPC_TALKER_TAG, SPEECH_TRACE_KIND_ID, VOCAL_COMMUNICATION_TAG } from "../../srd-ids.ts";
 import {
 	buildDialogueAction,

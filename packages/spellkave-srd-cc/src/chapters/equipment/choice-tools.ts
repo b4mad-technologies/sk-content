@@ -9,7 +9,7 @@ import { readItems } from "../../open5e/item.ts";
 import { metadataCall, type VerbCall } from "../verb-runner.ts";
 
 export function choiceToolProficiencyCalls(): VerbCall[] {
-	const updates: import("@spellkave/tool-authoring").SetMetadataUpdate[] = [
+	const updates: import("@spellkave/author-tools").SetMetadataUpdate[] = [
 		{
 			target: "namespace",
 			key: "srd.equipment_proficiency",
