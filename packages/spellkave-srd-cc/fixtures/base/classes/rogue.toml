@@ -1399,6 +1399,8 @@ display_name = "Steady Aim"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/steady-aim"
 description = "You have advantage on your next attack roll while this condition lasts. It ends after you make that attack."
 display_name = "Steady Aim"
@@ -2285,6 +2287,8 @@ display_name = "Second-Story Work"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/second-story-work"
 description = "You gain a climbing speed equal to your walking speed, letting you climb without the usual extra movement cost."
 display_name = "Second-Story Work"

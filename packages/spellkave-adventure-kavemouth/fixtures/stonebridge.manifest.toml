@@ -259,27 +259,30 @@ to_anchor_side = ""
 to_node_id = "kavemouth/stonebridge/bridge_mid"
 
 [[place_graphs]]
-elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/stonebridge/south_approach"
 bearing = 0.0
 blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A stone-and-timber bridge spans the river where the road climbs toward the mill."
 display_name = "Stonebridge"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 12.0
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = "kavemouth/region"
 place_graph_id = "kavemouth/stonebridge"
+placement_node_id = ""
 substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The south road opens onto the bridge approach, river mist hanging low over the banks."
 display_name = "South Approach"
 extent_params_json = '{"extent_m":3.81,"extent_x_m":3.048,"extent_y_m":3.81,"extent_z_m":1.5}'
@@ -297,9 +300,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The south end of the bridge, planks worn smooth by cart wheels."
 display_name = "Bridge South End"
 extent_params_json = '{"extent_m":3.048,"extent_x_m":3.048,"extent_y_m":3.048,"extent_z_m":1.5}'
@@ -317,9 +320,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "Midspan over dark water — the current tugs at the piers below."
 display_name = "Bridge Midspan"
 extent_params_json = '{"extent_m":3.81,"extent_x_m":3.048,"extent_y_m":3.81,"extent_z_m":1.5}'
@@ -337,9 +340,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The north end of the bridge, a low railing and a path climbing toward the mill road."
 display_name = "Bridge North End"
 extent_params_json = '{"extent_m":3.048,"extent_x_m":3.048,"extent_y_m":3.048,"extent_z_m":1.5}'
@@ -357,9 +360,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The mill road climbs away from the river through wet scrub."
 display_name = "North Road to Mill"
 extent_params_json = '{"extent_m":4.572,"extent_x_m":3.048,"extent_y_m":4.572,"extent_z_m":1.5}'
@@ -377,9 +380,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A muddy path along the east bank, reeds whispering against the current."
 display_name = "East Bank Path"
 extent_params_json = '{"extent_m":4.572,"extent_x_m":4.572,"extent_y_m":4.572,"extent_z_m":1.5}'
@@ -397,9 +400,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456497663
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The west bank path threads between roots and low boulders."
 display_name = "West Bank Path"
 extent_params_json = '{"extent_m":4.572,"extent_x_m":4.572,"extent_y_m":4.572,"extent_z_m":1.5}'

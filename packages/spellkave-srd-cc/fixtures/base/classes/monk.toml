@@ -1564,6 +1564,8 @@ display_name = "Monk's Focus"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/addled"
 description = "You can’t make opportunity attacks. This ends at the start of your next turn."
 display_name = "Addled"
@@ -2076,6 +2078,8 @@ display_name = "Slow Fall"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/unarmored-movement"
 description = "While you aren’t wearing armor, your Speed increases by 10 feet."
 display_name = "Unarmored Movement"
@@ -2091,6 +2095,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/deflect-expended"
 description = "You have already used Deflect Attacks this turn. The effect ends at the start of your next turn."
 display_name = "Deflect Expended"
@@ -2106,6 +2112,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/deflect-ready"
 description = "While this is active, the next attack that deals damage to you is reduced by your Dexterity modifier plus your monk level and a roll. It ends after reducing damage."
 display_name = "Deflect Ready"

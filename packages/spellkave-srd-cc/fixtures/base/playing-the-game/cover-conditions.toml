@@ -22,6 +22,8 @@
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/cover/half"
 description = "You gain a +2 bonus to AC while at least half your body is blocked by a creature or object."
 display_name = "Half Cover"
@@ -37,6 +39,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/cover/three-quarters"
 description = "While most of your body is blocked by an object, you gain a +5 bonus to AC and Dexterity saving throws."
 display_name = "Three-Quarters Cover"

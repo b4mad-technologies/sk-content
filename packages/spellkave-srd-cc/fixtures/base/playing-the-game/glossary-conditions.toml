@@ -4,6 +4,8 @@
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/blinded"
 description = "You cannot see. Attacks you make are harder, and attacks against you are easier."
 display_name = "Blinded"
@@ -19,6 +21,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/deafened"
 description = "You cannot hear. A check that needs hearing fails."
 display_name = "Deafened"
@@ -34,6 +38,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/exhaustion"
 description = "You are worn down. Each level of exhaustion makes d20 tests and speed worse, until six levels end you."
 display_name = "Exhaustion"
@@ -49,6 +55,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/petrified"
 description = "You are turned to stone. You cannot move or sense anything, and you weigh more."
 display_name = "Petrified"
@@ -64,6 +72,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/restrained"
 description = "You are held in place. Your speed is zero, and attacks involving you are harder or easier in the usual way."
 display_name = "Restrained"
@@ -79,6 +89,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/stunned"
 description = "You are stunned. You cannot act, and attacks against you are easier."
 display_name = "Stunned"

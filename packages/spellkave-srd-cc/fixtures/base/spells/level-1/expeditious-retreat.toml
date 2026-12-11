@@ -148,6 +148,8 @@ template_id = "srd/spell/expeditious-retreat/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/expeditious-retreat"
 description = "While this spell lasts, you can take the Dash action as a bonus action on each of your turns."
 display_name = "Expeditious Retreat"

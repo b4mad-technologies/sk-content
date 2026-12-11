@@ -1543,6 +1543,8 @@ display_name = "Remarkable Athlete"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/remarkable-athlete"
 description = "While this condition lasts, you have advantage on Strength (Athletics) checks and initiative checks. After you score a critical hit, you can move up to half your Speed."
 display_name = "Remarkable Athlete"

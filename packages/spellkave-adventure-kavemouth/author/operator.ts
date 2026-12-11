@@ -60,7 +60,7 @@ export function operatorSeat(): VerbCall[] {
 			params: {
 				bundle: BUNDLE,
 				id: OPERATOR_DEF_LOCAL_ID,
-				name: OPERATOR_DISPLAY_NAME,
+				display_name: OPERATOR_DISPLAY_NAME,
 				description:
 					"Observation-only character blueprint, omitted from the playable seat catalog.",
 			},

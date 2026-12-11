@@ -47,6 +47,8 @@ resource_definition_id = "srd/spellcasting_mod"
 value_kind = "int"
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/concentrating"
 description = "You are maintaining a spell effect that requires your focus. When you take damage, make a Constitution saving throw or lose this condition and end the effects it supports."
 display_name = "Concentrating"

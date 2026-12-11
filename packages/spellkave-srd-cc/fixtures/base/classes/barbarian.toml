@@ -1482,6 +1482,8 @@ display_name = "Reckless Attack"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/raging"
 description = "While this lasts, your Strength-based melee and unarmed attacks deal extra damage. It ends at the start of your next turn."
 display_name = "Raging"
@@ -1497,6 +1499,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/reckless-attacking"
 description = "You have advantage on your attack rolls while you are attacking recklessly."
 display_name = "Reckless Attacking"
@@ -1512,6 +1516,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/reckless-attacked"
 description = "Attack rolls against you have advantage while this condition lasts."
 display_name = "Recklessly Exposed"
@@ -1788,6 +1794,8 @@ display_name = "Frenzy"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/danger-sense"
 description = "You have an edge on Dexterity saving throws. This benefit applies even while you are incapacitated."
 display_name = "Danger Sense"
@@ -1803,6 +1811,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/frenzy-hit-used"
 description = "While you are raging, you have already used Frenzy’s first-hit benefit this turn. It ends at the start of your next turn."
 display_name = "Frenzy Hit Used"

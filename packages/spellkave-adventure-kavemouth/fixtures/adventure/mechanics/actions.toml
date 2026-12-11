@@ -2306,6 +2306,8 @@ extent_ref = "kavemouth.companion.bond"
 
 [[condition_definitions]]
 bundle_id = "kavemouth"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "kavemouth/condition/at-peace"
 description = "This creature has yielded to the party or struck a truce with it. It does not start a fight when the party comes near."
 display_name = "At peace with the party"
@@ -2321,6 +2323,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "kavemouth"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "kavemouth/companion/command-bond-active"
 description = "The bearer may address the authored companion extent after the DM records the bond."
 display_name = "Recorded companion bond"

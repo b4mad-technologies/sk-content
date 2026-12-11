@@ -618,6 +618,8 @@ display_name = "Clear Prone (combat-arena proof)"
 
 [[condition_definitions]]
 bundle_id = "srd_proof"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd_proof/advantage_condition"
 description = "TEST-ONLY condition for the finding #23 Advantage live proof — unconditionally active once landed on a target; grants Advantage on the ResolutionCheck axis via its own modifier_templates row."
 display_name = "TEST-ONLY: Advantage (finding #23 live proof)"
@@ -633,6 +635,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd_proof"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd_proof/false-modifier-condition"
 description = "Finding #76 regression carrier: the condition is active, but its modifier predicate is false and must prevent composition."
 display_name = "TEST-ONLY: false-predicate Disadvantage"
@@ -648,6 +652,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd_proof"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd_proof/zero-reach-condition"
 description = "Finding #90 regression carrier: FlatSet(0) must replace the movement resource's base value before r_move checks reach."
 display_name = "TEST-ONLY: zero movement reach"

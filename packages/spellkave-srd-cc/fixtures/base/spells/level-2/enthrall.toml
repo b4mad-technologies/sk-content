@@ -143,6 +143,8 @@ template_id = "srd/spell/enthrall/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/enthralled"
 description = "You are captivated by a creature’s magic and focus on it while the effect lasts. The effect ends if its spell ends or its concentration is broken."
 display_name = "Enthrall"

@@ -148,6 +148,8 @@ template_id = "srd/spell/pass-without-trace/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/pass-without-trace"
 description = "A magical veil conceals you and nearby allies from notice. While it lasts, you leave no tracks and gain a strong benefit to moving unseen."
 display_name = "Pass without Trace"

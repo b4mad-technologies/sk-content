@@ -142,6 +142,8 @@ template_id = "srd/spell/feather-fall/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/feather-fall"
 description = "You descend slowly instead of falling at full speed. The effect ends when you reach the ground or the spell ends."
 display_name = "Feather Fall"

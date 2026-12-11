@@ -84,6 +84,8 @@ template_id = "srd/magic_item/potion-of-climbing/consume/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/magic_item/potion-of-climbing"
 description = "For 1 hour, you gain a climbing speed equal to your speed and have advantage on Strength (Athletics) checks you make to climb."
 display_name = "Potion of Climbing"

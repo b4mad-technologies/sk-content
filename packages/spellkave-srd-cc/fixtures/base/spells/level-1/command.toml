@@ -137,6 +137,8 @@ template_id = "srd/spell/command/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/commanded"
 description = "A magical order compels you to follow a brief instruction on your next turn, if you can understand it. The effect ends after you carry out the order or cannot do so."
 display_name = "Command"

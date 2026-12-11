@@ -259,27 +259,30 @@ to_anchor_side = ""
 to_node_id = "kavemouth/war_camp/command_tent"
 
 [[place_graphs]]
-elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/war_camp/approach"
 bearing = 0.0
 blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A disciplined war camp on the forest road — pickets, tents, and a captain's pavilion."
 display_name = "War Camp"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 12.0
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = "kavemouth/region"
 place_graph_id = "kavemouth/war_camp"
+placement_node_id = ""
 substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The trail widens into the camp approach, boot-prints deep in the mud."
 display_name = "Camp Approach"
 extent_params_json = '{"extent_m":3.048,"extent_x_m":3.048,"extent_y_m":3.048,"extent_z_m":1.5}'
@@ -297,9 +300,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A picket line of stakes and rope, a challenge shouted from somewhere inside."
 display_name = "Picket Line"
 extent_params_json = '{"extent_m":6.096,"extent_x_m":6.096,"extent_y_m":3.048,"extent_z_m":1.5}'
@@ -317,9 +320,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A neat row of war-tents, shields stacked between them."
 display_name = "Tent Row"
 extent_params_json = '{"extent_m":6.096,"extent_x_m":6.096,"extent_y_m":4.572,"extent_z_m":1.5}'
@@ -337,9 +340,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A cookfire with a blackened pot, the smell of meat and grease."
 display_name = "Cookfire"
 extent_params_json = '{"radius_m":3.81,"radius_x_m":3.81,"radius_y_m":3.81,"radius_z_m":1.5}'
@@ -357,9 +360,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "Staked pens where worgs pace and snap at the air."
 display_name = "Worg Pens"
 extent_params_json = '{"extent_m":4.572,"extent_x_m":4.572,"extent_y_m":4.572,"extent_z_m":1.5}'
@@ -377,9 +380,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "Warcaptain Ghorza's pavilion, banners of the road-raiders hanging limp."
 display_name = "Ghorza's Tent"
 extent_params_json = '{"extent_m":5.334,"extent_x_m":5.334,"extent_y_m":4.572,"extent_z_m":1.5}'
@@ -397,9 +400,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456268287
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A rear trail escaping into thicker forest behind the command tent."
 display_name = "Rear Trail"
 extent_params_json = '{"extent_m":3.81,"extent_x_m":3.81,"extent_y_m":3.048,"extent_z_m":1.5}'

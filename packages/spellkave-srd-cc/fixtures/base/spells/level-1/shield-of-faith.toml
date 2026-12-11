@@ -150,6 +150,8 @@ template_id = "srd/spell/shield-of-faith/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/shield-of-faith"
 description = "A protective magical ward surrounds you, making you harder to hit. It lasts while the spell is maintained or until it ends."
 display_name = "Shield of Faith"

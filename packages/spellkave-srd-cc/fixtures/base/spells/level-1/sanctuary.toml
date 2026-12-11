@@ -136,6 +136,8 @@ template_id = "srd/spell/sanctuary/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/sanctuary"
 description = "A ward protects you from attacks and harmful effects. A creature must overcome the ward before it can target you, and the protection ends if you harm another creature."
 display_name = "Sanctuary"

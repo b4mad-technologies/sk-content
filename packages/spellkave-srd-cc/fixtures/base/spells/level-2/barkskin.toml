@@ -142,6 +142,8 @@ template_id = "srd/spell/barkskin/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/barkskin"
 description = "Your skin becomes barklike, giving you a minimum Armor Class while the spell lasts. The effect ends if the spell ends."
 display_name = "Barkskin"

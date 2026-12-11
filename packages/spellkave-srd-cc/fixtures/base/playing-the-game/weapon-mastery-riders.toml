@@ -186,6 +186,8 @@ template_id = "srd/attack/melee-vex/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mastery-sap"
 description = "Your next attack roll is made with disadvantage. This ends at the start of your next turn."
 display_name = "Sapped"
@@ -201,6 +203,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mastery-slow"
 description = "Your Speed is reduced by 10 feet until the start of your next turn."
 display_name = "Slowed (Mastery)"
@@ -216,6 +220,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mastery-vex"
 description = "You have advantage on attack rolls until the start of your next turn. This begins when you hit with a weapon that can vex a foe."
 display_name = "Vexed (Mastery)"

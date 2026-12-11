@@ -143,6 +143,8 @@ template_id = "srd/spell/warding-bond/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/warding-bond"
 description = "A protective spell links you to another creature, granting it extra protection while you remain nearby. You share some of the damage it takes until the spell ends."
 display_name = "Warding Bond"

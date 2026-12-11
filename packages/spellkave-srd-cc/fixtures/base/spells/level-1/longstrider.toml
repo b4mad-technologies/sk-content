@@ -154,6 +154,8 @@ template_id = "srd/spell/longstrider/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/longstrider"
 description = "Your walking speed increases for the spell’s duration. It ends early if the spell is dispelled or its duration expires."
 display_name = "Longstrider"

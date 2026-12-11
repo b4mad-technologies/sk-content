@@ -84,6 +84,8 @@ template_id = "srd/magic_item/potion-of-water-breathing/consume/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/magic_item/potion-of-water-breathing"
 description = "You can breathe underwater for 24 hours after drinking this potion."
 display_name = "Potion of Water Breathing"

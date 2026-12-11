@@ -1,10 +1,10 @@
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The crypt's stagnant pool (tomb.ts's 'pool' node) — its surface ripples with something unseen beneath. Marks the pool as a hazard for presence/disclosure only; no on-entry damage is wired yet (sk-pxl proposal.md non-goal — a content follow-up)."
 display_name = "Slime Pool Hazard"
 niche_id = "kavemouth/niche/hazard_pool"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
 bundle_id = "kavemouth"
@@ -23,52 +23,52 @@ predicate_source = ""
 provider = "actor"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The sealed stair beneath the Crypt Warden."
 display_name = "Ironfold ward-key socket"
 niche_id = "kavemouth/niche/ironfold-seal"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The empty basket Old Tamsin holds out on the village green."
 display_name = "Old Tamsin's basket"
 niche_id = "kavemouth/niche/tamsins-basket"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The altar of the Chaff cult, where Sister Maelis keeps her vigil."
 display_name = "The mill altar"
 niche_id = "kavemouth/niche/accept-maelis-surrender"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The cookfire at the heart of the war camp, ringed by dry canvas."
 display_name = "The camp cookfire"
 niche_id = "kavemouth/niche/burn-the-camp"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The chief's hall of the warren, where Grubnash holds court."
 display_name = "Grubnash's hall"
 niche_id = "kavemouth/niche/strike-truce-with-grubnash"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "kavemouth"
 description = "The cold altar of the shrine, its lamps long out."
 display_name = "The altar of the Twin Lamps"
 niche_id = "kavemouth/niche/relight-the-altar"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
 bundle_id = "kavemouth"

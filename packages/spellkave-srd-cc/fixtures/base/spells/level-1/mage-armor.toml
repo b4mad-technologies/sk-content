@@ -142,6 +142,8 @@ template_id = "srd/spell/mage-armor/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/mage-armor"
 description = "Your magic protects you while you are not wearing armor. It gives you a base Armor Class that can improve with your Dexterity."
 display_name = "Mage Armor"

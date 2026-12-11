@@ -143,6 +143,8 @@ template_id = "srd/spell/blindnessdeafness/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/blinded"
 description = "A spell effect that makes a creature unable to see or unable to hear. It lasts until the effect ends or is removed."
 display_name = "Blindness/Deafness"

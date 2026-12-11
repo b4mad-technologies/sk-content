@@ -1,18 +1,21 @@
 [[place_graphs]]
-elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/creation_limbo/station"
 bearing = 0.0
 blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A quiet pause before the adventure, where Aldwin helps you choose who you will be before entering the inn."
 display_name = "Creation Limbo"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 1.0
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = ""
 place_graph_id = "kavemouth/creation_limbo"
+placement_node_id = ""
 substrate_id = "indoor"
 
 [[place_nodes]]

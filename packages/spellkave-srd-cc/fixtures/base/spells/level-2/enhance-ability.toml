@@ -173,6 +173,8 @@ template_id = "srd/spell/enhance-ability/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/enhanced-ability"
 description = "A spell effect that boosts one of your abilities. It grants the benefit chosen when the spell is cast until the effect ends."
 display_name = "Enhance Ability"

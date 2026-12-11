@@ -84,6 +84,8 @@ template_id = "srd/magic_item/potion-of-speed/consume/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/magic_item/potion-of-speed"
 description = "For 1 minute, your speed doubles, you gain a bonus to AC, and you have advantage on Dexterity saving throws. When it ends, you do not suffer a lethargic backlash."
 display_name = "Potion of Speed"

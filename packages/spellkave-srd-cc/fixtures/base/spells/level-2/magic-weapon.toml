@@ -149,6 +149,8 @@ template_id = "srd/spell/magic-weapon/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/magic-weapon"
 description = "A weapon you touch becomes magical for a limited time, letting its attacks overcome defenses against ordinary weapons."
 display_name = "Magic Weapon"

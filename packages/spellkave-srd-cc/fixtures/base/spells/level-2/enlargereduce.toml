@@ -161,6 +161,8 @@ template_id = "srd/spell/enlargereduce/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/enlargereduce"
 description = "A spell effect that makes you larger or smaller for a time. Your size changes, along with related limits and benefits, until the effect ends."
 display_name = "Enlarge/Reduce"

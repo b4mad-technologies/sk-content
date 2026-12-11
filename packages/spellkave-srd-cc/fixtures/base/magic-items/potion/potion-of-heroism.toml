@@ -84,6 +84,8 @@ template_id = "srd/magic_item/potion-of-heroism/consume/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/magic_item/potion-of-heroism"
 description = "You gain 10 temporary hit points and a blessing that improves your attack rolls and saving throws for 1 hour."
 display_name = "Potion of Heroism"

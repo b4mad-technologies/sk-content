@@ -349,6 +349,8 @@ display_name = "Breath Weapon"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/relentless-endurance-ready"
 description = "While this condition lasts, the next time you would drop to 0 hit points, you instead stay at 1 hit point. It ends when it prevents you from falling."
 display_name = "Relentless Endurance Ready"

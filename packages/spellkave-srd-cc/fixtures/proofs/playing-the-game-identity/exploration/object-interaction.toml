@@ -130,12 +130,12 @@ source = "manifest"
 tag = "srd_proof/object-interaction/lever"
 
 [[niche_definitions]]
-provider = "place"
 bundle_id = "srd_proof"
 description = "TEST-ONLY target niche for the concrete object-interaction vertical."
 display_name = "Interactable Lever (proof)"
 niche_id = "srd_proof/object-interaction/lever"
 predicate_source = ""
+provider = "place"
 
 [[object_state]]
 bundle_id = "srd_proof"

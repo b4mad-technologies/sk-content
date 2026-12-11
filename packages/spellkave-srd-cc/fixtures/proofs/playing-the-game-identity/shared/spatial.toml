@@ -1,10 +1,10 @@
 [[niche_definitions]]
-provider = "place"
 bundle_id = "srd_proof"
 description = "TEST-ONLY traversal niche for the two open directed edges. The edge affordance is only a movement gate; destination-node attachments own entry dispatch."
 display_name = "Open proof-scene edge"
 niche_id = "srd_proof/edge/open"
 predicate_source = ""
+provider = "place"
 
 [[niche_definitions]]
 bundle_id = "srd_proof"
@@ -293,20 +293,23 @@ to_anchor_side = ""
 to_node_id = "srd_proof_scene/cell_b"
 
 [[place_graphs]]
-elevation_component_id = "elevation"
 anchor_node_id = "srd_proof_scene/cell_a"
 bearing = 0.0
 blueprint_id = ""
 bundle_id = "srd_proof"
 description = "TEST-ONLY four-cell scene: a safe reset point, a clean reaction exit cell, a pressure-plate node for the automatic Saving Throw proof, and a far cell two hops from the reset point for hall-scale shout proofs."
 display_name = "Scene"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 1.0
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = ""
 place_graph_id = "srd_proof_scene"
+placement_node_id = ""
 substrate_id = "outdoor"
 
 [[place_nodes]]

@@ -64,6 +64,8 @@ template_id = "srd/attack/sneak-attack/affordance-ranged"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/sneak-attack-expended"
 description = "You have used Sneak Attack this turn. It ends at the start of your next turn, when you can use Sneak Attack again."
 display_name = "Sneak Attack Expended"

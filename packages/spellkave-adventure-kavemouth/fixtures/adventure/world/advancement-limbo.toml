@@ -1,18 +1,21 @@
 [[place_graphs]]
-elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/advancement_limbo/station"
 bearing = 0.0
 blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A single, isolated advancement-limbo scene: one place node, DELIBERATELY not connected to this adventure's other geography. Aldwin relocates the accepting hero here (and himself alongside) via RelocateEntity — no door, no walk."
 display_name = "Advancement Limbo"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 1.0
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = ""
 place_graph_id = "kavemouth/advancement_limbo"
+placement_node_id = ""
 substrate_id = "indoor"
 
 [[place_nodes]]

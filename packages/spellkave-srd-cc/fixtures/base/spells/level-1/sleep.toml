@@ -155,6 +155,8 @@ template_id = "srd/spell/sleep/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/asleep"
 description = "You are unconscious and unaware of your surroundings until the effect ends, you take damage, or someone uses an action to wake you."
 display_name = "Sleep"

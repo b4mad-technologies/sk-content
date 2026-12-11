@@ -166,6 +166,8 @@ template_id = "srd/spell/protection-from-evil-and-good/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/protection-from-evil-and-good"
 description = "While it lasts, certain supernatural creatures have trouble attacking or frightening you, possessing you, or taking control of your mind."
 display_name = "Protection from Evil and Good"

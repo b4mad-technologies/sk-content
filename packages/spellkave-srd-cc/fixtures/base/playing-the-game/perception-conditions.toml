@@ -99,6 +99,8 @@ display_name = "Cast See Invisibility"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/in_darkness"
 description = "While you are in darkness without darkvision, you have disadvantage on checks you make to resolve actions."
 display_name = "In Darkness"
@@ -114,6 +116,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/invisible/attack-advantage"
 description = "While you are invisible, you have advantage on attack rolls."
 display_name = "Invisible: Attack Advantage"
@@ -129,6 +133,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/invisible"
 description = "While you are unseen, attacks against you have disadvantage unless the attacker can see invisible creatures."
 display_name = "Invisible"
@@ -144,6 +150,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/see-invisibility"
 description = "You can see creatures and objects hidden by invisibility. Their invisibility does not hinder your attacks against them."
 display_name = "See Invisibility"
