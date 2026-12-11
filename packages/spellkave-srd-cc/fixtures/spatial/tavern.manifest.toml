@@ -452,6 +452,7 @@ to_anchor_side = ""
 to_node_id = "srd_proof/tavern/cellar_hall"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "srd_proof/tavern/common"
 bearing = 0.0
 blueprint_id = ""

@@ -155,7 +155,7 @@ stacking_rule = "srd/stacking/single"
 suppresses_capability_while_active = []
 
 [[condition_definitions.hooks]]
-detail_filter_source = "$event.detail.entity_id == target.stat('core/entity_id') && $event.detail.condition_definition_id == 'srd/condition/concentrating' && $event.detail.applied == 0"
+detail_filter_source = "$event.detail.entity_id == target.entity_id && $event.detail.condition_definition_id == 'srd/condition/concentrating' && $event.detail.applied == 0"
 event_kind = "Layer2.ConditionDelta"
 expression_source = "invoke_outcome_graph('srd/concentration/drop-effect/barkskin')"
 

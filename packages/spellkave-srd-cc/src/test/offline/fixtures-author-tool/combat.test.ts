@@ -98,8 +98,8 @@ describe("fixtures/ combat verbs read through spellkave_query", () => {
 		expect(row.reaction_trigger).toBe("$event.kind == 'r_move' && $event.detail.on_exit == 'true'");
 		expect(row.reaction_eligibility).toBe(
 			"actor.has_capability('srd/action/attack')" +
-				" && actor.stat('core/distance_to_departed_mm') <= actor.stat('srd/reach_mm')" +
-				" && actor.stat('core/distance_to_destination_mm') > actor.stat('srd/reach_mm')" +
+				" && actor.distance_to_departed_mm <= actor.stat('srd/reach_mm')" +
+				" && actor.distance_to_destination_mm > actor.stat('srd/reach_mm')" +
 				" && target.has_capability('srd/action/disengage') == false" +
 				" && actor.status('srd/condition/addled') == false",
 		);

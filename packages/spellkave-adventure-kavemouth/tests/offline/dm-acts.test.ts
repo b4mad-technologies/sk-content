@@ -84,7 +84,7 @@ describe("finite adventure DM writes", () => {
 					ModifyResource: {
 						actor: "TargetActor",
 						resource: "srd/xp",
-						delta_source: "actor.stat('core/dispatch_arg_quantity')",
+						delta_source: "actor.dispatch_arg_quantity",
 					},
 				},
 				{

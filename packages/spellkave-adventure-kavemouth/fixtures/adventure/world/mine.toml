@@ -326,6 +326,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/mine/durgan_crypt"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/mine/adit"
 bearing = 0.0
 blueprint_id = ""

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { CREATURE_NICHE_TAG } from "../../../chapters/playing-the-game/creature-type-units";
 import { BUNDLE_ID } from "../../../chapters/playing-the-game/index";
+import { FRONTIER_CAPABILITY_IDS } from "../../../chapters/playing-the-game/vocabulary-units";
 import { ABILITY_CHECK_RESOLUTION_SCOPE_ID } from "../../../chapters/playing-the-game/resolution-scope-units";
 import {
 	ACTION_ACTOR_KIND,
@@ -81,6 +82,8 @@ describe("fixtures/ capability identities read through spellkave_query", () => {
 			"srd/magic_item/wand-of-magic-missiles/cast",
 			// L12e: Trait capabilities (Dragonborn Breath Weapon, Darkvision).
 			...expectedTraitCapabilityIds(),
+			// World vocabulary the bundle declares itself (vocabulary.toml).
+			...FRONTIER_CAPABILITY_IDS,
 		];
 		expect(list.items.map((i) => i.id).sort()).toEqual([...expected].sort());
 	});

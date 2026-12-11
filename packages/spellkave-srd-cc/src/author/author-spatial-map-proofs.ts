@@ -113,9 +113,10 @@ function movementDefaultStep(): VerbCall {
 
 function placeNpc(label: string, at: string, key_prefix: string, kind: "npc" | "item"): VerbCall {
 	return {
-		toolName: kind === "npc" ? "spellkave_place_actor" : "spellkave_place_entity",
+		toolName: "spellkave_place",
 		label,
 		params: {
+			as: kind === "npc" ? "actor" : "entity",
 			bundle: PROOF_BUNDLE,
 			kind,
 			at,

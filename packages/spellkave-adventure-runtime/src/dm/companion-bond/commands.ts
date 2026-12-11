@@ -253,7 +253,7 @@ export function companionCommandActions(cfg: CompanionCommandConfig): VerbCall[]
  * spoken commands therefore fail closed by construction — no extra clause.
  */
 function coLocationPredicate(cfg: CompanionCommandConfig): string {
-	return `target.stat('core/distance_to_actor_mm') <= ${companionSpokenCommandDistanceMm(cfg)}`;
+	return `target.distance_to_actor_mm <= ${companionSpokenCommandDistanceMm(cfg)}`;
 }
 
 /** One spoken command verb: a second affordance onto the SAME action row. */

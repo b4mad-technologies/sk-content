@@ -326,6 +326,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/goblin_warren/chief_hall"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/goblin_warren/entrance"
 bearing = 0.0
 blueprint_id = ""

@@ -1,4 +1,5 @@
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/advancement_limbo/station"
 bearing = 0.0
 blueprint_id = ""

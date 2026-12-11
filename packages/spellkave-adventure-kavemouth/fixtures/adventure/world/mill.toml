@@ -478,6 +478,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/mill/altar"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/mill/yard"
 bearing = 0.0
 blueprint_id = ""

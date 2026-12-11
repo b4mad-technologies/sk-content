@@ -288,6 +288,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/hesper_lodge/clearing"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/hesper_lodge/forest_path"
 bearing = 0.0
 blueprint_id = ""

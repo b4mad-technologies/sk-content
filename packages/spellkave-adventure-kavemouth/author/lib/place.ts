@@ -31,8 +31,6 @@ export type PlaceNodeSpec = {
 	 * `placeGraph`'s own `description` param for that graph-level fallback.
 	 */
 	description?: string;
-	/** Decimal u64 H3 res10 string (outdoor). */
-	cell_res10?: string;
 	/**
 	 * cell-extent-overlap-inheritance (sk-pxl) 2.1: an explicit per-node
 	 * spatial extent, overriding the bundle's `default_extent_shape_id`
@@ -101,7 +99,6 @@ function placeCall(
 		...(n.x !== undefined ? { x: n.x } : {}),
 		...(n.y !== undefined ? { y: n.y } : {}),
 		...(n.elevation !== undefined ? { elevation: n.elevation } : {}),
-		...(n.cell_res10 !== undefined ? { cell_res10: n.cell_res10 } : {}),
 		...(n.description !== undefined ? { description: n.description } : {}),
 		...(n.extent_shape_id !== undefined ? { extent_shape_id: n.extent_shape_id } : {}),
 		...(n.extent_params_json !== undefined ? { extent_params_json: n.extent_params_json } : {}),
@@ -149,10 +146,6 @@ export function linkPortal(
 				? { substrate_crossing: opts.substrate_crossing }
 				: {}),
 			...(opts?.cell_anchor !== undefined ? { cell_anchor: opts.cell_anchor } : {}),
-			// ADR-0101 (task 6.2): NOT a special affordance — an ordinary
-			// cross-graph portal inherits the bundle movement_default like any
-			// other edge (spellkave_link_places' own doc comment on `portal`).
-			portal: false,
 		},
 	};
 }
@@ -161,10 +154,11 @@ export function linkPortal(
  * Author-only template/parent-graph provenance, kept OFF the player-visible
  * `place_graphs.description` (story v2a authoring-metadata-leak fix,
  * 2026-08-03). Lands as a `metadata_attachments` row via
- * `spellkave_annotate_place` — the SAME attachment mechanism
+ * `spellkave_set_metadata` — the SAME attachment mechanism
  * `spellkave_attach_map_layer` uses for its `provenance.source` namespace —
- * but under `annotate_place`'s own default `"place.note"` namespace
- * (audience `author`) rather than literally reusing `"provenance.source"`:
+ * but under its own `"place.note"` namespace
+ * (audience `frontier.apply_manifest`, the author capability) rather than
+ * literally reusing `"provenance.source"`:
  * `backdrops.ts`'s `attach-map-*` calls already pass `provenance: false`
  * because core has that exact namespace name reserved globally at
  * manifest-apply drain time (MF-APPLY-020 on re-registration) — re-using it
@@ -176,13 +170,15 @@ export function graphProvenance(
 	provenance: { template: string; composition: string },
 ): VerbCall {
 	return {
-		toolName: "spellkave_annotate_place",
+		toolName: "spellkave_set_metadata",
 		label: `${label}-provenance`,
 		params: {
 			bundle: BUNDLE,
-			target_kind: "place_graph",
-			target_ref: graphId,
-			payload: { template: provenance.template, composition: provenance.composition },
+			target: { kind: "place_graph", ref: graphId },
+			key: "place.note",
+			value: { template: provenance.template, composition: provenance.composition },
+			audience: "frontier.apply_manifest",
+			description: "Author notes on place rows.",
 		},
 	};
 }

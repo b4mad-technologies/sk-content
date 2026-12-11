@@ -10,7 +10,7 @@ describe("world-owned creation blueprint", () => {
 			resolve(import.meta.dirname, "../../../spellkave-srd-cc/fixtures"),
 		);
 		const calls = candidateOccupancy(target);
-		expect(calls.filter((call) => call.toolName === "spellkave_place_actor")).toEqual([]);
+		expect(calls.filter((call) => call.toolName === "spellkave_place" && call.params.as === "actor")).toEqual([]);
 		const definition = calls.find((call) => call.toolName === "spellkave_define_entity_type");
 		expect(definition).toBeDefined();
 		const params = definition?.params as {

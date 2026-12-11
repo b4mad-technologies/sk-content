@@ -71,6 +71,8 @@ export function adventureDmActs(): VerbCall[] {
 				display_name: "Recorded companion bond",
 				description:
 					"The bearer may address the authored companion extent after the DM records the bond.",
+				stacking_rule: "srd/stacking/single",
+				remove_time_policy: "srd/remove_policy/independent_lifetime",
 			},
 		},
 		{
@@ -167,7 +169,7 @@ export function adventureDmActs(): VerbCall[] {
 		},
 		buildSpatialNicheAttachment({
 			bundle: BUNDLE,
-			nicheId: "core/mark_surface",
+			nicheId: "srd/niche/mark_surface",
 			placeNodeId: CREATION_LIMBO_NODE_ID,
 		}),
 		{
@@ -179,7 +181,7 @@ export function adventureDmActs(): VerbCall[] {
 				display_name: "Open a creation seat",
 				description: "Spawn an unbound world-owned playable vessel at the creation station.",
 				required_capability: "frontier.spawn_entity_definition",
-				niche_id: "core/mark_surface",
+				niche_id: "srd/niche/mark_surface",
 				cost_time_ms: 0,
 				consequence: {
 					effect_ref: `${BUNDLE}/dm/open-seat/spawn`,

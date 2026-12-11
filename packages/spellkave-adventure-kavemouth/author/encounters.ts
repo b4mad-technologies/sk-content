@@ -50,9 +50,10 @@ function placeGroup(args: {
 	const def = creatureDef(args.creature);
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: `place-${args.label}`,
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: def,
@@ -87,9 +88,10 @@ function placeNamed(args: {
 	const def = creatureDef(args.creature);
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: `place-${args.label}`,
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: def,
@@ -312,9 +314,10 @@ export function encounters(): VerbCall[] {
 		}),
 		// pattern: loot-table-drop — Q4 fanatic proof drop (longsword +1), stowed on Maelis.
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: "place-q4-fanatic-loot",
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: Q4_FANATIC_PROOF_ENTITY_DEF,

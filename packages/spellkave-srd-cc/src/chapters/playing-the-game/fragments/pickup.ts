@@ -27,8 +27,6 @@ const ITEM_TAG = "srd.item";
  * (operator decision 2026-09-23) names these two literals explicitly:
  * `server/src/world_interaction/target_niches.rs`.
  */
-const CORE_GROUNDED_STATE = "core/grounded";
-const CORE_CONTAINED_STATE = "core/contained";
 
 /**
  * Pick up an item — SRD 5.2.1 "Interacting with Objects" /
@@ -136,7 +134,7 @@ export async function buildPickupFragment(
 						// grouping parens possible in this DSL; see that
 						// predicate's own comment for the full precedence
 						// citation and the offline Rust test pinning it.
-						predicate_source: dsl`target.has_niche('${ITEM_TAG}') && target.has_tag('srd.item.container') == false && target.has_niche('${CORE_GROUNDED_STATE}') || target.has_niche('${CORE_CONTAINED_STATE}')`,
+						predicate_source: dsl`target.has_niche('${ITEM_TAG}') && target.has_tag('srd.item.container') == false && target.grounded || target.contained`,
 						provider: "entity",
 					},
 				],
@@ -194,7 +192,7 @@ export async function buildPickupFragment(
 				// pushes `target_home_state_id(home)` there for every target,
 				// disclosure and dispatch alike), and `Op::HasNiche` is a
 				// plain membership check with no missing-key error path.
-				predicate_source: dsl`actor.has_capability('${PICKUP_CAPABILITY_ID}') && target.has_niche('${ITEM_TAG}') && target.has_tag('srd.item.container') == false && target.has_niche('${CORE_GROUNDED_STATE}') || target.has_niche('${CORE_CONTAINED_STATE}')`,
+				predicate_source: dsl`actor.has_capability('${PICKUP_CAPABILITY_ID}') && target.has_niche('${ITEM_TAG}') && target.has_tag('srd.item.container') == false && target.grounded || target.contained`,
 				self_eligible: false,
 				self_only: false,
 				spends_channel: OBJECT_INTERACTION_CHANNEL_ID,

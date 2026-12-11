@@ -366,7 +366,7 @@ export async function buildConditionsFragment(target?: AuthorTarget): Promise<{
 					{
 						event_kind: "Layer2.ResourceDelta",
 						detail_filter_source:
-							"$event.detail.entity_id == target.stat('core/entity_id')" +
+							"$event.detail.entity_id == target.entity_id" +
 							` && $event.detail.resource_id == '${BUNDLE_ID}/hp'` +
 							" && $event.detail.new_value > 0",
 						expression_source: `invoke_outcome_graph('${BUNDLE_ID}/death_save/heal_clear')`,

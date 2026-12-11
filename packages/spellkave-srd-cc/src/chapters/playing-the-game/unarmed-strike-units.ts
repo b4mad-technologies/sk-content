@@ -33,7 +33,7 @@ export const UNARMED_STRIKE_REACH_METERS = MELEE_REACH_METERS;
 
 /** Exact actor-owned reach gate; the affordance outer bound is only a candidate scan. */
 export function unarmedStrikeRangePredicate(): string {
-	return "target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm')";
+	return "target.distance_to_actor_mm <= actor.effective('srd/reach_mm')";
 }
 
 const ATTACK_ACTION_SOURCE =

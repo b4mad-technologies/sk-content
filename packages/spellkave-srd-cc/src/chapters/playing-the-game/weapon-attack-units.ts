@@ -116,13 +116,13 @@ export const RANGED_ATTACK_RANGE_METERS = maximumNormalRangeMeters("ranged");
 
 export function weaponAttackRangePredicate(rangeClass: "melee" | "ranged"): string {
 	if (rangeClass === "melee") {
-		return `${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(${WEAPON_SUBJECT}.has_tag('${weaponReachPropertyTag()}'), ${STANDARD_REACH_MM}, 0)`;
+		return `${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(${WEAPON_SUBJECT}.has_tag('${weaponReachPropertyTag()}'), ${STANDARD_REACH_MM}, 0)`;
 	}
-	return `${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.${rangeClass}') && target.stat('core/distance_to_actor_mm') <= ${WEAPON_SUBJECT}.source('${WEAPON_ATTACK_RANGE_SLOT_ID}')`;
+	return `${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.${rangeClass}') && target.distance_to_actor_mm <= ${WEAPON_SUBJECT}.source('${WEAPON_ATTACK_RANGE_SLOT_ID}')`;
 }
 
 export function opportunityAttackRangePredicate(): string {
-	return `target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(${WEAPON_SUBJECT}.has_tag('${weaponReachPropertyTag()}'), ${STANDARD_REACH_MM}, 0)`;
+	return `target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(${WEAPON_SUBJECT}.has_tag('${weaponReachPropertyTag()}'), ${STANDARD_REACH_MM}, 0)`;
 }
 
 // TO-HIT PROFICIENCY — sk-84i.4 (probe sk-84i.1's measured deltas vs open5e:

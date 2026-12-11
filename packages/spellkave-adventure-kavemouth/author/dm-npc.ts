@@ -176,9 +176,10 @@ export function dmNpc(): VerbCall[] {
 		// NO define-aldwin: Aldwin instantiates srd/creature/commoner
 		// (BL-56 / #2227). Role tags that open niches stay on the instance.
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-aldwin",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: ALDWIN_DEF_ID,

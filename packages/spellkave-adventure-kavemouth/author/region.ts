@@ -7,7 +7,7 @@
 import type { VerbCall } from "@spellkave/adventure-runtime/dm/lib";
 import { FLY_EDGE_BINDINGS_JSON, SWIM_EDGE_BINDINGS_JSON } from "./lib/edge-bindings.ts";
 import { FLY_AFFORDANCE_ID, GRAPHS, nodeId, SWIM_AFFORDANCE_ID } from "./lib/ids.ts";
-import { GRAPH_SCALE_M, H3_CLUSTER, REGION_NODE_CELLS } from "./lib/outdoor-h3.ts";
+import { GRAPH_SCALE_M, H3_CLUSTER } from "./lib/outdoor-h3.ts";
 import { footprintFromCells, type GraphSlice, placeGraph } from "./lib/place.ts";
 import { planMetrics, planPins } from "./lib/layouts.ts";
 
@@ -77,7 +77,6 @@ export function region(): GraphSlice {
 				name: p.name,
 				x: p.x,
 				y: p.y,
-				cell_res10: REGION_NODE_CELLS[p.local],
 				description: NODE_DESCRIPTIONS[p.local],
 				...footprintFromCells(
 					p.footprint,

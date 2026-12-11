@@ -92,7 +92,7 @@ export function concentrationInfrastructureCalls(): VerbCall[] {
 						// (no ActorSpatialRef). Bare RemoveCondition always on HP damage —
 						// CON save residual — see pattern page.
 						detail_filter_source: [
-							`$event.detail.entity_id == target.stat('core/entity_id')`,
+							`$event.detail.entity_id == target.entity_id`,
 							`$event.detail.resource_id == '${HP_RESOURCE_ID}'`,
 							`$event.detail.delta < 0`,
 						].join(" && "),
@@ -174,7 +174,7 @@ export function concentrationEffectEndHook(spellSlug: string): {
 	return {
 		event_kind: "Layer2.ConditionDelta",
 		detail_filter_source: [
-			`$event.detail.entity_id == target.stat('core/entity_id')`,
+			`$event.detail.entity_id == target.entity_id`,
 			`$event.detail.condition_definition_id == '${CONCENTRATING_CONDITION_ID}'`,
 			`$event.detail.applied == 0`,
 		].join(" && "),

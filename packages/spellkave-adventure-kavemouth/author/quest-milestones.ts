@@ -123,6 +123,8 @@ export function questMilestoneDefinitions(): VerbCall[] {
 			display_name: "At peace with the party",
 			description:
 				"This creature has yielded to the party or struck a truce with it. It does not start a fight when the party comes near.",
+			stacking_rule: "srd/stacking/single",
+			remove_time_policy: "srd/remove_policy/independent_lifetime",
 		},
 	};
 	return [peace, ...questMilestoneFlags()];

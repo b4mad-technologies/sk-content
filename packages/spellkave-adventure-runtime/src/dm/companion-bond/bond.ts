@@ -295,7 +295,7 @@ export function companionBondActions(
 		// other co-located body.
 		//
 		// DO NOT move this seed into the definitions phase: the creation
-		// candidate's own `spellkave_place_actor` clear-and-reseeds the
+		// candidate's own `spellkave_place` (as actor) clear-and-reseeds the
 		// candidate's object_state rows from its resources param, wiping any
 		// earlier marker write (bisected live: markers appeared at call ~35,
 		// wiped at call 165). This actions phase runs AFTER the candidate's

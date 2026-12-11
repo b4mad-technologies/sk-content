@@ -33,7 +33,7 @@
 // `srd/attack/melee` action (`playing-the-game/fragments/attacks.ts`),
 // sourcing its Bite damage from a WIELDED `srd/natural-weapon/wolf-bite`
 // item (`natural-weapon-units.ts`). Concrete MANIFEST-PLACED actors (this
-// scene, via `spellkave_place_actor`) CAN carry an authored item at apply
+// scene, via `spellkave_place` (as actor)) CAN carry an authored item at apply
 // time — `entities` + `entity_containment` rows, mirroring the sister's own
 // regdar-dagger precedent (`world-fixtures/srd/base/items.toml`'s own
 // `[[entity_containment]]` row, loose carriage: `slot_id = ""`,
@@ -139,9 +139,10 @@ export const MONSTERS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "monsters-proof-hero-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: HERO_DEF_ID,
@@ -151,9 +152,10 @@ export const MONSTERS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "monsters-proof-wolf-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: `${BUNDLE_ID}/creature/wolf`,
@@ -163,9 +165,10 @@ export const MONSTERS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "monsters-proof-black-bear-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: `${BUNDLE_ID}/creature/black-bear`,

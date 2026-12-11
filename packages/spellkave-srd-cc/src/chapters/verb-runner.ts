@@ -8,6 +8,9 @@
 // (that stays tool-authoring's own re-export surface; see
 // `ledger/findings.md` for the two symbols this package needed and how
 // they got there).
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { localInvocation } from "@spellkave/adventure-runtime/dm/lib";
 import {
 	type AuthorTarget,
@@ -26,6 +29,7 @@ import {
 	type VerbCall,
 	VerbRunnerError,
 } from "@spellkave/author-tools/node";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { inspectManifest, renderManifestToml, renderSchemaManifest } from "@spellkave/world-manifest";
 import { parse, stringify } from "smol-toml";
 
@@ -38,6 +42,7 @@ import {
 } from "./playing-the-game/action-economy-units";
 import { dslMacroDefinitionRows } from "./playing-the-game/macro-units";
 import { buildTagValueDefinitionUnits } from "./playing-the-game/tag-value-vocabulary";
+import { VOCABULARY_KEYS, VOCABULARY_ROWS, vocabularyCalls } from "./playing-the-game/vocabulary-units";
 
 export type { VerbCall } from "@spellkave/author-tools/node";
 export { VerbRunnerError } from "@spellkave/author-tools/node";
@@ -105,6 +110,48 @@ export function metadataCall(
 		label,
 		params: params as Record<string, unknown>,
 	};
+}
+
+/**
+ * Formulas name resources and object states that other fragments author, and
+ * the validator checks that they resolve. A unit with no wider target gets a
+ * read-only view of just those two kinds from the committed bundle: cheap, and
+ * it never reaches the fragment because validation views are not persisted.
+ */
+const LEAN_TARGET_KINDS: ReadonlySet<string> = new Set([
+	"resource_definitions",
+	"object_state_definitions",
+]);
+const SRD_FIXTURES_DIR = fileURLToPath(new URL("../../fixtures", import.meta.url));
+let lean: AuthorTarget | undefined;
+
+function leanCommittedTarget(): AuthorTarget | undefined {
+	if (lean !== undefined) return lean;
+	if (!existsSync(join(SRD_FIXTURES_DIR, "manifest.toml"))) return undefined;
+	const base = createLocalAuthorTarget(SRD_FIXTURES_DIR);
+	const rows = new Map<string, ReturnType<AuthorTarget["lookup"]>>();
+	lean = {
+		kind: base.kind,
+		resolveRef: (rowKind, id) =>
+			LEAN_TARGET_KINDS.has(rowKind) &&
+			leanRows(base, rows, rowKind).some((row) => Object.values(row).includes(id)),
+		lookup: (rowKind) => (LEAN_TARGET_KINDS.has(rowKind) ? leanRows(base, rows, rowKind) : []),
+		applyBatch: (toml) => base.applyBatch(toml),
+	};
+	return lean;
+}
+
+function leanRows(
+	base: AuthorTarget,
+	cache: Map<string, ReturnType<AuthorTarget["lookup"]>>,
+	rowKind: string,
+): ReturnType<AuthorTarget["lookup"]> {
+	let found = cache.get(rowKind);
+	if (found === undefined) {
+		found = base.lookup(rowKind);
+		cache.set(rowKind, found);
+	}
+	return found;
 }
 
 function memoryWorkspace(): AuthorWorkspace {
@@ -195,6 +242,22 @@ function actionEconomySeedCalls(): VerbCall[] {
 }
 
 /**
+ * Unit workspaces need the spatial vocabulary their rows reference. Capabilities,
+ * roles and niches stay out: `frontier.*` ids raise MF-VAL-291 warnings, which
+ * the stricter authoring verbs treat as a rejection.
+ */
+function spatialVocabularySeedCalls(): VerbCall[] {
+	const spatial = new Set([
+		"coordinate_kind_definitions",
+		"substrate_definitions",
+		"pose_component_definitions",
+		"area_shape_definitions",
+		"distance_metric_definitions",
+	]);
+	return vocabularyCalls().filter((call) => spatial.has(String(call.params.kind)));
+}
+
+/**
  * Seed the central macro catalog into each isolated validation workspace.
  * Macro definitions remain authored once in `macros.toml`; this copy exists
  * only so predicates in another fragment can resolve their typed calls.
@@ -223,13 +286,15 @@ async function runCalls(
 	options: {
 		seedActionEconomyDefinitions?: boolean;
 		seedDslMacroDefinitions?: boolean;
+		seedVocabulary?: boolean;
 	} = {},
 ): Promise<string> {
 	const workspace = memoryWorkspace();
+	const resolved = target ?? leanCommittedTarget();
 	const context: AuthorToolContext =
-		target === undefined
+		resolved === undefined
 			? { workspace, defaultBundle: bundle }
-			: { workspace, defaultBundle: bundle, target };
+			: { workspace, defaultBundle: bundle, target: resolved };
 	const tools = createAuthorFacingBoundTools(context, localInvocation(), {
 		node: nodeToolCapability,
 	});
@@ -244,6 +309,7 @@ async function runCalls(
 		bundle === String(BUNDLE_ROW.bundle_id)
 			? [
 					...bundleHeaderCalls(BUNDLE_ROW),
+					...(options.seedVocabulary === false ? [] : spatialVocabularySeedCalls()),
 					tagValueVocabularySeedCall(),
 					{
 						toolName: "spellkave_write_rows",
@@ -349,6 +415,7 @@ export async function driveUnitFragment(
 	if (!options.retainSrdTextNamespace) {
 		fragment = stripSrdTextNamespaceSeedRows(fragment);
 	}
+	fragment = stripVocabularySeedRows(fragment);
 	return reattachFragmentMetadata(
 		normalizeFragment(stripActionEconomyDefinitionSeedRows(fragment)),
 		preserved.metadataToml,
@@ -376,6 +443,9 @@ export async function driveUnitScene(
 	target?: AuthorTarget,
 	options: {
 		retainActionEconomyDefinitions?: boolean;
+		/** The vocabulary fragment alone authors these rows rather than seeding them. */
+		seedVocabulary?: boolean;
+		retainVocabulary?: boolean;
 		retainMetadata?: boolean;
 		retainDslMacroDefinitions?: boolean;
 		seedActionEconomyDefinitions?: boolean;
@@ -435,6 +505,9 @@ export async function driveUnitScene(
 	}
 	if (!options.retainActionEconomyDefinitions) {
 		fragment = stripActionEconomyDefinitionSeedRows(fragment);
+	}
+	if (!options.retainVocabulary) {
+		fragment = stripVocabularySeedRows(fragment);
 	}
 	for (const rowKind of options.omitRowKinds ?? []) {
 		fragment = stripRowKind(fragment, rowKind);
@@ -504,6 +577,22 @@ function filterAuthoredEquipmentSlots(toml: string, calls: readonly VerbCall[]):
 			? block
 			: "";
 	});
+}
+
+/** Drop the seeded vocabulary rows; they ship once, from `vocabulary.toml`. */
+function stripVocabularySeedRows(toml: string): string {
+	let fragment = toml;
+	for (const [kind, rows] of VOCABULARY_ROWS) {
+		const keys = VOCABULARY_KEYS[kind] ?? [];
+		fragment = fragment.replaceAll(
+			new RegExp(`\\[\\[${kind}\\]\\]\\n(?:[^\\n]+\\n)*\\n?`, "g"),
+			(block) =>
+				rows.some((row) => keys.every((key) => block.includes(`\n${key} = ${JSON.stringify(row[key])}\n`)))
+					? ""
+					: block,
+		);
+	}
+	return fragment;
 }
 
 function stripRowKind(toml: string, rowKind: string): string {

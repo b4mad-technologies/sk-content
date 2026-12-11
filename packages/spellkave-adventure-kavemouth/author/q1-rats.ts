@@ -27,9 +27,10 @@ function placeNamed(args: {
 	const def = creatureDef(args.creature);
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: `place-${args.label}`,
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: def,

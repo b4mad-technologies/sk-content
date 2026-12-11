@@ -13,7 +13,7 @@ export function initiativeSetup(placements: readonly VerbCall[]): VerbCall[] {
 	const hostile = new Set(authoredHostileActorKeys());
 	const places = new Set<string>();
 	for (const call of placements) {
-		if (call.toolName !== "spellkave_place_actor") continue;
+		if (call.toolName !== "spellkave_place" || call.params.as !== "actor") continue;
 		const p = call.params;
 		const keys =
 			typeof p.entity_key === "string"
@@ -34,7 +34,7 @@ export function initiativeSetup(placements: readonly VerbCall[]): VerbCall[] {
 				bundle: BUNDLE,
 				id: CALL_INITIATIVE_ACTION_LOCAL_ID,
 				required_capability: "frontier.open_session",
-				niche_id: "core/mark_surface",
+				niche_id: "srd/niche/mark_surface",
 				display_name: "Call initiative",
 				description:
 					"Open the authored encounter session for the selected bodies at this prepared place.",
@@ -52,7 +52,7 @@ export function initiativeSetup(placements: readonly VerbCall[]): VerbCall[] {
 				kind: "spatial_niche_attachments",
 				rows: [...places].sort().map((place_node_id) => ({
 					bundle_id: BUNDLE,
-					niche_id: "core/mark_surface",
+					niche_id: "srd/niche/mark_surface",
 					place_node_id,
 					condition_bool: true,
 				})),

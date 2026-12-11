@@ -122,6 +122,7 @@ export const CHAPTERS: readonly ChapterEntry[] = [
 					"base/playing-the-game/skills.toml": output.skillsToml,
 					"base/playing-the-game/level.toml": output.levelToml,
 					"base/playing-the-game/action-economy.toml": output.actionEconomyToml,
+					"base/playing-the-game/vocabulary.toml": output.vocabularyToml,
 					"base/playing-the-game/armor-class.toml": output.armorClassToml,
 					"base/playing-the-game/heroic-inspiration.toml": output.heroicInspirationToml,
 					"base/playing-the-game/macros.toml": output.macrosToml,

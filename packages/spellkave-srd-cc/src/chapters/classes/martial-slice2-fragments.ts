@@ -553,7 +553,7 @@ export async function buildMonkSlice2Fragment(
 					{
 						event_kind: "Layer2.ResourceDelta",
 						detail_filter_source: [
-							`$event.detail.entity_id == target.stat('core/entity_id')`,
+							`$event.detail.entity_id == target.entity_id`,
 							`$event.detail.resource_id == '${BUNDLE_ID}/${HP_ID}'`,
 							`$event.detail.delta < 0`,
 							`target.status('${DEFLECT_EXPENDED_CONDITION_ID}') == false`,

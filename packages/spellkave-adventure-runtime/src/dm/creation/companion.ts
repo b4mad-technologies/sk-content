@@ -92,9 +92,10 @@ export function renderCompanionCreation(
 	const placeCalls: VerbCall[] = [
 		config.bundleHeaderCall(),
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: `place-${config.classSlug}-companion`,
 			params: {
+				as: "actor",
 				bundle: config.bundle,
 				kind: "npc",
 				entity_def: placement.entityDefId,

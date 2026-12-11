@@ -250,6 +250,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/war_camp/command_tent"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/war_camp/approach"
 bearing = 0.0
 blueprint_id = ""

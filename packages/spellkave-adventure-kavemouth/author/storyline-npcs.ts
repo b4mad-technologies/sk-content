@@ -29,9 +29,10 @@ function placeTalker(args: {
 	const def = creatureDef(args.creature);
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: `place-${args.label}`,
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: def,
@@ -73,9 +74,10 @@ function defineAndPlaceItem(args: {
 			},
 		},
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: `place-${args.label}`,
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: defId,

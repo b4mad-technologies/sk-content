@@ -118,7 +118,7 @@ describe("fixtures/ walking-edge chain read through spellkave_query", () => {
 		// it gates occupancy through the step template rather than stating
 		// that actors may stack.
 		expect(row.distance_metric_id).toBe(STANDARD_COMBAT_GRID_DISTANCE_METRIC_ID);
-		expect(row.distance_metric_id).toBe("core/metric/chebyshev");
+		expect(row.distance_metric_id).toBe("srd/metric/chebyshev");
 		expect(row.accepts_stacked_occupancy).toBe(false);
 	});
 

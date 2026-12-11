@@ -288,6 +288,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/swamp/hag_hut"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/swamp/river_edge"
 bearing = 0.0
 blueprint_id = ""

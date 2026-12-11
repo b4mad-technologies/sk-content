@@ -262,7 +262,7 @@ function aoeShapeParams(aoe: AoeShape): {
 	switch (aoe.kind) {
 		case "cone":
 			return {
-				shape_id: "core/area/cone",
+				shape_id: "srd/area/cone",
 				shape_params_json: JSON.stringify({
 					half_angle_deg: aoe.halfAngleDeg,
 					range_m: ft(aoe.rangeFeet),
@@ -1827,7 +1827,7 @@ function teleportBehavior(plan: SpellBehaviorPlan): SpellBehaviorResult {
 			description: identityLine(plan.name, "spell action"),
 			predicate_source: [
 				offerPredicateSource(cost),
-				`target.stat('core/distance_to_actor_mm') <= ${rangeMm}`,
+				`target.distance_to_actor_mm <= ${rangeMm}`,
 			]
 				.filter((s): s is string => s !== undefined && s.length > 0)
 				.join(" && "),

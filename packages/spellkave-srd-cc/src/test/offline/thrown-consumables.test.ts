@@ -133,7 +133,7 @@ describe("Thrown consumables", () => {
 			() => {
 				const unit = unitFor(expected.slug);
 				expect(throwOfferPredicate(unit)).toBe(
-					`actor.has_item('${unit.itemId}') && target.has_tag('srd.creature') && target.stat('core/distance_to_actor_mm') <= 6096`,
+					`actor.has_item('${unit.itemId}') && target.has_tag('srd.creature') && target.distance_to_actor_mm <= 6096`,
 				);
 				expect(throwOfferPredicate(unit)).not.toContain("d20");
 				expect(throwResolutionExpr()).toBe(

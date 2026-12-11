@@ -1472,7 +1472,7 @@ movement_cost_expression_source = ""
 niche_id = "capability:srd/class-feature/monk/monks-focus/flurry"
 outcome_template_id = "srd/monk/flurry-of-blows/outcome"
 predicate_bool = false
-predicate_source = "actor.stat('srd/monk/focus-points') >= 1 && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm')"
+predicate_source = "actor.stat('srd/monk/focus-points') >= 1 && target.distance_to_actor_mm <= actor.effective('srd/reach_mm')"
 range_m = 0.0
 reads_occupancy = false
 spends_channel = "srd/economy_channel/bonus"
@@ -2119,7 +2119,7 @@ stacking_rule = "srd/stacking/single"
 suppresses_capability_while_active = []
 
 [[condition_definitions.hooks]]
-detail_filter_source = "$event.detail.entity_id == target.stat('core/entity_id') && $event.detail.resource_id == 'srd/hp' && $event.detail.delta < 0 && target.status('srd/condition/deflect-expended') == false"
+detail_filter_source = "$event.detail.entity_id == target.entity_id && $event.detail.resource_id == 'srd/hp' && $event.detail.delta < 0 && target.status('srd/condition/deflect-expended') == false"
 event_kind = "Layer2.ResourceDelta"
 expression_source = "invoke_outcome_graph('srd/monk/deflect-attacks/mitigate')"
 

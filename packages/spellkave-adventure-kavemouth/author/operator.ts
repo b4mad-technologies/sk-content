@@ -66,9 +66,10 @@ export function operatorSeat(): VerbCall[] {
 			},
 		},
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-world-operator",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: OPERATOR_DEF_ID,

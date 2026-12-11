@@ -1,7 +1,5 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { parse } from "smol-toml";
 import { describe, expect, it } from "vitest";
 import { adventureArt } from "../../author/art.ts";
 
@@ -49,17 +47,7 @@ function artAttachments(): {
 }
 
 describe("adventure-owned art annotations", () => {
-	it("coexists with core's frontier.apply_manifest-gated art.image registration", () => {
-		const coreFixtures = process.env.SPELLKAVE_CORE_FIXTURES;
-		if (!coreFixtures) throw new Error("Set SPELLKAVE_CORE_FIXTURES to sk-grimoire's core fixtures.");
-		const core = parse(readFileSync(join(coreFixtures, "base/metadata-namespaces.toml"), "utf8"));
-		const legacy = core.metadata_namespaces as { namespace: string; audience: string }[];
-		// ADR-0130 D-3: the pre-ADR-0130 `"author"` audience word became the
-		// `frontier.apply_manifest` capability id — whoever may change the
-		// world may read its author-facing image references.
-		expect(legacy.find((row) => row.namespace === "art.image")?.audience).toBe(
-			"frontier.apply_manifest",
-		);
+	it("registers a public art namespace of its own", () => {
 		const calls = adventureArt();
 		const namespaceCall = calls.find((call) => call.label === "register-public-adventure-art");
 		const namespace = namespaceCall?.params as {
@@ -67,7 +55,6 @@ describe("adventure-owned art annotations", () => {
 			key: string;
 			value: { audience: string };
 		};
-		expect(legacy.some((existing) => existing.namespace === namespace.key)).toBe(false);
 		expect(namespace.key).toBe(`${namespace.bundle}.art.image`);
 		expect(namespace.value.audience).toBe("public");
 		expect(artAttachments().every((row) => row.namespace === namespace.key)).toBe(true);

@@ -36,7 +36,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/item"
 outcome_template_id = "srd/pickup/outcome"
 predicate_bool = false
-predicate_source = "actor.has_capability('srd/action/pickup') && target.has_niche('srd.item') && target.has_tag('srd.item.container') == false && target.has_niche('core/grounded') || target.has_niche('core/contained')"
+predicate_source = "actor.has_capability('srd/action/pickup') && target.has_niche('srd.item') && target.has_tag('srd.item.container') == false && target.grounded || target.contained"
 range_m = 0.0
 reads_occupancy = false
 spends_channel = "srd/economy_channel/object_interaction"
@@ -74,7 +74,7 @@ bundle_id = "srd"
 description = "Entity tagged as an SRD item and currently grounded or contained."
 display_name = "SRD Item"
 niche_id = "srd/item"
-predicate_source = "target.has_niche('srd.item') && target.has_tag('srd.item.container') == false && target.has_niche('core/grounded') || target.has_niche('core/contained')"
+predicate_source = "target.has_niche('srd.item') && target.has_tag('srd.item.container') == false && target.grounded || target.contained"
 provider = "entity"
 
 [[outcome_templates]]

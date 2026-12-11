@@ -309,6 +309,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/tomb/pool"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/tomb/entrance"
 bearing = 0.0
 blueprint_id = ""

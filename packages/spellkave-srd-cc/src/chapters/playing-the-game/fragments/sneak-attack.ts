@@ -215,7 +215,7 @@ export async function buildSneakAttackFragment(
 		"# pattern: mastery-gated-attack-variant",
 		"# → packages/spellkave-world-author/docs/patterns/mastery-gated-attack-variant.md",
 		`# ${ANCHOR}`,
-		"# K-A Fact 1: actor.stat('core/resolution_roll_modifier') == 1 (Advantage on this resolution)",
+		"# K-A Fact 1: actor.resolution_roll_modifier == 1 (Advantage on this resolution)",
 		"# K-A Fact 2: peers_near_target('srd.faction.', 1524, 'srd/condition/incapacitated') >= 1",
 		`# Once-per-turn reset: ${SNEAK_ATTACK_ONCE_PER_TURN_RESET}`,
 		"# sk-jay0.1.8.63.40: the /miss consequence Inscribes srd/attack-miss",

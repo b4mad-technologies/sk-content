@@ -30,7 +30,7 @@ export function adventureCast() {
 	add(COMPANION_ENTITY_KEYS.rogue, "rogue-companion");
 	for (const key of [...Q1_CELLAR_RAT_KEYS, Q1_CELLAR_SWARM_KEY]) add(key, "role-driven");
 	for (const call of encounters()) {
-		if (call.toolName !== "spellkave_place_actor") continue;
+		if (call.toolName !== "spellkave_place" || call.params.as !== "actor") continue;
 		const p = call.params;
 		if (typeof p.entity_key === "string") add(p.entity_key, "role-driven");
 		else {

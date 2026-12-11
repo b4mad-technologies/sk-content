@@ -20,14 +20,6 @@ export const CONSUMABLE_NICHE_ID = `${BUNDLE_ID}/consumable`;
  * template carry it, so the niche never offers a target no template resolves.
  */
 export const CONSUMABLE_TAG = `${BUNDLE_ID}.consumable`;
-/**
- * Kernel-derived target-home fact for an item in the actor's own carriage —
- * NOT `core` bundle content (`packages/spellkave-srd-cc/CLAUDE.md`
- * self-sufficiency exception, the same one `fragments/pickup.ts` uses for
- * `core/grounded` / `core/contained`): `server/src/world_interaction/target_niches.rs`.
- */
-export const CORE_OWNED_STATE = "core/owned";
-
 const CONSUME_VERB_SEED_LABEL_PREFIX = "seed-consume-verb:";
 
 /**
@@ -71,7 +63,7 @@ function consumableNicheCall(label: string): VerbCall {
 					bundle_id: BUNDLE_ID,
 					display_name: "Carried Consumable",
 					description: "A consumable item (a potion) in the acting creature's own carriage.",
-					predicate_source: dsl`target.has_niche('${CONSUMABLE_TAG}') && target.has_niche('${CORE_OWNED_STATE}')`,
+					predicate_source: dsl`target.has_niche('${CONSUMABLE_TAG}') && target.owned`,
 					provider: "entity",
 				},
 			],

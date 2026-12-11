@@ -288,6 +288,7 @@ to_anchor_side = ""
 to_node_id = "kavemouth/deep_tomb/steward_court"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "kavemouth/deep_tomb/stair_from_tomb"
 bearing = 0.0
 blueprint_id = ""

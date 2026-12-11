@@ -102,7 +102,7 @@ export function grantLootActionLocalId(eventId: string): string {
 
 /**
  * Runtime delta: place one stack of `entityDefId` at `atNodeId` through
- * `spellkave_place_entity` and dispatch a self-only action whose frame writes
+ * `spellkave_place` (as entity) and dispatch a self-only action whose frame writes
  * Inscribe the party-visible loot notice, in the same delta batch.
  */
 export function renderGrantLootCalls(
@@ -122,9 +122,10 @@ export function renderGrantLootCalls(
 		cfg.bundleHeader(),
 		...grantLootCapability(cfg),
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: `place-loot-${args.eventId}`,
 			params: {
+				as: "entity",
 				bundle: cfg.bundle,
 				kind: "item",
 				entity_def: args.entityDefId,

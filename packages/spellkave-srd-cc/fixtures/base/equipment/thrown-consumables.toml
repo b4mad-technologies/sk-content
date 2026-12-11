@@ -75,7 +75,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/item/acid/throw/outcome"
 predicate_bool = false
-predicate_source = "actor.has_item('srd/item/acid') && target.has_tag('srd.creature') && target.stat('core/distance_to_actor_mm') <= 6096"
+predicate_source = "actor.has_item('srd/item/acid') && target.has_tag('srd.creature') && target.distance_to_actor_mm <= 6096"
 range_m = 6.0960001945495605
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -92,7 +92,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/item/alchemists-fire/throw/outcome"
 predicate_bool = false
-predicate_source = "actor.has_item('srd/item/alchemists-fire') && target.has_tag('srd.creature') && target.stat('core/distance_to_actor_mm') <= 6096"
+predicate_source = "actor.has_item('srd/item/alchemists-fire') && target.has_tag('srd.creature') && target.distance_to_actor_mm <= 6096"
 range_m = 6.0960001945495605
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -109,7 +109,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/item/holy-water/throw/outcome"
 predicate_bool = false
-predicate_source = "actor.has_item('srd/item/holy-water') && target.has_tag('srd.creature') && target.stat('core/distance_to_actor_mm') <= 6096"
+predicate_source = "actor.has_item('srd/item/holy-water') && target.has_tag('srd.creature') && target.distance_to_actor_mm <= 6096"
 range_m = 6.0960001945495605
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"

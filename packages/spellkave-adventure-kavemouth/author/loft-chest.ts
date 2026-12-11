@@ -25,7 +25,7 @@ export const LOFT_CHEST_KEY = asEntityRef(`${BUNDLE}/${LOFT_CHEST_KEY_PREFIX}_1`
 const LOFT_CHEST_POTION_KEY_PREFIX = "adventure/item/loft_chest_potion";
 export const LOFT_CHEST_POTION_COUNT = 2;
 /** `key_prefix` + `count` always restarts numbering at 1 for THIS prefix on
- * every call (`spellkave_place_entity`'s own doc note) — deterministic,
+ * every call (`spellkave_place`'s own doc note) — deterministic,
  * idempotent keys, not a runtime return value this static call list could
  * capture. */
 export const LOFT_CHEST_POTION_KEYS = Array.from({ length: LOFT_CHEST_POTION_COUNT }, (_, i) =>
@@ -67,7 +67,7 @@ export function loftChestLid(): VerbCall[] {
 						description: "A grounded chest with a hinged lid.",
 						provider: "entity",
 						// Entity niche admission exposes tags as niche facts (fixture-correctness S1).
-						predicate_source: `target.has_niche('${LOFT_CHEST_TAG}') && target.has_niche('core/grounded')`,
+						predicate_source: `target.has_niche('${LOFT_CHEST_TAG}') && target.grounded`,
 					},
 				],
 			},
@@ -136,9 +136,10 @@ export function loftChestOccupancy(): VerbCall[] {
 	return [
 		...loftChestLid(),
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: "place-loft-chest",
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: CHEST_DEF_ID,
@@ -153,9 +154,10 @@ export function loftChestOccupancy(): VerbCall[] {
 			},
 		},
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: "place-loft-chest-potions",
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: POTION_OF_HEALING_DEF_ID,

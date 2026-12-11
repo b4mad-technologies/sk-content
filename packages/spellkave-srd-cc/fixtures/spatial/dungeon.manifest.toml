@@ -216,6 +216,7 @@ to_anchor_side = ""
 to_node_id = "srd_proof/dungeon/hall"
 
 [[place_graphs]]
+elevation_component_id = "elevation"
 anchor_node_id = "srd_proof/dungeon/entrance"
 bearing = 0.0
 blueprint_id = ""

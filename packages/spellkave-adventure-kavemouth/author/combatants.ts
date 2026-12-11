@@ -42,9 +42,10 @@ export const SLIME_HP_STATE_ID = `${SRD_BUNDLE_ID}/${HP_ID}`;
 export function combatantOccupancy(): VerbCall[] {
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-slime-scout",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: SLIME_DEF_ID,

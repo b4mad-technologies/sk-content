@@ -305,9 +305,10 @@ export const IDENTITY_DEFINITION_CALLS: readonly VerbCall[] = [
 
 export const IDENTITY_SPAWN_CALLS: readonly VerbCall[] = [
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-actor-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: PROOF_ENTITY_DEF_ID,

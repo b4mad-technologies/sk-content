@@ -208,7 +208,7 @@ export function throwRangeMillimetres(unit: ThrownConsumableUnit): number {
 export function throwOfferPredicate(unit: ThrownConsumableUnit): string {
 	return (
 		`actor.has_item('${unit.itemId}') && target.has_tag('${CREATURE_TAG}') && ` +
-		`target.stat('core/distance_to_actor_mm') <= ${throwRangeMillimetres(unit)}`
+		`target.distance_to_actor_mm <= ${throwRangeMillimetres(unit)}`
 	);
 }
 

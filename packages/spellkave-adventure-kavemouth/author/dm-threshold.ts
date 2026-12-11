@@ -161,9 +161,6 @@ export function dmThreshold(): VerbCall[] {
 				// Explicit override — see this module's own header on why the
 				// tool's cross-graph auto-default (true) is wrong here.
 				substrate_crossing: false,
-				// Skip the tool's own default `core/affordance/traverse_open_
-				// portal` attachment; this door authors its own gate below.
-				portal: false,
 				description:
 					"A threshold only the world's DM may step through — the space between the hearth-ledger " +
 					"and the place where new adventurers take shape.",

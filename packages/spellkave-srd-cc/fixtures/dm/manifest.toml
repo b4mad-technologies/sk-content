@@ -28220,6 +28220,7 @@ description = "Prompt presentation: authored question and response labels, or th
 namespace = "dialogue.prompt"
 
 [[niche_definitions]]
+provider = "place"
 bundle_id = "dm"
 description = "Any Aldwin-tagged entity — the level-up wizard's directed target. Definition only — fixed spatial attachments are authored by the adventure."
 display_name = "Niche Aldwin"
@@ -28227,6 +28228,7 @@ niche_id = "dm/niche/aldwin"
 predicate_source = "target.has_niche('srd.dm_npc.aldwin')"
 
 [[niche_definitions]]
+provider = "place"
 bundle_id = "dm"
 description = "Any creature co-located with an Aldwin-typed entity — apply-level-up's, offer-level-up's, and level-up/enroll's shared target-eligibility niche. Definition only."
 display_name = "Niche Trainee Present"

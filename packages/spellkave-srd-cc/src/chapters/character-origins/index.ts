@@ -568,7 +568,7 @@ async function buildTraitsFragment(target?: AuthorTarget): Promise<{
 						// Hook facts: event detail + core/entity_id + statuses only —
 						// do NOT read resource stats here (UnknownField → fail closed).
 						detail_filter_source: [
-							`$event.detail.entity_id == target.stat('core/entity_id')`,
+							`$event.detail.entity_id == target.entity_id`,
 							`$event.detail.resource_id == 'srd/hp'`,
 							`$event.detail.new_value <= 0`,
 						].join(" && "),

@@ -127,7 +127,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/spell/misty-step/cast/outcome"
 predicate_bool = false
-predicate_source = "actor.stat('srd/spell_slot_2') >= 1 && target.stat('core/distance_to_actor_mm') <= 9144"
+predicate_source = "actor.stat('srd/spell_slot_2') >= 1 && target.distance_to_actor_mm <= 9144"
 range_m = 9.144000053405762
 reads_occupancy = false
 spends_channel = "srd/economy_channel/bonus"
