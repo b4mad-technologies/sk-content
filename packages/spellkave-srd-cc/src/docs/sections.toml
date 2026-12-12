@@ -904,6 +904,11 @@ path = "coordinate-kinds"
 family = "coordinate-kind"
 
 [[kind_sections]]
+kind = "pose_component_definitions"
+path = "pose-components"
+family = "pose-component"
+
+[[kind_sections]]
 kind = "outcome_graphs"
 path = "outcome-graphs"
 family = "outcome-graph"
