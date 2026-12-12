@@ -7,3 +7,7 @@ target/
 .local/
 .ci/
 pixellab-generations/
+.vitepress/src/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/checks.json

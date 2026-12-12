@@ -1,3 +1,13 @@
+---
+title: "A ground floor"
+summary: "Content source for A ground floor."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # A ground floor
 
 ```text

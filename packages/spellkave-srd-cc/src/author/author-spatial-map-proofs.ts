@@ -537,7 +537,7 @@ async function main(): Promise<void> {
 			const map = asciiBody.replace(/\n+$/, "");
 			writeChecked(
 				join(OUT_ROOT, "renders", `${render.stem}.ascii.md`),
-				[`# ${render.label}`, "", "```text", map, "```", ""].join("\n"),
+				["---", `title: ${JSON.stringify(render.label)}`, `summary: ${JSON.stringify(`Content source for ${render.label}.`)}`, "kind: content", "audience: [author, developer]", "quality: origin", "tags: [content]", "generated: true", "---", "", `# ${render.label}`, "", "```text", map, "```", ""].join("\n"),
 			);
 			writeChecked(
 				join(OUT_ROOT, "renders", `${render.stem}.inventory.txt`),

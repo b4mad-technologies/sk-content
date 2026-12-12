@@ -1,3 +1,12 @@
+---
+title: "Content notices"
+summary: "Repository information about Content notices."
+kind: "reference"
+audience: [author, developer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # Content notices
 
 - The SRD 5.2 and 5.2.1 credits, Open5e Core credit and changes accompany

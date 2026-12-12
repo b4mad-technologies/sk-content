@@ -1,3 +1,12 @@
+---
+title: "Tool-call measurements"
+summary: "Repository information about Tool-call measurements."
+kind: "record"
+audience: [maintainer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # Tool-call measurements
 
 The run records **379 tool attempts** (154 author, 225 player),

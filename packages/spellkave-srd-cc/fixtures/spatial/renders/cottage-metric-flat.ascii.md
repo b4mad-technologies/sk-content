@@ -1,3 +1,13 @@
+---
+title: "metric (stacked z — bad default)"
+summary: "Content source for metric (stacked z — bad default)."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # metric (stacked z — bad default)
 
 ```text

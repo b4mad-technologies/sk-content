@@ -1,3 +1,12 @@
+---
+title: "Making The Last Bell"
+summary: "Repository information about Making The Last Bell."
+kind: "record"
+audience: [maintainer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # Making The Last Bell
 
 ## Start with nothing

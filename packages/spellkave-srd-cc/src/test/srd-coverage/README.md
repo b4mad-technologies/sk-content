@@ -2,7 +2,7 @@
 
 The test declaration is the record; generated Markdown is only a projection.
 Never add a status row, finding array, or parallel unit checklist. Start at
-[`ledger/STATUS.md`](../../../ledger/STATUS.md), follow a generated entry to its
+`ledger/STATUS.md`, follow a generated entry to its
 test, and keep new evidence beside the closest stable assertion.
 
 ## Read the states literally

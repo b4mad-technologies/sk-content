@@ -1,3 +1,13 @@
+---
+title: "C furnished LOD"
+summary: "Content source for C furnished LOD."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # C furnished LOD
 
 ```text

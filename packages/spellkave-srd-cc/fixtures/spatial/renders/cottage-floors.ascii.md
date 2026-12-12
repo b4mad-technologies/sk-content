@@ -1,3 +1,13 @@
+---
+title: "B all_floors_offset"
+summary: "Content source for B all_floors_offset."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # B all_floors_offset
 
 ```text

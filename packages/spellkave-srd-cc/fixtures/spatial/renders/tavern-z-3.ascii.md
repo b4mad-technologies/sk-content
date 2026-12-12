@@ -1,3 +1,13 @@
+---
+title: "A cellar"
+summary: "Content source for A cellar."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # A cellar
 
 ```text

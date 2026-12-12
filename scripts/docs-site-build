@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import MarkdownIt from 'markdown-it';
+import { buildInfo, readGit } from '@spellkave/docs-theme/build';
+import { root, catalog, linkTarget, pageFile, slug } from './lib/docs-site.mjs';
+
+const revision = buildInfo(root).revision;
+const record = (Result) => writeFileSync(join(root, '.vitepress/checks.json'), JSON.stringify({ Revision: revision, Result,
+ 'Coverage and metadata': 'Validated before rendering; every tracked Markdown source has exactly one group.',
+ 'Page links': 'Validated source targets and fragments before rendering; VitePress also rejects unresolved page routes.',
+ 'Built pages': 'HTML coverage, shared chrome including 404, corpus and raw hashes checked after rendering. A failure stops the build.' }, null, 2));
+function run(command, args) {
+ const result = spawnSync(command, args, { cwd: root, stdio: 'inherit' });
+ assert.equal(result.status, 0, `${command} failed`);
+}
+record('running');
+try {
+ run(process.execPath, ['--test', 'scripts/lib/docs-site.test.mjs']);
+ run(process.execPath, ['scripts/docs-content', '--check']);
+ const entries = catalog();
+ const tracked = new Set(readGit(root, ['ls-files', '-z']).split('\0').filter(Boolean));
+ const md = new MarkdownIt({ html: true });
+ const parsed = new Map(entries.map((entry) => [entry.source, md.parse(entry.body, {})]));
+ const anchors = new Map([...parsed].map(([source, tokens]) => {
+   const seen = new Map();
+   const ids = new Set();
+   for (let i = 0; i < tokens.length; i++) {
+     if (tokens[i].type !== 'heading_open') continue;
+     const inline = tokens[i + 1];
+     const text = (inline.children ?? []).filter((token) => !['html_inline', 'link_open', 'link_close'].includes(token.type)).map((token) => token.content).join('');
+     const base = slug(text), count = seen.get(base) ?? 0;
+     ids.add(base + (count ? `-${count}` : '')); seen.set(base, count + 1);
+   }
+   for (const token of tokens) for (const match of token.content.matchAll(/\b(?:id|name)=["']([^"']+)["']/g)) ids.add(match[1]);
+   return [source, ids];
+ }));
+ const defects = [];
+ for (const [source, tokens] of parsed) for (const block of tokens) for (const token of block.children ?? []) {
+   if (token.type !== 'link_open' && token.type !== 'image') continue;
+   const href = token.attrGet(token.type === 'image' ? 'src' : 'href');
+   if (!href || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) continue;
+   const target = linkTarget(source, href, tracked);
+   if (!target) { defects.push(`${source}: unresolved ${href}`); continue; }
+   const fragment = target.suffix.match(/#([^?]*)/)?.[1];
+   if (target.page && fragment && !anchors.get(target.file)?.has(decodeURIComponent(fragment))) defects.push(`${source}: missing fragment ${href}`);
+ }
+ assert.deepEqual(defects, [], 'Page link checks');
+ record('pass');
+ // Use the installed VitePress CLI directly, preserving the selected Node version.
+ run(process.execPath, [join(root, 'node_modules/vitepress/bin/vitepress.js'), 'build']);
+ const out = join(root, '.vitepress/dist');
+ const corpus = JSON.parse(readFileSync(join(out, 'corpus.json'), 'utf8'));
+ assert.equal(corpus.revision, revision);
+ assert.equal(corpus.site, 'content');
+ assert.equal(corpus.pages.length, entries.length);
+ const listed = new Map(corpus.pages.map((page) => [page.source, page]));
+ const chrome = [/<nav class="docs-sites"/, /aria-current="page"[^>]*>\s*Content\s*</, /Spellkave Content/, /href="\/status(?:\.html)?"/, /<footer class="docs-build"/, new RegExp(`/commit/${revision}"`), /<time datetime="[^"]+Z"/];
+ function checkHtml(file) {
+   const html = readFileSync(join(out, file), 'utf8');
+   for (const pattern of chrome) assert.match(html, pattern, `${file}: shared chrome missing`);
+   assert.doesNotMatch(html, /(?:meta|server|operations|npc-host)\.docs\.spellkave\.com/, `${file}: private site exposed`);
+   return html;
+ }
+ for (const entry of entries) {
+   const page = listed.get(entry.source);
+   assert(page, `${entry.source}: missing from corpus`);
+   assert.equal(page.group, entry.group);
+   assert.notEqual(page.quality, 'undeclared');
+   assert.equal(page.updated?.length, 10, `${entry.source}: missing git update date (fetch full history)`);
+   const raw = readFileSync(join(out, page.raw));
+   assert.deepEqual(raw, readFileSync(join(root, entry.source)));
+   assert.equal(createHash('sha256').update(raw).digest('hex'), page.sha256);
+   checkHtml(pageFile(entry.source).replace(/\.md$/, '.html'));
+ }
+ checkHtml('404.html');
+ const status = checkHtml('status.html');
+ for (const section of ['build', 'release', 'units', 'tests', 'pages', 'checks']) assert(status.includes(`id="${section}"`), `Status missing ${section}`);
+ assert(!status.includes('id="beads"'), 'Public site must not contain a Beads section');
+ console.log(`Docs checks pass: ${entries.length} tracked pages, 0 undeclared; Status and 404; corpus and raw hashes.`);
+} catch (error) { record('fail'); throw error; }
