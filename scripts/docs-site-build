@@ -22,7 +22,7 @@ function run(command, args) {
 }
 record('running');
 try {
- run(process.execPath, ['--test', 'scripts/lib/docs-site.test.mjs']);
+ run(process.execPath, ['--test', 'scripts/lib/docs-site.node-test.mjs']);
  run(process.execPath, ['scripts/docs-content', '--check']);
  const entries = catalog();
  const tracked = new Set(readGit(root, ['ls-files', '-z']).split('\0').filter(Boolean));
