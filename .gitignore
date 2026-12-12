@@ -11,3 +11,4 @@ pixellab-generations/
 .vitepress/cache/
 .vitepress/dist/
 .vitepress/checks.json
+.vitepress/.temp/
