@@ -231,7 +231,7 @@ note = "Authored by the srd bundle; substrates name them."
 [[kinds]]
 kind = "pose_component_definitions"
 surface = "page"
-note = "Named by elevation_component_id on grid blueprints and place graphs; core authors `elevation`."
+note = "Shared vocabulary: a pose axis (id, unit, description) that many grid blueprints and place graphs name through elevation_component_id. The row has no owner column and belongs to none of its referrers, so it is a page like substrates and coordinate kinds."
 
 [[kinds]]
 kind = "area_shape_definitions"

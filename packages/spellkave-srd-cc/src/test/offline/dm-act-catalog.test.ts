@@ -8,9 +8,11 @@ const target = createLocalAuthorTarget(
 	fileURLToPath(new URL("../../../fixtures", import.meta.url)),
 );
 
+// The catalogue is a long synchronous build; both tests read the same one.
+const catalogue = dmGrantCatalog(target);
+
 describe("authored DM grant catalogue", () => {
 	it("declares all class/level tags, grants only backed metadata and keeps gaps", () => {
-		const catalogue = dmGrantCatalog(target);
 		expect(catalogue.tags.filter((row) => row.prefix === "srd.advancement")).toHaveLength(240);
 		expect(catalogue.grants).toContainEqual({
 			tag: "srd.advancement.fighter.2",
@@ -22,7 +24,6 @@ describe("authored DM grant catalogue", () => {
 		expect(advancementMetadataGapsByClass().size).toBeGreaterThan(0);
 	});
 	it("every pickable capability has exactly one tag-backed grant", () => {
-		const catalogue = dmGrantCatalog(target);
 		for (const ids of Object.values(catalogue.pickable))
 			for (const id of ids) {
 				const tag = `srd.feature.${id.replaceAll("/", ".")}`;

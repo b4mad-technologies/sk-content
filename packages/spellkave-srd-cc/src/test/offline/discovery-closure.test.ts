@@ -68,6 +68,7 @@ describe("discovery funnel (offline, target = committed fixtures/) — content-a
 			const tool = buildQueryTool();
 			const query = async (params: Record<string, unknown>): Promise<DiscoveryQueryResult> => {
 				const result = (await tool.execute("discovery-closure-offline-test", params)).details;
+				await new Promise<void>((resolve) => setImmediate(resolve));
 				if (result.shape === "summary" || result.shape === "list" || result.shape === "detail") {
 					return result;
 				}

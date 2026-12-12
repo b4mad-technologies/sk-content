@@ -42,6 +42,8 @@ export async function query(
 	params: Parameters<ReturnType<typeof buildTools>["execute"]>[1],
 ): Promise<QueryResult> {
 	const details = (await tools.execute("fixtures-author-tool-test", params)).details;
+	// Loops over hundreds of queries must let the worker answer its runner.
+	await new Promise<void>((resolve) => setImmediate(resolve));
 	// These tests never send `explore`; an exploration answer here is a harness bug.
 	if ("shape" in details && details.shape === "exploration") {
 		throw new Error("fixtures-author-tool test: unexpected exploration result");

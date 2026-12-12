@@ -26,7 +26,7 @@ publisher_list_bundle = "kavemouth"
 intro = "The kavemouth adventure starts as the level-0 candidate in the creation limbo; the recorder creates the hero, then the inn/tomb/level-up arc."
 nav_group = "adventure"
 page_id = "kavemouth"
-source_base = "packages/spellkave-adventure-kavemouth/"
+source_base = "https://github.com/b4mad-technologies/sk-content/blob/main/packages/spellkave-adventure-kavemouth/"
 title = "Kavemouth"
 version = 1
 

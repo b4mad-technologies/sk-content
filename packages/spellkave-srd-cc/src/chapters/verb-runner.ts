@@ -346,6 +346,12 @@ async function runCalls(
 		if (!details.ok) {
 			throw new VerbRunnerError(step.label, step.toolName, details.diagnostics);
 		}
+		// The verbs are synchronous inside; awaiting an already-settled promise
+		// never leaves the microtask queue, so a long scene would hold the
+		// thread for its whole duration. A test worker that cannot answer its
+		// runner for a minute is dropped ("Timeout calling onTaskUpdate").
+		// Give the event loop one turn per verb.
+		await new Promise<void>((resolve) => setImmediate(resolve));
 	}
 	const toml = workspace.readToml();
 	if (toml === null) {
