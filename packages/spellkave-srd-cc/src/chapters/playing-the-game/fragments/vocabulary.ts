@@ -24,7 +24,7 @@ export async function buildVocabularyFragment(): Promise<{
 		"# Regenerate: pnpm --filter @spellkave/srd-cc run generate",
 		"#",
 		"# World vocabulary the server does not seed: spatial kinds, frontier",
-		"# capabilities and roles. Interim `core/` ids are listed in",
+		"# capabilities and roles. Ids the SDK still hardcodes are listed in",
 		"# src/chapters/playing-the-game/vocabulary-units.ts.",
 		"",
 		"",
