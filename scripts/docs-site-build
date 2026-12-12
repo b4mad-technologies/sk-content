@@ -9,6 +9,7 @@ import { buildInfo, readGit } from '@spellkave/docs-theme/build';
 import { root, catalog, linkTarget, pageFile, slug } from './lib/docs-site.mjs';
 
 const revision = buildInfo(root).revision;
+const shallow = readGit(root, ['rev-parse', '--is-shallow-repository']) === 'true';
 const record = (Result) => writeFileSync(join(root, '.vitepress/checks.json'), JSON.stringify({ Revision: revision, Result,
  'Coverage and metadata': 'Validated before rendering; every tracked Markdown source has exactly one group.',
  'Page links': 'Validated source targets and fragments before rendering; VitePress also rejects unresolved page routes.',
@@ -70,7 +71,7 @@ try {
    assert(page, `${entry.source}: missing from corpus`);
    assert.equal(page.group, entry.group);
    assert.notEqual(page.quality, 'undeclared');
-   if (readGit(root, ['rev-parse', '--is-shallow-repository']) !== 'true') assert.equal(page.updated?.length, 10, `${entry.source}: missing git update date`);
+   if (!shallow) assert.equal(page.updated?.length, 10, `${entry.source}: missing git update date`);
    else assert.equal(page.updated, null, `${entry.source}: shallow builds must not invent update dates`);
    const raw = readFileSync(join(out, page.raw));
    assert.deepEqual(raw, readFileSync(join(root, entry.source)));
