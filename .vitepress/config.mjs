@@ -43,7 +43,8 @@ const shared = docsConfig({ root, site: 'content', name: 'Content', isPublic: tr
  units, tests: { 'Vitest test files': [...tracked].filter((file) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(file)).length, 'Test case count by tier': 'Not available: the repository does not publish test counts by tier.' }, checks: recorded }
 });
 export default {
- ...shared, srcDir, outDir: join(root, '.vitepress/dist'), cacheDir: join(root, '.vitepress/cache'),
+ // Keep rendering and search indexing bounded for the large content corpus.
+ ...shared, buildConcurrency: 8, srcDir, outDir: join(root, '.vitepress/dist'), cacheDir: join(root, '.vitepress/cache'),
  // Preserve ordinary HTML while treating content placeholders as literal text.
  markdown: { html: true, anchor: { slugify: slug }, config(md) {
    const htmlTags = new Set('a b br code details div em i img kbd li ol p pre span strong sub summary sup table tbody td th thead tr ul'.split(' '));
