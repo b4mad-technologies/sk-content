@@ -7,4 +7,3 @@ target/
 .local/
 .ci/
 pixellab-generations/
-.sdk-candidates/
