@@ -230,8 +230,8 @@ note = "Authored by the srd bundle; substrates name them."
 
 [[kinds]]
 kind = "pose_component_definitions"
-surface = "page"
-note = "Named by elevation_component_id on grid blueprints and place graphs; core authors `elevation`."
+surface = "none"
+reason = "Names one axis of a place pose and carries only an id, a unit and a one-line description (srd authors `elevation`). Grid blueprints and place graphs reference it by elevation_component_id; a page per axis would hold three fields and no prose, so the row stays a table row until axes carry content of their own."
 
 [[kinds]]
 kind = "area_shape_definitions"

@@ -62,7 +62,10 @@ const PACKAGE_ROOT = dirname(fileURLToPath(import.meta.url));
 const SRD_NOTICE_PATH = join(PACKAGE_ROOT, "../cache/NOTICE.md");
 const SRD_ART_LICENSE_PATH = join(PACKAGE_ROOT, "../assets/srd-art/LICENSE");
 const COLLECTIONS_PATH = join(PACKAGE_ROOT, "docs/collections.toml");
-const REPOSITORY_SOURCE_BASE = "";
+/** Public https base that repository-relative paths in the docs metadata
+ * (attribution `source.path`) resolve against. */
+const REPOSITORY_SOURCE_BASE =
+	"https://github.com/b4mad-technologies/sk-content/blob/main/";
 
 function readerMetadataPath(document: SrdMarkdownDocument): string {
 	return readerMetadataPathForId(document.id);

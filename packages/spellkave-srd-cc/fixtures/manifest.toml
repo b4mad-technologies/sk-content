@@ -147,7 +147,7 @@ target_kind = "tag_value_definitions"
 intro = "Explore the rules and content of the System Reference Document (SRD 5.2.1). Start with Playing the Game, or browse a chapter below."
 nav_group = "reference"
 page_id = "srd"
-source_base = ""
+source_base = "https://github.com/b4mad-technologies/sk-content/blob/main/"
 title = "System Reference"
 version = 1
 

@@ -221,7 +221,8 @@ export function buildKavemouthRootMetadata(
 			title: "Kavemouth",
 			nav_group: "adventure",
 			intro: descriptor.description,
-			source_base: "packages/spellkave-adventure-kavemouth/",
+			source_base:
+				"https://github.com/b4mad-technologies/sk-content/blob/main/packages/spellkave-adventure-kavemouth/",
 			attributions: [
 				{
 					body: "Kavemouth adventure material",
