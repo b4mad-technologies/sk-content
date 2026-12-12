@@ -34,12 +34,12 @@ pnpm run build
 ```
 
 The package manifests pin the grimoire and SDK APIs. The SDK stack pins
-`@spellkave/bindings@3.1.1` for its world API. Static validation requires
+`@spellkave/bindings@3.1.2` for its world API. Static validation requires
 the content language only. Live compatibility and staging require a
 matching world API release.
 
-The package manifests name the SDK packages at 0.3.0 and the
-validator and authoring Wasm packages at 3.1.1. The SRD,
+The package manifests name the SDK packages at 0.3.1 and the
+validator and authoring Wasm packages at 3.1.2. The SRD,
 Adventure Runtime and Kavemouth packages link within this workspace.
 
 ## Authoring

@@ -42,16 +42,16 @@
   },
   "dependencies": {
     "@spellkave/adventure-runtime": "workspace:*",
-    "@spellkave/author-tools": "0.3.0",
-    "@spellkave/tool-contracts": "0.3.0",
-    "@spellkave/world-manifest": "0.3.0",
-    "@spellkave/world-map": "0.3.0",
+    "@spellkave/author-tools": "0.3.1",
+    "@spellkave/tool-contracts": "0.3.1",
+    "@spellkave/world-manifest": "0.3.1",
+    "@spellkave/world-map": "0.3.1",
     "smol-toml": "^1.9.1",
     "tsx": "^4.19.2"
   },
   "license": "(CC-BY-4.0 AND PolyForm-Shield-1.0.0)",
   "devDependencies": {
-    "@spellkave/host": "0.3.0",
-    "@spellkave/world-client": "0.3.0"
+    "@spellkave/host": "0.3.1",
+    "@spellkave/world-client": "0.3.1"
   }
 }
