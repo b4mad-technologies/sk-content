@@ -70,7 +70,8 @@ try {
    assert(page, `${entry.source}: missing from corpus`);
    assert.equal(page.group, entry.group);
    assert.notEqual(page.quality, 'undeclared');
-   assert.equal(page.updated?.length, 10, `${entry.source}: missing git update date (fetch full history)`);
+   if (readGit(root, ['rev-parse', '--is-shallow-repository']) !== 'true') assert.equal(page.updated?.length, 10, `${entry.source}: missing git update date`);
+   else assert.equal(page.updated, null, `${entry.source}: shallow builds must not invent update dates`);
    const raw = readFileSync(join(out, page.raw));
    assert.deepEqual(raw, readFileSync(join(root, entry.source)));
    assert.equal(createHash('sha256').update(raw).digest('hex'), page.sha256);

@@ -22,7 +22,7 @@ in `/raw/`, and `/corpus.json` records metadata, hashes and page routes.
 by other readers, prompt briefs and frozen upstream text. File metadata takes
 precedence, except that a flavor file's game-specific `kind` is separate from
 its declared documentation kind `content`. Keep source metadata flat and omit
-`updated`; the build derives that date from git history. CI fetches full history.
+`updated`; the build derives that date from git history. CI fetches full history. A shallow build reports unknown update dates.
 The committed undeclared ceiling is zero.
 
 Add a rule when adding a page. Add metadata in the file, or declare it beside

@@ -64,6 +64,7 @@ export function linkTarget(source, href, tracked) {
 }
 export function dates() {
   const result = new Map();
+  if (readGit(root, ['rev-parse', '--is-shallow-repository']) === 'true') return result;
   for (const line of readGit(root, ['log', '--format=@%cs', '--name-only', '--', '*.md']).split('\n')) {
     if (line.startsWith('@')) result.date = line.slice(1);
     else if (line && !result.has(line)) result.set(line, result.date);
