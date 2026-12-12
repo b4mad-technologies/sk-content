@@ -1,3 +1,12 @@
+---
+title: "ADR-0115: Adventure package cut — srd-cc is the ruleset compiler; each adventure is spellkave-adventure-<slug>"
+summary: "Repository information about ADR-0115: Adventure package cut — srd-cc is the ruleset compiler; each adventure is spellkave-adventure-<slug>."
+kind: "decision"
+audience: [author, developer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # ADR-0115: Adventure package cut — srd-cc is the ruleset compiler; each adventure is `spellkave-adventure-<slug>`
 
 **Status:** Active

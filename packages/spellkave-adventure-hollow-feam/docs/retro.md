@@ -1,3 +1,12 @@
+---
+title: "Making The Hollow of Feam with tool-only Pi agents"
+summary: "Repository information about Making The Hollow of Feam with tool-only Pi agents."
+kind: "record"
+audience: [maintainer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # Making The Hollow of Feam with tool-only Pi agents
 
 The second Genesis experiment repeated the idea behind

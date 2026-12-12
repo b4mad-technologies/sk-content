@@ -1,3 +1,12 @@
+---
+title: "ADR-0096: Runtime-Rendered DM Content from a Typed Component Library"
+summary: "Repository information about ADR-0096: Runtime-Rendered DM Content from a Typed Component Library."
+kind: "decision"
+audience: [author, developer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # ADR-0096: Runtime-Rendered DM Content from a Typed Component Library
 
 **Status:** Active

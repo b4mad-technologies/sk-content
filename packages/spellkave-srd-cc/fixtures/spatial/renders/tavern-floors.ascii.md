@@ -1,3 +1,13 @@
+---
+title: "B all floors"
+summary: "Content source for B all floors."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # B all floors
 
 ```text

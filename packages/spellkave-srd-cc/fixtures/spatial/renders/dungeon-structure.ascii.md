@@ -1,3 +1,13 @@
+---
+title: "D topology structure"
+summary: "Content source for D topology structure."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # D topology structure
 
 ```text

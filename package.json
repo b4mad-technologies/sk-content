@@ -11,13 +11,19 @@
     "validate": "node scripts/validate-content.mjs",
     "build": "pnpm --filter @spellkave/srd-cc run export && pnpm --filter @spellkave/adventure-kavemouth run export",
     "typecheck": "tsc --noEmit",
-    "audit:flavor": "node scripts/audit-flavor.mjs"
+    "audit:flavor": "node scripts/audit-flavor.mjs",
+    "docs:build": "scripts/docs-site-build",
+    "docs:dev": "vitepress"
   },
   "devDependencies": {
+    "@spellkave/docs-theme": "0.4.0",
     "@spellkave/validate-wasm": "3.1.2",
-    "smol-toml": "1.9.1",
     "@types/node": "24.12.4",
+    "markdown-it": "14.1.0",
+    "smol-toml": "1.9.1",
     "typescript": "~5.9.3",
-    "vitest": "3.2.6"
+    "vitepress": "1.6.4",
+    "vitest": "3.2.6",
+    "vue": "3.5.30"
   }
 }

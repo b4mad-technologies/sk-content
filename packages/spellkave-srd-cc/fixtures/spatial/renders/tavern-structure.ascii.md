@@ -1,3 +1,13 @@
+---
+title: "C structure EG"
+summary: "Content source for C structure EG."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # C structure EG
 
 ```text

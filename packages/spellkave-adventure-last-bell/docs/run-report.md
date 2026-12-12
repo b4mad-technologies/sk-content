@@ -1,3 +1,12 @@
+---
+title: "Genesis run report: The Last Bell"
+summary: "Repository information about Genesis run report: The Last Bell."
+kind: "record"
+audience: [maintainer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # Genesis run report: The Last Bell
 
 The manual run on 2026-12-09 reached its intended ending. This is a curated

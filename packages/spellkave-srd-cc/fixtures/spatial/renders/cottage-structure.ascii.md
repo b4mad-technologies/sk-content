@@ -1,3 +1,13 @@
+---
+title: "C structure LOD"
+summary: "Content source for C structure LOD."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # C structure LOD
 
 ```text

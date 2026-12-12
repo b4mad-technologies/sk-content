@@ -1,3 +1,12 @@
+---
+title: "Extraction provenance"
+summary: "Repository information about Extraction provenance."
+kind: "record"
+audience: [maintainer]
+quality: "unverified"
+tags: [documentation]
+---
+
 # Extraction provenance
 
 The initial content tree comes from Spellkave monorepo snapshot

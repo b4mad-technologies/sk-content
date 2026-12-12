@@ -1,3 +1,13 @@
+---
+title: "D topology_only"
+summary: "Content source for D topology_only."
+kind: "content"
+audience: [author, developer]
+quality: "origin"
+tags: [content]
+generated: true
+---
+
 # D topology_only
 
 ```text
