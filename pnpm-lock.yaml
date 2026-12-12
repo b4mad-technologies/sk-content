@@ -30,14 +30,14 @@ importers:
         specifier: workspace:*
         version: link:../spellkave-adventure-runtime
       '@spellkave/author-tools':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-client':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-manifest':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       h3-js:
         specifier: ^4.5.0
         version: 4.5.0
@@ -49,8 +49,8 @@ importers:
         version: 4.23.15
     devDependencies:
       '@spellkave/tool-contracts':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -58,23 +58,23 @@ importers:
   packages/spellkave-adventure-runtime:
     dependencies:
       '@spellkave/agent-observability':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/author-tools':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/host':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/tool-contracts':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-client':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-manifest':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       smol-toml:
         specifier: ^1.9.1
         version: 1.9.1
@@ -88,17 +88,17 @@ importers:
         specifier: workspace:*
         version: link:../spellkave-adventure-runtime
       '@spellkave/author-tools':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/tool-contracts':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-manifest':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-map':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       smol-toml:
         specifier: ^1.9.1
         version: 1.9.1
@@ -107,11 +107,11 @@ importers:
         version: 4.23.15
     devDependencies:
       '@spellkave/host':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
       '@spellkave/world-client':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.3.0
+        version: 0.3.0
 
 packages:
 
@@ -514,11 +514,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@spellkave/agent-observability@0.2.1':
-    resolution: {integrity: sha512-eBDkmweD/Ul6itark5jQAFufLbQIwirp8e82e/ignaoCtDm86JLMRH7pPiv28NunCqrhYDWn1IfJ+ez0WONg5Q==}
+  '@spellkave/agent-observability@0.3.0':
+    resolution: {integrity: sha512-cTG3pA+TEpoFph2BIlskcc+DljeWlky+0W/bAgeuzfStdAAWncSxDUtjZXDjL15FhlzTT2WO7gCGqVJyYQu0TQ==}
 
-  '@spellkave/author-tools@0.2.1':
-    resolution: {integrity: sha512-iSNisYhh0mcwowLx7G2XUm36f5wcmvrB2t78EjnZxzLEM45hUorg5Q4zet9Yyu8T/c1j8DdVOkjto+OINjDNlQ==}
+  '@spellkave/author-tools@0.3.0':
+    resolution: {integrity: sha512-5382aGCvGjiPruP0vM8/fCXwmPSSxaLzvYrgaMbliJvvU1TuFFJ9VlMNOX7n0fK1Z28gcJaka0MGSjMa8gAujA==}
 
   '@spellkave/authoring-wasm@3.1.1':
     resolution: {integrity: sha512-JoYz36VvUsD+9fyXZB0TgrR8hGExbvzXdddzAvqm7MSL5t/sp8ykQoeMwkxVcKw0kZI2EQHfgrSzWS3yvV9riw==}
@@ -526,26 +526,26 @@ packages:
   '@spellkave/bindings@3.1.1':
     resolution: {integrity: sha512-zLBg3aOfhl9ZnVd79j89V2ibgYuutzo8EzWZqUXRptovl+MIyNt5SwGk/+sGKSQbRC5JEQ65JbhjwceRmvkosA==}
 
-  '@spellkave/host@0.2.1':
-    resolution: {integrity: sha512-8k/xNmOq79ZRcPfoUcQvrECEPoSILpjtaF5B7l6V8dRBGck2ff+o7K5j0UbKMYgHDkyI1xJtf/MBjnSPQhw8Lw==}
+  '@spellkave/host@0.3.0':
+    resolution: {integrity: sha512-Zo2YhbAgHR29JTpu0/iTOXIrqab79ekUAaUIAz6aU1z7LnXHBFiB6IUkdi3eVBRaR3LICFp0/mJr2brQVzdkVg==}
 
-  '@spellkave/play-tools@0.2.1':
-    resolution: {integrity: sha512-OKdukaBCaovDW7oUnzV0Kzyc27TjT1ASYh09/3Be1DRa4vWsBklEqTXfzCcyu9h/dE0Y5Jh9MTw8iRBOs3WDlg==}
+  '@spellkave/play-tools@0.3.0':
+    resolution: {integrity: sha512-YeWl+Lon9p2mSq6sH1WmKIMtF2/nU7taQSv7lmc+RVvyuU1iHUtuGDkEV06deLu4qTDIIGS0SsqhHUnVifo2Dw==}
 
-  '@spellkave/tool-contracts@0.2.1':
-    resolution: {integrity: sha512-ej6m0/nO9hXzDcYUflo94Fkm/iL4zD2V/+lUhUi0U724P8f73ACMQSP2rIy1wSsEiJreWFz+oArXXTosbPikjQ==}
+  '@spellkave/tool-contracts@0.3.0':
+    resolution: {integrity: sha512-+OMgBlhTuLd25tB6m1hDmeHk4Vyv6w4VWe6S1EwMnLaZ/yHon0b9czMeMXw+YTs+1Jfnm4CQ8p9sbYo+ntstKA==}
 
   '@spellkave/validate-wasm@3.1.1':
     resolution: {integrity: sha512-reU4U/ikWg51luWDivaTIDWvBCsJWn+VsNAmZ7IejAcAba/+cwUxqliyhG1cI99+eurggWOMJJzijjQhUMnq3A==}
 
-  '@spellkave/world-client@0.2.1':
-    resolution: {integrity: sha512-n0Vg4lhBFUJS4LGbBKW97DAYTMaziCNJf3WoZxLXkZ4043YOPwG2YMFiJJIuzO70Em0eMLdm9BAypG0OsGWdcw==}
+  '@spellkave/world-client@0.3.0':
+    resolution: {integrity: sha512-xmbFUkstCB+ye0OEJKboQi/avWaAlh0tES8+0vPGICl/J58Et79MffFEAZcbHSiIcEyUe31lUsHU3Y5EvlEQLg==}
 
-  '@spellkave/world-manifest@0.2.1':
-    resolution: {integrity: sha512-Web5eazpULD4COgA7fVaCg6qovgaobDMgFqQR5Gf6rlra4WpCbaGQUOm8yvIIZNdfrihSnXeH/JIwflC71VUrw==}
+  '@spellkave/world-manifest@0.3.0':
+    resolution: {integrity: sha512-JAkm/dr6sI0uQW/TfXPn7Mt439HscHDIBIay39mGmES/aRmb5cGIm1vBqrCEBhMta25VWDcFSaikZNJVWpn4Cw==}
 
-  '@spellkave/world-map@0.2.1':
-    resolution: {integrity: sha512-ULdBEExVuKWCIWTpI+DqYWg3tNLUM1skaS/wikgwRxu/z7ulbLpDq98QiTanU4hhwrZRv0U7mH9Xz2vfsH67wA==}
+  '@spellkave/world-map@0.3.0':
+    resolution: {integrity: sha512-RJmsTFN75lp6qHGn223p4iRVBfaC41LY88vlsncvfNc/efnMh+SfDDtWsjCgFgIgojUcyCjdbnzHrvbXFN2u5Q==}
     hasBin: true
     peerDependencies:
       '@earendil-works/pi-tui': 1.5.2
@@ -553,8 +553,8 @@ packages:
       '@earendil-works/pi-tui':
         optional: true
 
-  '@spellkave/world-model@0.2.1':
-    resolution: {integrity: sha512-xCEaHPmoEgfTmNumkWJizUSR1NCQfr0zCVVyQAsKhxnRBDEpdyARmITArOBlHpZG3UaIHnwI47/Fcnq9Nt/esg==}
+  '@spellkave/world-model@0.3.0':
+    resolution: {integrity: sha512-SrAFeqKUprHxa+UQ3tQT3wB9zy3ECMtCWyN2DHw87UsdBx+vtJnovGGZR+V2/5hoJBsow5+6Raorkp/oYVHPtw==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1167,16 +1167,16 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.8':
     optional: true
 
-  '@spellkave/agent-observability@0.2.1': {}
+  '@spellkave/agent-observability@0.3.0': {}
 
-  '@spellkave/author-tools@0.2.1':
+  '@spellkave/author-tools@0.3.0':
     dependencies:
-      '@spellkave/agent-observability': 0.2.1
+      '@spellkave/agent-observability': 0.3.0
       '@spellkave/bindings': 3.1.1
-      '@spellkave/tool-contracts': 0.2.1
-      '@spellkave/world-manifest': 0.2.1
-      '@spellkave/world-map': 0.2.1
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/tool-contracts': 0.3.0
+      '@spellkave/world-manifest': 0.3.0
+      '@spellkave/world-map': 0.3.0
+      '@spellkave/world-model': 0.3.0
       h3-js: 4.5.0
       typebox: 1.1.38
     transitivePeerDependencies:
@@ -1203,16 +1203,16 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/host@0.2.1':
+  '@spellkave/host@0.3.0':
     dependencies:
-      '@spellkave/agent-observability': 0.2.1
-      '@spellkave/author-tools': 0.2.1
-      '@spellkave/play-tools': 0.2.1
-      '@spellkave/tool-contracts': 0.2.1
-      '@spellkave/world-client': 0.2.1
-      '@spellkave/world-manifest': 0.2.1
-      '@spellkave/world-map': 0.2.1
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/agent-observability': 0.3.0
+      '@spellkave/author-tools': 0.3.0
+      '@spellkave/play-tools': 0.3.0
+      '@spellkave/tool-contracts': 0.3.0
+      '@spellkave/world-client': 0.3.0
+      '@spellkave/world-manifest': 0.3.0
+      '@spellkave/world-map': 0.3.0
+      '@spellkave/world-model': 0.3.0
       typebox: 1.1.38
     transitivePeerDependencies:
       - '@angular/core'
@@ -1224,12 +1224,12 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/play-tools@0.2.1':
+  '@spellkave/play-tools@0.3.0':
     dependencies:
-      '@spellkave/tool-contracts': 0.2.1
-      '@spellkave/world-client': 0.2.1
-      '@spellkave/world-map': 0.2.1
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/tool-contracts': 0.3.0
+      '@spellkave/world-client': 0.3.0
+      '@spellkave/world-map': 0.3.0
+      '@spellkave/world-model': 0.3.0
       typebox: 1.1.38
     transitivePeerDependencies:
       - '@angular/core'
@@ -1241,17 +1241,17 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/tool-contracts@0.2.1':
+  '@spellkave/tool-contracts@0.3.0':
     dependencies:
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/world-model': 0.3.0
       typebox: 1.1.38
 
   '@spellkave/validate-wasm@3.1.1': {}
 
-  '@spellkave/world-client@0.2.1':
+  '@spellkave/world-client@0.3.0':
     dependencies:
       '@spellkave/bindings': 3.1.1
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/world-model': 0.3.0
       h3-js: 4.5.0
       smol-toml: 1.9.1
       spacetimedb: 2.16.3
@@ -1264,18 +1264,18 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/world-manifest@0.2.1':
+  '@spellkave/world-manifest@0.3.0':
     dependencies:
       '@spellkave/authoring-wasm': 3.1.1
       '@spellkave/validate-wasm': 3.1.1
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/world-model': 0.3.0
       smol-toml: 1.9.1
 
-  '@spellkave/world-map@0.2.1':
+  '@spellkave/world-map@0.3.0':
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 26.2.1
       '@resvg/resvg-js': 2.6.2
-      '@spellkave/world-model': 0.2.1
+      '@spellkave/world-model': 0.3.0
       '@types/geojson-vt': 3.2.5
       geojson-vt: 4.0.2
       h3-js: 4.5.0
@@ -1284,7 +1284,7 @@ snapshots:
       termdot: 0.1.13
       vt-pbf: 3.1.3
 
-  '@spellkave/world-model@0.2.1': {}
+  '@spellkave/world-model@0.3.0': {}
 
   '@types/chai@5.2.3':
     dependencies:

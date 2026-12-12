@@ -58,12 +58,12 @@
     "orient-adventure": "tsx src/stage/orient-adventure.ts"
   },
   "dependencies": {
-    "@spellkave/agent-observability": "0.2.1",
-    "@spellkave/author-tools": "0.2.1",
-    "@spellkave/host": "0.2.1",
-    "@spellkave/tool-contracts": "0.2.1",
-    "@spellkave/world-client": "0.2.1",
-    "@spellkave/world-manifest": "0.2.1",
+    "@spellkave/agent-observability": "0.3.0",
+    "@spellkave/author-tools": "0.3.0",
+    "@spellkave/host": "0.3.0",
+    "@spellkave/tool-contracts": "0.3.0",
+    "@spellkave/world-client": "0.3.0",
+    "@spellkave/world-manifest": "0.3.0",
     "smol-toml": "^1.9.1",
     "tsx": "^4.19.2"
   },
