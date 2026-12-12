@@ -2,13 +2,15 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import { buildInfo, readGit } from '@spellkave/docs-theme/build';
-import { root, catalog, linkTarget, pageFile, slug } from './lib/docs-site.mjs';
+import { root, catalog, linkTarget, pageFile, route, slug } from './lib/docs-site.mjs';
 
 const revision = buildInfo(root).revision;
+const routeForSearch = (source) => { const path = route(source); return path.endsWith('/') ? path : path + '.html'; };
 const shallow = readGit(root, ['rev-parse', '--is-shallow-repository']) === 'true';
 const record = (Result) => writeFileSync(join(root, '.vitepress/checks.json'), JSON.stringify({ Revision: revision, Result,
  'Coverage and metadata': 'Validated before rendering; every tracked Markdown source has exactly one group.',
@@ -78,6 +80,18 @@ try {
    assert.equal(createHash('sha256').update(raw).digest('hex'), page.sha256);
    checkHtml(pageFile(entry.source).replace(/\.md$/, '.html'));
  }
+ // Check the generated search index rather than merely the presence of a search box.
+ const chunks = join(out, 'assets/chunks');
+ const indexFile = readdirSync(chunks).find((file) => file.startsWith('@localSearchIndexroot.'));
+ assert(indexFile, 'Local search index missing');
+ const search = JSON.parse((await import(pathToFileURL(join(chunks, indexFile)).href)).default);
+ const searchable = new Set(Object.values(search.documentIds).map((id) => id.split('#')[0]));
+ for (const entry of entries) {
+   const path = routeForSearch(entry.source);
+   assert(searchable.has(path), entry.source + ': absent from local search');
+ }
+ assert(statSync(join(chunks, indexFile)).size < 25 * 1024 * 1024, 'Search index exceeds the Worker asset limit');
+ console.log('Search index: ' + searchable.size + ' pages, ' + statSync(join(chunks, indexFile)).size + ' bytes');
  checkHtml('404.html');
  const status = checkHtml('status.html');
  for (const section of ['build', 'release', 'units', 'tests', 'pages', 'checks']) assert(status.includes(`id="${section}"`), `Status missing ${section}`);

@@ -18,7 +18,7 @@ for (const entry of entries) {
   sourceByPage.set(target, entry.source);
   mkdirSync(dirname(join(srcDir, target)), { recursive: true });
   // Render declared metadata without changing the source/raw bytes.
-  const body = entry.body;
+  const body = /^# /m.test(entry.body) ? entry.body : `# ${entry.title}\n\n${entry.body}`;
   writeFileSync(join(srcDir, target), `---\ntitle: ${JSON.stringify(entry.title)}\n---\n\n${body}`);
 }
 writeFileSync(join(srcDir, 'status.md'), '# Documentation status\n\n<DocsStatus />\n');
@@ -44,7 +44,7 @@ const shared = docsConfig({ root, site: 'content', name: 'Content', isPublic: tr
 });
 export default {
  // Keep rendering and search indexing bounded for the large content corpus.
- ...shared, buildConcurrency: 8, srcDir, outDir: join(root, '.vitepress/dist'), cacheDir: join(root, '.vitepress/cache'),
+ ...shared, buildConcurrency: 8, metaChunk: true, srcDir, outDir: join(root, '.vitepress/dist'), cacheDir: join(root, '.vitepress/cache'),
  // Preserve ordinary HTML while treating content placeholders as literal text.
  markdown: { html: true, anchor: { slugify: slug }, config(md) {
    const htmlTags = new Set('a b br code details div em i img kbd li ol p pre span strong sub summary sup table tbody td th thead tr ul'.split(' '));
@@ -64,6 +64,8 @@ export default {
       if (!['link_open', 'image'].includes(child.type)) continue;
       const attr = child.type === 'image' ? 'src' : 'href';
       const href = child.attrGet(attr);
+      // Preserve same-page anchors: local search recognizes heading permalinks by their fragment.
+      if (href?.startsWith('#')) continue;
       const target = linkTarget(from, href, tracked);
       if (!target) continue;
       child.attrSet(attr, target.page ? route(target.file) + target.suffix : `${repository}/${target.directory ? 'tree' : child.type === 'image' ? 'raw' : 'blob'}/${build.revision}/${encodeURI(target.file)}${target.suffix}`);
