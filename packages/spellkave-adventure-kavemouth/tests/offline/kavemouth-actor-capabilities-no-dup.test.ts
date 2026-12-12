@@ -27,7 +27,7 @@
 // (today) impossible without a lossy custom bigint reviver.
 import { join } from "node:path";
 
-import { loadFlattened } from "@spellkave/world-author";
+import { loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { FIXTURES_DIR } from "../../../spellkave-srd-cc/src/pipeline";

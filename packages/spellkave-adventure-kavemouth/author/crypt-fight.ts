@@ -78,7 +78,7 @@ import {
 	STANDARD_COMBAT_GRID_ID,
 	XP_VALUE_ID,
 } from "@spellkave/adventure-runtime/srd-ids";
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import {
 	initiativeRollExpr,
 	TAKES_TURN_ELIGIBILITY_PRED,
@@ -123,9 +123,10 @@ export const WARDEN_HP_STATE_ID = `${SRD_BUNDLE_ID}/${HP_ID}`;
 export function cryptFight(): VerbCall[] {
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-crypt-warden",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: WARDEN_DEF_ID,
@@ -190,10 +191,6 @@ export function cryptFight(): VerbCall[] {
 						auto_join_on_targeting: false,
 						bundle_id: BUNDLE,
 						combat_grid_blueprint_id: STANDARD_COMBAT_GRID_ID,
-						// Vestigial when combat_grid_blueprint_id is set (r_session_open.rs
-						// reads the blueprint's own edge template/bindings exclusively).
-						grid_edge_affordance_bindings_json: "{}",
-						grid_edge_affordance_template_id: "",
 						initial_state: "",
 						legal_moves_csv: "",
 						on_terminate: "",

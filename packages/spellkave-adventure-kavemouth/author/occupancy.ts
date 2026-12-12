@@ -69,9 +69,10 @@ export function occupancy(): VerbCall[] {
 		// humanoid`, and the AC 10 / HP 4 that keep her meaningfully hittable
 		// rather than silently unwinnable if the hero swings at her.
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-innkeeper",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: INNKEEPER_DEF_ID,
@@ -96,7 +97,7 @@ export function occupancy(): VerbCall[] {
 		// needs a spatial_niche_attachment at the bar.
 		// actor-carried-verbs D5 (design.md's own Risks section: "you CAN hit a
 		// bar"): the bar counter, hearth, and tomb chest each get a real
-		// entity_def now (previously def-less `spellkave_place_entity` calls)
+		// entity_def now (previously def-less `spellkave_place` entity calls)
 		// so `srd/ac`/`srd/hp` can be seeded AT ENTITY-DEFINITION LEVEL, per
 		// SRD 5.2's Object Armor Class / Object Hit Points tables
 		// (cache/markdown/rules-glossary.md:281-353).
@@ -119,9 +120,10 @@ export function occupancy(): VerbCall[] {
 			},
 		},
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: "place-bar",
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: BAR_DEF_ID,
@@ -148,9 +150,10 @@ export function occupancy(): VerbCall[] {
 			},
 		},
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: "place-hearth",
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: HEARTH_DEF_ID,
@@ -179,9 +182,10 @@ export function occupancy(): VerbCall[] {
 			},
 		},
 		{
-			toolName: "spellkave_place_entity",
+			toolName: "spellkave_place",
 			label: "place-chest",
 			params: {
+				as: "entity",
 				bundle: BUNDLE,
 				kind: "item",
 				entity_def: TOMB_CHEST_DEF_ID,

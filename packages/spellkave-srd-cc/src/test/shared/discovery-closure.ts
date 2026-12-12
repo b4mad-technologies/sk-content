@@ -210,13 +210,13 @@ export const DISCOVERY_CLOSURE_REF_EXCEPTIONS: DiscoveryRefException[] = [
 			"`spellkave_schema::CORE_DISTANCE_METRIC_IDS`), the way `extent_kind_definitions` core seeds " +
 			"ship — crates/spellkave-validate/src/action_economy.rs's MF-VAL-332 resolves a blueprint's " +
 			"distance_metric_id against those seeds plus any manifest rows, so `srd/combat-grid/" +
-			"standard-10x10` (ADR-0134 D-5, `core/metric/chebyshev`) legitimately names an id this " +
+			"standard-10x10` (ADR-0134 D-5, `srd/metric/chebyshev`) legitimately names an id this " +
 			"bundle's fixtures never declare. Narrowed to the three seeded ids: an authored metric id " +
 			"with no [[distance_metric_definitions]] row still fails the walk.",
 		matches: (ref) =>
 			ref.fromKind === "combat_grid_blueprints" &&
 			ref.field === "distance_metric_id" &&
-			["core/metric/euclidean", "core/metric/chebyshev", "core/metric/manhattan"].includes(
+			["core/metric/euclidean", "srd/metric/chebyshev", "core/metric/manhattan"].includes(
 				ref.value,
 			),
 	},

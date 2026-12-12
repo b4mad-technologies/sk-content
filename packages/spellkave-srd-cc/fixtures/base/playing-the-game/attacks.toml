@@ -62,7 +62,7 @@ display_name = "Opportunity Attack"
 non_steering = true
 on_failure = "srd/attack/opportunity-attack/miss"
 on_success = "srd/attack/opportunity-attack/success"
-reaction_eligibility = "actor.has_capability('srd/action/attack') && actor.stat('core/distance_to_departed_mm') <= actor.stat('srd/reach_mm') && actor.stat('core/distance_to_destination_mm') > actor.stat('srd/reach_mm') && target.has_capability('srd/action/disengage') == false && actor.status('srd/condition/addled') == false"
+reaction_eligibility = "actor.has_capability('srd/action/attack') && actor.distance_to_departed_mm <= actor.stat('srd/reach_mm') && actor.distance_to_destination_mm > actor.stat('srd/reach_mm') && target.has_capability('srd/action/disengage') == false && actor.status('srd/condition/addled') == false"
 reaction_trigger = "$event.kind == 'r_move' && $event.detail.on_exit == 'true'"
 reaction_window_ms = 30000
 required_capability = "srd/action/attack"
@@ -165,7 +165,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/attack/unarmed-strike/damage/outcome"
 predicate_bool = false
-predicate_source = "target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm')"
+predicate_source = "target.distance_to_actor_mm <= actor.effective('srd/reach_mm')"
 range_m = 9.144000053405762
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -182,7 +182,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/attack/opportunity-attack/outcome"
 predicate_bool = false
-predicate_source = "target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0)"
+predicate_source = "target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0)"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/reaction"
@@ -199,7 +199,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/attack/melee/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0)"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0)"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -216,7 +216,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/attack/ranged/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.ranged') && target.stat('core/distance_to_actor_mm') <= actor.equipped_item('srd/slot/main-hand').source('srd/attack_range_mm')"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.ranged') && target.distance_to_actor_mm <= actor.equipped_item('srd/slot/main-hand').source('srd/attack_range_mm')"
 range_m = 45.720001220703125
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"

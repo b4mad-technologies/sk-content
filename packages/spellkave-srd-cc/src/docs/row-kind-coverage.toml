@@ -221,12 +221,17 @@ note = "Every page already prints an owning bundle; today that name links nowher
 [[kinds]]
 kind = "substrate_definitions"
 surface = "page"
-note = "Kernel-registered, no authored rows yet."
+note = "Authored by the srd bundle (outdoor, indoor); the world seeds none."
 
 [[kinds]]
 kind = "coordinate_kind_definitions"
 surface = "page"
-note = "Kernel-registered, no authored rows yet."
+note = "Authored by the srd bundle; substrates name them."
+
+[[kinds]]
+kind = "pose_component_definitions"
+surface = "page"
+note = "Named by elevation_component_id on grid blueprints and place graphs; core authors `elevation`."
 
 [[kinds]]
 kind = "area_shape_definitions"
@@ -287,6 +292,14 @@ kind = "consequence_frame_writes"
 surface = "owner"
 owner = "consequence_templates"
 note = "The actual mutations, ordered by ordinal, nested one level deep via ForEachActorInRadius.body."
+
+[[kinds]]
+kind = "entity_port_definitions"
+surface = "owner"
+owner = "entity_definitions"
+owner_field = "entity_def_id"
+label = "Ports"
+note = "Named ports shared by all instances of an entity definition."
 
 [[kinds]]
 kind = "entity_definition_initial_state"

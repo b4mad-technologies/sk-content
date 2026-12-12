@@ -141,6 +141,8 @@ template_id = "srd/spell/alter-self/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/alter-self"
 description = "Your magic reshapes your body for the spell’s duration. You choose the form of the transformation when you cast it."
 display_name = "Alter Self"

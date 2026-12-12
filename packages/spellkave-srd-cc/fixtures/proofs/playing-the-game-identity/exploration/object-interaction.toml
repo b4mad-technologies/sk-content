@@ -135,6 +135,7 @@ description = "TEST-ONLY target niche for the concrete object-interaction vertic
 display_name = "Interactable Lever (proof)"
 niche_id = "srd_proof/object-interaction/lever"
 predicate_source = ""
+provider = "place"
 
 [[object_state]]
 bundle_id = "srd_proof"

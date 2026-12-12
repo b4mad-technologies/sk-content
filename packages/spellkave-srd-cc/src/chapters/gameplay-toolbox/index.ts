@@ -1,5 +1,5 @@
 /** Gameplay Toolbox catalogue. Sample poisons are identity rows only. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

@@ -2,7 +2,7 @@
 // pattern: mastery-gated-attack-variant
 // → packages/spellkave-world-author/docs/patterns/mastery-gated-attack-variant.md
 // K-A: core/resolution_roll_modifier + peers_near_target (classes.md:7039-7043).
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { WEAPON_SUBJECT } from "../../equipment/weapon-subject";
 import { WEAPON_RANGE_TAG_PREFIX } from "../../equipment/weapon-tag-values";
@@ -215,7 +215,7 @@ export async function buildSneakAttackFragment(
 		"# pattern: mastery-gated-attack-variant",
 		"# → packages/spellkave-world-author/docs/patterns/mastery-gated-attack-variant.md",
 		`# ${ANCHOR}`,
-		"# K-A Fact 1: actor.stat('core/resolution_roll_modifier') == 1 (Advantage on this resolution)",
+		"# K-A Fact 1: actor.resolution_roll_modifier == 1 (Advantage on this resolution)",
 		"# K-A Fact 2: peers_near_target('srd.faction.', 1524, 'srd/condition/incapacitated') >= 1",
 		`# Once-per-turn reset: ${SNEAK_ATTACK_ONCE_PER_TURN_RESET}`,
 		"# sk-jay0.1.8.63.40: the /miss consequence Inscribes srd/attack-miss",

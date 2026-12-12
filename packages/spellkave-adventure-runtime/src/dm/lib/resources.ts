@@ -14,7 +14,7 @@
  * pool, …) — those are read/written by id (a plain string the caller
  * supplies), never defined here.
  */
-import { DEFINE_RESOURCE_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_RESOURCE_TOOL } from "@spellkave/author-tools";
 
 import type { VerbCall } from "./scene-driver.ts";
 

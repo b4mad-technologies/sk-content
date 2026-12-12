@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { loadBundleChainDetailed, splitIncludedManifestMetadata } from "@spellkave/world-author";
+import { loadBundleChainDetailed, splitIncludedManifestMetadata } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import {

@@ -14,7 +14,7 @@
 //   - metadata_attachments: absolute slot counts L1-4 + one profile per caster
 //   - tag_capability_grant: srd.class.<caster> -> srd/action/magic
 
-import type { SetMetadataUpdate } from "@spellkave/tool-authoring";
+import type { SetMetadataUpdate } from "@spellkave/author-tools";
 import { readClassFeatureItems, readClassFeaturesByParentPk } from "../../open5e/class-feature";
 import type { ChapterUnitSummary } from "../chapter-types";
 import { driveUnitScene, metadataCall, type VerbCall } from "../verb-runner";

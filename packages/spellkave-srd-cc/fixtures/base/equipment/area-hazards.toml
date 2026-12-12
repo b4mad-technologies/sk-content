@@ -87,6 +87,8 @@ template_id = "srd/item/caltrops/spread/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/speed-zero"
 description = "Your Speed is 0 until the start of your next turn. You can't move from where you stand."
 display_name = "Speed 0"
@@ -102,6 +104,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/hazard/ball-bearings/present"
 description = "You were standing here when the Ball Bearings were put down. They spare you until the start of your next turn."
 display_name = "Ball Bearings: here when used"
@@ -117,6 +121,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/hazard/ball-bearings/struck"
 description = "The Ball Bearings already caught you. They spare you until the start of your next turn."
 display_name = "Ball Bearings: already caught"
@@ -132,6 +138,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/hazard/caltrops/present"
 description = "You were standing here when the Caltrops were put down. They spare you until the start of your next turn."
 display_name = "Caltrops: here when used"
@@ -147,6 +155,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/hazard/caltrops/struck"
 description = "The Caltrops already caught you. They spare you until the start of your next turn."
 display_name = "Caltrops: already caught"

@@ -26,7 +26,7 @@
 # never universally.
 #
 # ADR-0134 (authored-grid-distance-metric-and-occupancy-rule) D-5: the
-# standard grid names core/metric/chebyshev as its distance_metric_id (every
+# standard grid names srd/metric/chebyshev as its distance_metric_id (every
 # step, straight or diagonal, is 5 ft — reach 1524 mm covers a diagonal
 # neighbour and a diagonal step costs one cell) and binds srd/affordance/
 # grid-step to its edges: Step's gate plus occupants_at('to_node',
@@ -150,11 +150,13 @@ display_name = "Climb"
 accepts_stacked_occupancy = false
 blueprint_id = "srd/combat-grid/standard-10x10"
 bundle_id = "srd"
+cell_shape_id = "core/area/cube"
 cell_size_m = 1.52400004863739
-distance_metric_id = "core/metric/chebyshev"
+distance_metric_id = "srd/metric/chebyshev"
 edge_affordance_bindings_json = '{"movement_reach_resource":"srd/speed-walk","long_running_move_session":"srd/long_running_move","movement_channel":"srd/economy_channel/movement"}'
 edge_affordance_template_id = "srd/affordance/grid-step"
 edge_overrides_json = "[]"
+elevation_component_id = "elevation"
 height = 10
 topology = "8"
 width = 10
@@ -251,8 +253,6 @@ auto_join_on_targeting = false
 bundle_id = "srd"
 combat_grid_blueprint_id = ""
 description = "A timed travel procedure for long-distance movement. You track its progress by the session clock rather than taking turns in initiative order."
-grid_edge_affordance_bindings_json = ""
-grid_edge_affordance_template_id = ""
 initial_state = ""
 legal_moves_csv = ""
 on_terminate = ""

@@ -5,7 +5,7 @@
  * imports. Must stay byte-identical in effect: only L1 grant-matched
  * resources, never dormant L2 pools (Action Surge initial 0).
  */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	AC_RESOURCE_ID,
 	HP_PER_LEVEL_ID,

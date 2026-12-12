@@ -54,7 +54,7 @@
 //   mechanization attempted; spellcasting (55 SPELL_SLOTS rows) explicitly
 //   DEFERRED-WITH-OWNER pending the Spells chapter's own spell-behavior
 //   work (P1b).
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

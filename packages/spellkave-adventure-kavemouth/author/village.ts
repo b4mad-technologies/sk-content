@@ -4,7 +4,7 @@
  * Outdoor bough village. Child of hamlet.
  */
 import { GRAPHS } from "./lib/ids.ts";
-import { GRAPH_SCALE_M, VILLAGE_NODE_CELLS } from "./lib/outdoor-h3.ts";
+import { GRAPH_SCALE_M } from "./lib/outdoor-h3.ts";
 import { footprintFromCells, type GraphSlice, placeGraph } from "./lib/place.ts";
 import { planMetrics, planPins } from "./lib/layouts.ts";
 
@@ -46,7 +46,6 @@ export function village(): GraphSlice {
 			name: p.name,
 			x: p.x,
 			y: p.y,
-			cell_res10: VILLAGE_NODE_CELLS[p.local],
 			description: NODE_DESCRIPTIONS[p.local],
 			...footprintFromCells(
 				p.footprint,

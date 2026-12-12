@@ -18,8 +18,8 @@ import {
 	type EntityRef,
 	readActorIdentityBindings,
 	resolveEntityId,
-} from "@spellkave/sdk";
-import { resolveCliPaths, writeLastUsedProfile } from "@spellkave/sdk/node";
+} from "@spellkave/world-client";
+import { resolveCliPaths, writeLastUsedProfile } from "@spellkave/world-client/node";
 import { connectStagedActor } from "./actor-connection.ts";
 
 export function profilesDir(): string {
@@ -82,7 +82,7 @@ export async function claimHeroSeat(options: ClaimHeroSeatOptions): Promise<Clai
 		},
 	});
 	// The persona profile pins the NUMERIC entity id, not the manifest key:
-	// `resolveActor` only matches a key through the `visible_manifest_authored_entity`
+	// `resolveActor` only matches a key through the `manifest_authored_entity`
 	// alias map, and the pi extension's connection does not carry that table.
 	const entityId = resolveEntityId(seat.snapshot(), heroKey);
 	// The self-only view can include presence bindings; persist the character primary.

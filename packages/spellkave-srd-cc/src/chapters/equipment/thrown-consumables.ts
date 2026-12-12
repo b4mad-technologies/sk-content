@@ -29,7 +29,7 @@
 //   damage; a dodged one leaves the shared attack-miss trace.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { type AuthorTarget, routeDamage } from "@spellkave/tool-authoring";
+import { type AuthorTarget, routeDamage } from "@spellkave/author-tools";
 
 import { CACHE_MARKDOWN_DIR } from "../../markdown/paths.ts";
 import type { ChapterUnitSummary } from "../chapter-types.ts";
@@ -208,7 +208,7 @@ export function throwRangeMillimetres(unit: ThrownConsumableUnit): number {
 export function throwOfferPredicate(unit: ThrownConsumableUnit): string {
 	return (
 		`actor.has_item('${unit.itemId}') && target.has_tag('${CREATURE_TAG}') && ` +
-		`target.stat('core/distance_to_actor_mm') <= ${throwRangeMillimetres(unit)}`
+		`target.distance_to_actor_mm <= ${throwRangeMillimetres(unit)}`
 	);
 }
 

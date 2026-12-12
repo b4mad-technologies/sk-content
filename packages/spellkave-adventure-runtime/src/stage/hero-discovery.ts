@@ -6,12 +6,12 @@ import {
 	readEntityBody,
 	readSeats,
 	type SnapshotDb,
-} from "@spellkave/sdk";
+} from "@spellkave/world-client";
 import {
 	readActorPrincipalsRequiredTables,
 	readActorSnapshotRequiredTables,
 	readSeatsRequiredTables,
-} from "@spellkave/sdk/readers";
+} from "@spellkave/world-client/readers";
 
 export interface HeroSeatLocation {
 	blueprintId: string;
@@ -29,12 +29,12 @@ export function readHeroVessels(db: SnapshotDb, blueprintId: string) {
 		const ref = asEntityRef(String(seat.entity_id));
 		if (!seat.embodied || readEntityBody(db, ref)?.entity_def_id !== blueprintId) return [];
 		const body = readActorSnapshot(db, ref);
-		if (!body?.current_node_id) return [];
+		if (!body?.place_node_id) return [];
 		return [
 			{
 				...seat,
 				targetRef: `entity:${seat.entity_id}`,
-				nodeId: body.current_node_id,
+				nodeId: body.place_node_id,
 				drafting: body.conditions.some(
 					(condition) => condition.condition_definition_id === "dm/creation/drafting",
 				),

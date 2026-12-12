@@ -9,12 +9,12 @@ import {
 import { equipmentDefinitions } from "@spellkave/adventure-runtime/author/dm/selected-equipment";
 import { creationSheetStateIds } from "@spellkave/adventure-runtime/dm/creation/confirmation-plan";
 import { SRD_CLASS_CATALOG } from "@spellkave/adventure-runtime/dm/data/srd-catalog";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { driveUnitScene } from "../verb-runner";
 import { creationSheetInitializationActs } from "./creation-sheet-acts";
 import { dmGrantCatalog } from "./dm-act-catalog";
 
-const quantity = "actor.stat('core/dispatch_arg_quantity')";
+const quantity = "actor.dispatch_arg_quantity";
 const modify = (resource: string, delta_source: string) => ({
 	ModifyResource: { actor: "TargetActor", resource, delta_source },
 });
@@ -127,7 +127,7 @@ export function srdDmActs(target: AuthorTarget): AuthoredAct[] {
 					{
 						ModifyResource: {
 							actor: "Actor",
-							delta_source: "actor.stat('core/dispatch_arg_quantity')",
+							delta_source: "actor.dispatch_arg_quantity",
 							resource: "srd/xp",
 						},
 					},

@@ -5763,6 +5763,8 @@ display_name = "Go forward one question"
 
 [[condition_definitions]]
 bundle_id = "dm"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "dm/creation/drafting"
 display_name = "dm/creation/drafting"
 gate_predicate_source = ""
@@ -5786,6 +5788,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "dm"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "dm/level-up/drafting"
 display_name = "dm/level-up/drafting"
 gate_predicate_source = ""
@@ -5807,6 +5811,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "dm"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "dm/creation/pending/scores"
 display_name = "dm/creation/pending/scores"
 gate_predicate_source = ""
@@ -5821,6 +5827,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "dm"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "dm/creation/pending/name"
 display_name = "dm/creation/pending/name"
 gate_predicate_source = ""
@@ -5835,6 +5843,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "dm"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "dm/creation/pending/appearance"
 display_name = "dm/creation/pending/appearance"
 gate_predicate_source = ""
@@ -5849,6 +5859,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "dm"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "dm/creation/pending/backstory"
 display_name = "dm/creation/pending/backstory"
 gate_predicate_source = ""
@@ -28225,6 +28237,7 @@ description = "Any Aldwin-tagged entity — the level-up wizard's directed targe
 display_name = "Niche Aldwin"
 niche_id = "dm/niche/aldwin"
 predicate_source = "target.has_niche('srd.dm_npc.aldwin')"
+provider = "place"
 
 [[niche_definitions]]
 bundle_id = "dm"
@@ -28232,6 +28245,7 @@ description = "Any creature co-located with an Aldwin-typed entity — apply-lev
 display_name = "Niche Trainee Present"
 niche_id = "dm/niche/trainee-present"
 predicate_source = "target.has_niche('srd.creature')"
+provider = "place"
 
 [[niche_definitions]]
 bundle_id = "dm"

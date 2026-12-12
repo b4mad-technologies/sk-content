@@ -16,6 +16,7 @@ export * from "./frame-writes";
 export * from "./grants";
 export * from "./niches";
 export * from "./readers";
+export { localInvocation } from "./invocation.ts";
 export * from "./render";
 export * from "./resources";
 export {

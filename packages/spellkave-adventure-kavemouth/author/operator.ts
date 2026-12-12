@@ -60,15 +60,16 @@ export function operatorSeat(): VerbCall[] {
 			params: {
 				bundle: BUNDLE,
 				id: OPERATOR_DEF_LOCAL_ID,
-				name: OPERATOR_DISPLAY_NAME,
+				display_name: OPERATOR_DISPLAY_NAME,
 				description:
 					"Observation-only character blueprint, omitted from the playable seat catalog.",
 			},
 		},
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-world-operator",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: OPERATOR_DEF_ID,

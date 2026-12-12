@@ -1,9 +1,10 @@
 // embedded-manifest: {"category": "exact_parser_oracle", "rationale": "the author-tool contract strips one exact bundle envelope before asserting the remaining TOML rows"}
 // Bundle-level inventory read through the author-facing query tool.
 // ci-allow(embedded-manifest-schema): author-tool malformed bundle inputs - deliberately broken TOML
+import { FRONTIER_CAPABILITY_IDS } from "../../../chapters/playing-the-game/vocabulary-units";
 import { join } from "node:path";
 
-import * as companionAgent from "@spellkave/tool-authoring";
+import * as companionAgent from "@spellkave/author-tools";
 import { describe, expect, it } from "vitest";
 
 import { BUNDLE_ID } from "../../../chapters/playing-the-game/index";
@@ -163,6 +164,8 @@ recovery_rule = "persistent"
 				expectedGenericCheckVerbIdentities().length +
 				expectedSupplementalCapabilityIds().length +
 				expectedUntaggedSupplementalCapabilityIds().length +
+				// World vocabulary the bundle declares itself (vocabulary.toml).
+				FRONTIER_CAPABILITY_IDS.length +
 				expectedEquipmentCapabilityIds().length +
 				// F1 (Feats): Alert's gate capability (feats/alert-units.ts).
 				expectedFeatsCapabilityIds().length +

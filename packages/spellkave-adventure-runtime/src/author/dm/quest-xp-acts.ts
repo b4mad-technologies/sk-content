@@ -21,7 +21,7 @@ export function questRewardActs(config: QuestRewardActs): AuthoredAct[] {
 			capability: "frontier.set_state",
 			predicate: `target.stat('${config.awardedStateId(id)}') == 0`,
 			writes: [
-				modify("srd/xp", "actor.stat('core/dispatch_arg_quantity')"),
+				modify("srd/xp", "actor.dispatch_arg_quantity"),
 				modify(config.awardedStateId(id), "1"),
 			],
 		},

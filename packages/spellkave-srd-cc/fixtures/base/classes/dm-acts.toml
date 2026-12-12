@@ -4586,7 +4586,7 @@ template_id = "srd/dm/set/srd.ac/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/ac')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/ac')"
 resource = "srd/ac"
 
 [[consequence_frame_writes]]
@@ -4604,7 +4604,7 @@ template_id = "srd/dm/set/srd.barbarian.rage-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/barbarian/rage-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/barbarian/rage-uses')"
 resource = "srd/barbarian/rage-uses"
 
 [[consequence_frame_writes]]
@@ -4622,7 +4622,7 @@ template_id = "srd/dm/set/srd.bard.bardic-inspiration-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/bard/bardic-inspiration-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/bard/bardic-inspiration-uses')"
 resource = "srd/bard/bardic-inspiration-uses"
 
 [[consequence_frame_writes]]
@@ -4640,7 +4640,7 @@ template_id = "srd/dm/set/srd.cha/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/cha')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/cha')"
 resource = "srd/cha"
 
 [[consequence_frame_writes]]
@@ -4658,7 +4658,7 @@ template_id = "srd/dm/set/srd.cleric.channel-divinity-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/cleric/channel-divinity-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/cleric/channel-divinity-uses')"
 resource = "srd/cleric/channel-divinity-uses"
 
 [[consequence_frame_writes]]
@@ -4676,7 +4676,7 @@ template_id = "srd/dm/set/srd.con/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/con')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/con')"
 resource = "srd/con"
 
 [[consequence_frame_writes]]
@@ -4694,7 +4694,7 @@ template_id = "srd/dm/set/srd.dex/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/dex')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/dex')"
 resource = "srd/dex"
 
 [[consequence_frame_writes]]
@@ -4712,7 +4712,7 @@ template_id = "srd/dm/set/srd.druid.wild-shape-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/druid/wild-shape-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/druid/wild-shape-uses')"
 resource = "srd/druid/wild-shape-uses"
 
 [[consequence_frame_writes]]
@@ -4730,7 +4730,7 @@ template_id = "srd/dm/set/srd.fighter.second-wind-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/fighter/second-wind-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/fighter/second-wind-uses')"
 resource = "srd/fighter/second-wind-uses"
 
 [[consequence_frame_writes]]
@@ -4748,7 +4748,7 @@ template_id = "srd/dm/set/srd.hp/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/hp')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/hp')"
 resource = "srd/hp"
 
 [[consequence_frame_writes]]
@@ -4766,7 +4766,7 @@ template_id = "srd/dm/set/srd.hp_per_level/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/hp_per_level')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/hp_per_level')"
 resource = "srd/hp_per_level"
 
 [[consequence_frame_writes]]
@@ -4784,7 +4784,7 @@ template_id = "srd/dm/set/srd.int/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/int')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/int')"
 resource = "srd/int"
 
 [[consequence_frame_writes]]
@@ -4802,7 +4802,7 @@ template_id = "srd/dm/set/srd.level/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/level')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/level')"
 resource = "srd/level"
 
 [[consequence_frame_writes]]
@@ -4820,7 +4820,7 @@ template_id = "srd/dm/set/srd.monk.focus-points/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/monk/focus-points')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/monk/focus-points')"
 resource = "srd/monk/focus-points"
 
 [[consequence_frame_writes]]
@@ -4838,7 +4838,7 @@ template_id = "srd/dm/set/srd.monk.martial-arts-die-sides/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/monk/martial-arts-die-sides')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/monk/martial-arts-die-sides')"
 resource = "srd/monk/martial-arts-die-sides"
 
 [[consequence_frame_writes]]
@@ -4856,7 +4856,7 @@ template_id = "srd/dm/set/srd.paladin.channel-divinity-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/paladin/channel-divinity-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/paladin/channel-divinity-uses')"
 resource = "srd/paladin/channel-divinity-uses"
 
 [[consequence_frame_writes]]
@@ -4874,7 +4874,7 @@ template_id = "srd/dm/set/srd.proficiency_bonus/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/proficiency_bonus')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/proficiency_bonus')"
 resource = "srd/proficiency_bonus"
 
 [[consequence_frame_writes]]
@@ -4892,7 +4892,7 @@ template_id = "srd/dm/set/srd.ranger.favored-enemy-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/ranger/favored-enemy-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/ranger/favored-enemy-uses')"
 resource = "srd/ranger/favored-enemy-uses"
 
 [[consequence_frame_writes]]
@@ -4910,7 +4910,7 @@ template_id = "srd/dm/set/srd.rogue.sneak-attack-dice/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/rogue/sneak-attack-dice')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/rogue/sneak-attack-dice')"
 resource = "srd/rogue/sneak-attack-dice"
 
 [[consequence_frame_writes]]
@@ -4928,7 +4928,7 @@ template_id = "srd/dm/set/srd.sorcerer.innate-sorcery-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/sorcerer/innate-sorcery-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/sorcerer/innate-sorcery-uses')"
 resource = "srd/sorcerer/innate-sorcery-uses"
 
 [[consequence_frame_writes]]
@@ -4946,7 +4946,7 @@ template_id = "srd/dm/set/srd.speed-walk/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/speed-walk')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/speed-walk')"
 resource = "srd/speed-walk"
 
 [[consequence_frame_writes]]
@@ -4964,7 +4964,7 @@ template_id = "srd/dm/set/srd.spell_slot_1/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/spell_slot_1')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/spell_slot_1')"
 resource = "srd/spell_slot_1"
 
 [[consequence_frame_writes]]
@@ -4982,7 +4982,7 @@ template_id = "srd/dm/set/srd.spell_slot_2/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/spell_slot_2')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/spell_slot_2')"
 resource = "srd/spell_slot_2"
 
 [[consequence_frame_writes]]
@@ -5000,7 +5000,7 @@ template_id = "srd/dm/set/srd.str/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/str')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/str')"
 resource = "srd/str"
 
 [[consequence_frame_writes]]
@@ -5018,7 +5018,7 @@ template_id = "srd/dm/set/srd.warlock.magical-cunning-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/warlock/magical-cunning-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/warlock/magical-cunning-uses')"
 resource = "srd/warlock/magical-cunning-uses"
 
 [[consequence_frame_writes]]
@@ -5036,7 +5036,7 @@ template_id = "srd/dm/set/srd.wis/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/wis')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/wis')"
 resource = "srd/wis"
 
 [[consequence_frame_writes]]
@@ -5054,7 +5054,7 @@ template_id = "srd/dm/set/srd.wizard.arcane-recovery-uses/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/wizard/arcane-recovery-uses')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/wizard/arcane-recovery-uses')"
 resource = "srd/wizard/arcane-recovery-uses"
 
 [[consequence_frame_writes]]
@@ -5072,7 +5072,7 @@ template_id = "srd/dm/set/srd.xp/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "actor.stat('core/dispatch_arg_quantity') - target.stat('srd/xp')"
+delta_source = "actor.dispatch_arg_quantity - target.stat('srd/xp')"
 resource = "srd/xp"
 
 [[consequence_frame_writes]]
@@ -5172,7 +5172,7 @@ shape_params_json = '{"radius_m":60}'
 
 [consequence_frame_writes.frame_write.ForEachActorInRadius.body.ModifyResource]
 actor = "Actor"
-delta_source = "actor.stat('core/dispatch_arg_quantity')"
+delta_source = "actor.dispatch_arg_quantity"
 resource = "srd/xp"
 
 [[consequence_frame_writes]]

@@ -33,7 +33,7 @@
 // boundaries — always true when DC <= 1 + M, never true when DC >= 21 + M.
 // The proof scene uses both to prove the roll+compare chain live WITHOUT a
 // seeded-RNG build; exact mid-DC arithmetic is proven by reading the recorded
-// face back from `visible_evaluation_provenance` (the engine records every
+// face back from `evaluation_provenance` (the engine records every
 // resolved die face as a stochastic draw — crates/spellkave-dsl/src/eval.rs,
 // `StochasticDraw`).
 import { readFileSync } from "node:fs";

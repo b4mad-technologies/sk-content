@@ -28,19 +28,18 @@ committed TOML to JSON and puts the licence and credits beside the outputs.
 
 ```sh
 pnpm install --frozen-lockfile
-export SPELLKAVE_CORE_FIXTURES=../sk-grimoire/packages/spellkave-mechanics/fixtures/core
 pnpm test
 pnpm run typecheck
 pnpm run build
 ```
 
 The package manifests pin the grimoire and SDK APIs. The SDK stack pins
-`@spellkave/bindings@2.1.0` for its world API. Static validation requires
+`@spellkave/bindings@3.1.1` for its world API. Static validation requires
 the content language only. Live compatibility and staging require a
 matching world API release.
 
-The lockfile resolves the published SDK packages at 0.1.2 and the
-validator and authoring Wasm packages at 0.1.0 from npm. The SRD,
+The package manifests name the SDK packages at 0.2.1 and the
+validator and authoring Wasm packages at 3.1.1. The SRD,
 Adventure Runtime and Kavemouth packages link within this workspace.
 
 ## Authoring
@@ -48,14 +47,11 @@ Adventure Runtime and Kavemouth packages link within this workspace.
 The SRD cache contains pinned input hashes. Fixture generators and the
 standalone compendium export consume committed inputs. Refreshing the
 cache requires the two pinned upstream forks. The grimoire authoring
-Wasm comes through the SDK authoring tools. Kavemouth's generator also
-needs the sk-grimoire mechanics core fixture at the path supplied in
-`SPELLKAVE_CORE_FIXTURES`.
+Wasm comes through the SDK authoring tools.
 
-The offline tests and the Kavemouth generator read the sk-grimoire
-mechanics core fixture from `SPELLKAVE_CORE_FIXTURES`. CI checks out
-sk-grimoire at the commit pinned as `SK_GRIMOIRE_REF` in
-`.github/workflows/ci.yml`; use the same commit locally.
+The SRD bundle declares its own world vocabulary (substrates, area
+shapes, turn boundaries, `frontier.*` capabilities and roles); there is no
+shared base bundle. The other bundles get it by depending on SRD.
 
 Publish the raw bundles with this tree's notices or the built compendium
 directories with their attached notices. The sprites are under `assets/srd-art`

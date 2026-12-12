@@ -349,6 +349,8 @@ display_name = "Breath Weapon"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/relentless-endurance-ready"
 description = "While this condition lasts, the next time you would drop to 0 hit points, you instead stay at 1 hit point. It ends when it prevents you from falling."
 display_name = "Relentless Endurance Ready"
@@ -362,7 +364,7 @@ stacking_rule = "srd/stacking/single"
 suppresses_capability_while_active = []
 
 [[condition_definitions.hooks]]
-detail_filter_source = "$event.detail.entity_id == target.stat('core/entity_id') && $event.detail.resource_id == 'srd/hp' && $event.detail.new_value <= 0"
+detail_filter_source = "$event.detail.entity_id == target.entity_id && $event.detail.resource_id == 'srd/hp' && $event.detail.new_value <= 0"
 event_kind = "Layer2.ResourceDelta"
 expression_source = "invoke_outcome_graph('srd/trait/relentless-endurance/intercept')"
 

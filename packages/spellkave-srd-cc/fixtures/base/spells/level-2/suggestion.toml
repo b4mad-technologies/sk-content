@@ -155,6 +155,8 @@ template_id = "srd/spell/suggestion/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/suggested"
 description = "A magical command guides your actions toward a stated course. It lasts until you complete the task, the magic ends, or the command becomes unreasonable."
 display_name = "Suggestion"

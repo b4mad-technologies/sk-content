@@ -10,9 +10,9 @@ import {
 	type QueryResult,
 	type QuerySummaryResult,
 	queryToolDef,
-} from "@spellkave/tool-authoring";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { bindTool } from "@spellkave/tool-runtime";
+} from "@spellkave/author-tools";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { bindTool } from "@spellkave/tool-contracts/runtime";
 
 import { FIXTURES_DIR } from "../../../fixture-paths";
 

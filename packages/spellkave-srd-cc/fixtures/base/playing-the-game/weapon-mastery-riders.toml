@@ -109,7 +109,7 @@ movement_cost_expression_source = ""
 niche_id = "capability:srd/action/attack"
 outcome_template_id = "srd/attack/melee-sap/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.sap')"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.sap')"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -126,7 +126,7 @@ movement_cost_expression_source = ""
 niche_id = "capability:srd/action/attack"
 outcome_template_id = "srd/attack/melee-slow/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.slow')"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.slow')"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -143,7 +143,7 @@ movement_cost_expression_source = ""
 niche_id = "capability:srd/action/attack"
 outcome_template_id = "srd/attack/melee-topple/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.topple')"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.topple')"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -160,7 +160,7 @@ movement_cost_expression_source = ""
 niche_id = "capability:srd/action/attack"
 outcome_template_id = "srd/attack/melee-graze/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.graze')"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.graze')"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -177,7 +177,7 @@ movement_cost_expression_source = ""
 niche_id = "capability:srd/action/attack"
 outcome_template_id = "srd/attack/melee-vex/outcome"
 predicate_bool = false
-predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.vex')"
+predicate_source = "actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0) && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.mastery.vex')"
 range_m = 10.668000221252441
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -186,6 +186,8 @@ template_id = "srd/attack/melee-vex/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mastery-sap"
 description = "Your next attack roll is made with disadvantage. This ends at the start of your next turn."
 display_name = "Sapped"
@@ -201,6 +203,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mastery-slow"
 description = "Your Speed is reduced by 10 feet until the start of your next turn."
 display_name = "Slowed (Mastery)"
@@ -216,6 +220,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mastery-vex"
 description = "You have advantage on attack rolls until the start of your next turn. This begins when you hit with a weapon that can vex a foe."
 display_name = "Vexed (Mastery)"

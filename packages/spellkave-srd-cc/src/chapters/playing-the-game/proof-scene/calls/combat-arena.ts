@@ -134,7 +134,9 @@ export const COMBAT_ARENA_ANCHOR_CALLS: readonly VerbCall[] = [
 					local_id: "combat_arena_gate",
 					substrate_id: "outdoor",
 					display_name: "Combat Arena Gate",
-					pos_present: false,
+					pos_present: true,
+					pos_x: 0,
+					pos_y: 0,
 				},
 			],
 		},
@@ -157,6 +159,8 @@ export const COMBAT_ARENA_GRID_CALLS: readonly VerbCall[] = [
 					height: ARENA_GRID_HEIGHT,
 					topology: ARENA_GRID_TOPOLOGY,
 					cell_size_m: ARENA_GRID_CELL_SIZE_M,
+					cell_shape_id: "core/area/cube",
+					elevation_component_id: "elevation",
 					edge_affordance_template_id: GRID_STEP_AFFORDANCE_ID,
 					edge_affordance_bindings_json: STEP_EDGE_BINDINGS_JSON,
 					edge_overrides_json: JSON.stringify([
@@ -416,9 +420,10 @@ export const COMBAT_ARENA_COMBATANT_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-arena-hero-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: ARENA_HERO_DEF_ID,
@@ -460,9 +465,10 @@ export const COMBAT_ARENA_COMBATANT_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-arena-goblin-a-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: ARENA_GOBLIN_A_DEF_ID,
@@ -498,9 +504,10 @@ export const COMBAT_ARENA_COMBATANT_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-arena-goblin-b-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: ARENA_GOBLIN_B_DEF_ID,
@@ -539,9 +546,10 @@ export const COMBAT_ARENA_COMBATANT_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-arena-goblin-c-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: ARENA_GOBLIN_C_DEF_ID,
@@ -609,9 +617,10 @@ export const COMBAT_ARENA_SEAT_TARGET_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-arena-goblin-seat-target-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: ARENA_GOBLIN_SEAT_TARGET_DEF_ID,
@@ -872,8 +881,6 @@ export const COMBAT_ARENA_SESSION_CALLS: readonly VerbCall[] = [
 					// exclusively in that case (verified directly, not assumed), so these two
 					// fields are left empty rather than a confusing, unused second copy of the
 					// blueprint's own values.
-					grid_edge_affordance_bindings_json: "{}",
-					grid_edge_affordance_template_id: "",
 					initial_state: "",
 					legal_moves_csv: "",
 					on_terminate: "",

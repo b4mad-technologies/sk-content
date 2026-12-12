@@ -1,6 +1,6 @@
 // DOC-IMPL: attack-and-damage#the-pipeline-offer-to-hit
 // pattern: post-commit-hit-reaction
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { MAIN_HAND_SLOT_LOCAL_ID } from "../../equipment/armor-units";
@@ -78,8 +78,8 @@ const OPPORTUNITY_ATTACK_TRIGGER = "$event.kind == 'r_move' && $event.detail.on_
  */
 export const OPPORTUNITY_ATTACK_ELIGIBILITY =
 	`actor.has_capability('${BUNDLE_ID}/action/attack')` +
-	` && actor.stat('core/distance_to_departed_mm') <= actor.stat('${REACH_RESOURCE_ID}')` +
-	` && actor.stat('core/distance_to_destination_mm') > actor.stat('${REACH_RESOURCE_ID}')` +
+	` && actor.distance_to_departed_mm <= actor.stat('${REACH_RESOURCE_ID}')` +
+	` && actor.distance_to_destination_mm > actor.stat('${REACH_RESOURCE_ID}')` +
 	` && target.has_capability('${BUNDLE_ID}/action/disengage') == false` +
 	// Open Hand Addle (L12a): reactor cannot OA while Addled.
 	` && actor.status('${BUNDLE_ID}/condition/addled') == false`;

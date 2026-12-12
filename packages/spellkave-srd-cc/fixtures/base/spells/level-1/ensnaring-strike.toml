@@ -137,6 +137,8 @@ template_id = "srd/spell/ensnaring-strike/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/ensnared"
 description = "You are restrained by magical vines. The effect ends when you break free or the spell ends."
 display_name = "Ensnaring Strike (ensnared)"

@@ -41,8 +41,8 @@ export const SNEAK_ATTACK_ONCE_PER_TURN_RESET =
 
 /** Advantage on THIS resolution, or a non-incapacitated faction peer within 5 ft and no Disadvantage. */
 export function sneakAttackTriggerExpr(): string {
-	const adv = "actor.stat('core/resolution_roll_modifier') == 1";
-	const noDisadv = "actor.stat('core/resolution_roll_modifier') != -1";
+	const adv = "actor.resolution_roll_modifier == 1";
+	const noDisadv = "actor.resolution_roll_modifier != -1";
 	const ally =
 		`peers_near_target('${SNEAK_ATTACK_FACTION_PREFIX}', ${SNEAK_ATTACK_ALLY_RADIUS_MM}, ` +
 		`'${SNEAK_ATTACK_INCAPACITATED_CONDITION_ID}') >= 1`;
@@ -82,11 +82,11 @@ export function sneakAttackWeaponGateExpr(): string {
 export function sneakAttackRangePredicate(): string {
 	const meleeReach =
 		`${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.melee') && ` +
-		`target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + ` +
+		`target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + ` +
 		`cond(${WEAPON_SUBJECT}.has_tag('${weaponReachPropertyTag()}'), ${STANDARD_REACH_MM}, 0)`;
 	const ranged =
 		`${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.ranged') && ` +
-		`target.stat('core/distance_to_actor_mm') <= ${WEAPON_SUBJECT}.source('${WEAPON_ATTACK_RANGE_SLOT_ID}')`;
+		`target.distance_to_actor_mm <= ${WEAPON_SUBJECT}.source('${WEAPON_ATTACK_RANGE_SLOT_ID}')`;
 	return `(${meleeReach}) || (${ranged})`;
 }
 
@@ -104,7 +104,7 @@ export function sneakAttackOfferPredicate(): string {
 		`actor.status('${SNEAK_ATTACK_EXPENDED_ID}') == false && ` +
 		`${WEAPON_SUBJECT}.has_tag('${weaponFinessePropertyTag()}') && ` +
 		`${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.melee') && ` +
-		`target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + ` +
+		`target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + ` +
 		`cond(${WEAPON_SUBJECT}.has_tag('${weaponReachPropertyTag()}'), ${STANDARD_REACH_MM}, 0)`
 	);
 }
@@ -116,7 +116,7 @@ export function sneakAttackRangedOfferPredicate(): string {
 		`actor.stat('${SNEAK_ATTACK_DICE_RESOURCE_ID}') >= 1 && ` +
 		`actor.status('${SNEAK_ATTACK_EXPENDED_ID}') == false && ` +
 		`${WEAPON_SUBJECT}.has_tag('${WEAPON_RANGE_TAG_PREFIX}.ranged') && ` +
-		`target.stat('core/distance_to_actor_mm') <= ${WEAPON_SUBJECT}.source('${WEAPON_ATTACK_RANGE_SLOT_ID}')`
+		`target.distance_to_actor_mm <= ${WEAPON_SUBJECT}.source('${WEAPON_ATTACK_RANGE_SLOT_ID}')`
 	);
 }
 

@@ -183,7 +183,7 @@ weight = 2
 [[roll_tables]]
 bundle_id = "srd"
 description = "Quest terminal reward table for Q10 — Caddoc's blessing approximated as Potion of Heroism draw."
-display_name = "Q10 Sun and Moon reward"
+display_name = "Q10 Twin Lamps reward"
 result_kind = "int"
 roll_table_id = "srd/loot/quest/q10-reward"
 

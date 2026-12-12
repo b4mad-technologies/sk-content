@@ -148,6 +148,8 @@ template_id = "srd/spell/levitate/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/levitating"
 description = "You rise off the ground and remain suspended in the air for the effect’s duration. You can move as the effect allows, but you cannot stand on a surface while it lasts."
 display_name = "Levitate"

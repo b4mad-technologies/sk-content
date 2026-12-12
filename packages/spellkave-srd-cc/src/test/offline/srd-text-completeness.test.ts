@@ -89,6 +89,7 @@ const INTENTIONALLY_UNCOVERED_FIXTURES: Record<string, string> = {
 	"monsters/starter-behaviors.toml": "wired combat actions; creature catalog already has srd.text",
 	"monsters/tag-values.toml": "tag_value_definitions only",
 	"playing-the-game/action-economy.toml": "economy channels are not an srd.text target kind",
+	"playing-the-game/vocabulary.toml": "world vocabulary rows, not SRD rules",
 	"playing-the-game/glossary-conditions.toml":
 		"condition identities; glossary prose stays on the reader include",
 	"playing-the-game/actions.toml": "capabilities only; target kind cannot attach",

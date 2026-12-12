@@ -1,5 +1,5 @@
 // DOC-IMPL: srd-text#attachment
-import type { SetMetadataUpdate } from "@spellkave/tool-authoring";
+import type { SetMetadataUpdate } from "@spellkave/author-tools";
 import { metadataCall, type VerbCall } from "../chapters/verb-runner";
 import {
 	type ExtractedSrdText,

@@ -1,5 +1,5 @@
 // pattern: bundle-movement-default
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../../flavor/read";
 import {
 	markdownHeadingBlock,
@@ -99,7 +99,7 @@ export const STANDARD_COMBAT_GRID_CELL_SIZE_M = 1.5240000486373901;
  * id is a `distance_metric_definitions` row core seeds (ADR-0134 D-1); the
  * kernel resolves the row's closed shape and never spells the id.
  */
-export const STANDARD_COMBAT_GRID_DISTANCE_METRIC_ID = "core/metric/chebyshev";
+export const STANDARD_COMBAT_GRID_DISTANCE_METRIC_ID = "srd/metric/chebyshev";
 /**
  * sk-0m4.123 (parts 1+2): binds `movement_channel` alongside the existing
  * `movement_reach_resource` — `r_move.rs`'s `movement_charge_candidate`
@@ -514,6 +514,8 @@ export async function buildGridFragment(target?: AuthorTarget): Promise<{
 						height: STANDARD_COMBAT_GRID_HEIGHT,
 						topology: STANDARD_COMBAT_GRID_TOPOLOGY,
 						cell_size_m: STANDARD_COMBAT_GRID_CELL_SIZE_M,
+						cell_shape_id: "core/area/cube",
+						elevation_component_id: "elevation",
 						// ADR-0134 D-5: Chebyshev — see the constant's own comment.
 						distance_metric_id: STANDARD_COMBAT_GRID_DISTANCE_METRIC_ID,
 						// ADR-0134 D-5: the occupancy-gated grid template, never
@@ -601,7 +603,7 @@ export async function buildGridFragment(target?: AuthorTarget): Promise<{
 		"# never universally.",
 		"#",
 		"# ADR-0134 (authored-grid-distance-metric-and-occupancy-rule) D-5: the",
-		"# standard grid names core/metric/chebyshev as its distance_metric_id (every",
+		"# standard grid names srd/metric/chebyshev as its distance_metric_id (every",
 		"# step, straight or diagonal, is 5 ft — reach 1524 mm covers a diagonal",
 		"# neighbour and a diagonal step costs one cell) and binds srd/affordance/",
 		"# grid-step to its edges: Step's gate plus occupants_at('to_node',",

@@ -70,9 +70,10 @@ export const GIANT_SPIDER_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "giant-spider-proof-hero-placement",
 		params: {
+			as: "actor",
 			bundle: GIANT_SPIDER_PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: GIANT_SPIDER_HERO_DEF_ID,
@@ -82,9 +83,10 @@ export const GIANT_SPIDER_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "giant-spider-proof-spider-placement",
 		params: {
+			as: "actor",
 			bundle: GIANT_SPIDER_PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: `${BUNDLE_ID}/creature/giant-spider`,

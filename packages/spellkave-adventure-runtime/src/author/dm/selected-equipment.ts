@@ -1,5 +1,5 @@
 /** Build-time equipment placement for authored NPC fixtures. Runtime kits use authored acts. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	equipmentChoiceMenus,
 	selectedEquipmentChoices,

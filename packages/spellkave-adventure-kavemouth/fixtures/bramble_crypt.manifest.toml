@@ -265,13 +265,17 @@ blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A bramble-choked crypt on the hill road near the elven tomb — bone halls and a false grave."
 display_name = "Bramble Crypt"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 1.5240000486373901
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = "kavemouth/hamlet"
 place_graph_id = "kavemouth/bramble_crypt"
+placement_node_id = ""
 substrate_id = "indoor"
 
 [[place_nodes]]

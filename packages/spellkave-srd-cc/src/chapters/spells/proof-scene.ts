@@ -169,7 +169,7 @@ export const SPELLS_PROOF_CALLS: readonly VerbCall[] = [
 			display_name: "Spells Proof Caster",
 			description:
 				"TEST-ONLY spells proof caster — seeded spell slots; fire-immune so cone self-select " +
-				"at origin deals 0 (distance 0 is inside core/area/cone).",
+				"at origin deals 0 (distance 0 is inside srd/area/cone).",
 			initial_states: [
 				{ state: `${BUNDLE_ID}/spell_slot_1`, value_int: CASTER_SPELL_SLOT_1_INITIAL },
 				{ state: `${BUNDLE_ID}/spell_slot_2`, value_int: CASTER_SPELL_SLOT_2_INITIAL },
@@ -183,9 +183,10 @@ export const SPELLS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "spells-proof-target-a",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: TARGET_DEF_ID,
@@ -195,9 +196,10 @@ export const SPELLS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "spells-proof-target-b",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: TARGET_DEF_ID,
@@ -207,9 +209,10 @@ export const SPELLS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "spells-proof-misty-beacon",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "player",
 			entity_def: TARGET_DEF_ID,
@@ -219,9 +222,10 @@ export const SPELLS_PROOF_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "spells-proof-caster",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: CASTER_DEF_ID,

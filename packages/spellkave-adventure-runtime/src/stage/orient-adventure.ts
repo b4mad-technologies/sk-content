@@ -10,14 +10,14 @@
  * re-derived from the world, no inherited past.
  *
  * BLINDNESS IS STRUCTURAL, not a promise made here. Everything comes from
- * `@spellkave/session/player-tools`' `orientSeatFromContext`, which speaks only the PLAYER-facing tool
+ * `@spellkave/host/player-tools`' `orientSeatFromContext`, which speaks only the PLAYER-facing tool
  * map, so the payload can contain nothing this actor may not perceive. Reading
  * the same facts with `just sql` would be omniscient — and would silently void
  * a blind run while looking perfectly reasonable.
  *
  * Connects EXACTLY the way the player surface does: via the persona profile the
  * stager wrote (`~/.config/spellkave/profiles/<profile>.toml`) and its retained
- * credential, through `@spellkave/session`'s `openSession`. A different
+ * credential, through `@spellkave/host`'s `openSession`. A different
  * connection path could see a different world, which would make this a
  * measurement of the rig rather than of the seat.
  */
@@ -27,12 +27,16 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 import { createMemorySink, createRunEmitter } from "@spellkave/agent-observability";
-import { snapshotDb } from "@spellkave/sdk";
-import { openSession, type SessionBinding } from "@spellkave/session";
-import { orientSeatFromContext } from "@spellkave/session/player-tools";
+import { snapshotDb } from "@spellkave/world-client";
+import { openSession, type SessionBinding } from "@spellkave/host";
+import { orientSeatFromContext } from "@spellkave/host/player-tools";
 import { parse as parseToml } from "smol-toml";
 
+import { localInvocation } from "../dm/lib/invocation.ts";
 import { loadAdventureDescriptor } from "./adventure-descriptor.ts";
+
+/** Host deadline for this one-shot read; required when the credential has no `exp`. */
+const ORIENT_LEASE_MS = 5 * 60_000;
 
 interface PersonaProfile {
 	connection: { url: string; db: string };
@@ -59,7 +63,7 @@ function loadProfile(name: string): PersonaProfile {
 /**
  * The `spacetimedb` npm package's own internal logger writes connect progress
  * ("Connecting to SpacetimeDB WS...") straight to `console.log` — stdout —
- * with no injection seam anywhere in the chain below `@spellkave/sdk`'s
+ * with no injection seam anywhere in the chain below `@spellkave/world-client`'s
  * `connect()`. This payload is meant to be piped into an agent, so a stray
  * human-readable line on stdout makes it unparseable. Same scoped redirect,
  * same rationale, as `packages/spellkave-cli/src/cli.ts`'s
@@ -113,15 +117,26 @@ async function main(): Promise<void> {
 	);
 
 	const orientation = await withConsoleLogOnStderr(async () => {
-		const session = await openSession(binding, { token });
+		const session = await openSession(binding, {
+			token,
+			leaseExpiresAt: Date.now() + ORIENT_LEASE_MS,
+		});
 		try {
 			// The bare tool context the orientation read wants, over this one-shot session.
 			return await orientSeatFromContext(
 				session.actorId,
 				{
-					controlReducers: session.session.conn.reducers,
-					db: () => snapshotDb(session.session),
-					act: { actorId: session.actorId, actorClient: session.actorClient },
+					...localInvocation(),
+					signal: session.world.signal,
+					world: {
+						kind: "session",
+						connection: { url: binding.url, db: binding.db, profile: profileName },
+						client: {
+							controlReducers: session.session.conn.reducers,
+							db: () => snapshotDb(session.session),
+							act: { actorId: session.actorId, actorClient: session.actorClient },
+						},
+					},
 				},
 				emitter,
 			);

@@ -149,6 +149,8 @@ template_id = "srd/spell/bless/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/blessed"
 description = "A magical effect that bolsters you. While it lasts, you gain a bonus to attacks and saving throws."
 display_name = "Bless"

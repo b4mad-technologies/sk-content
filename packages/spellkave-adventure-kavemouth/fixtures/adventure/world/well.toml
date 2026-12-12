@@ -256,13 +256,17 @@ blueprint_id = ""
 bundle_id = "kavemouth"
 description = "The hamlet well drops into darkness — a shaft and nest of things that should not live under a village."
 display_name = "Well"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 1.5240000486373901
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = "kavemouth/hamlet"
 place_graph_id = "kavemouth/well"
+placement_node_id = ""
 substrate_id = "indoor"
 
 [[place_nodes]]

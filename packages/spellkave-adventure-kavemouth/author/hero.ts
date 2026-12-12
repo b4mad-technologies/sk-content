@@ -105,9 +105,10 @@ export function kavemouthCreationStarterKit(): CreationStarterKit {
 export function heroOccupancy(at: string = ADVENTURE_HERO_WAKE_NODE_ID): VerbCall[] {
 	return [
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-adventure-hero",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "player",
 				entity_def: ADVENTURE_HERO_DEF_ID,

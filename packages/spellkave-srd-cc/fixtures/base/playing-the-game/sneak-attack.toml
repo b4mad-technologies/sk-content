@@ -4,7 +4,7 @@
 # pattern: mastery-gated-attack-variant
 # → packages/spellkave-world-author/docs/patterns/mastery-gated-attack-variant.md
 # classes.md:7039-7043 (§ Rogue > Level 1: Sneak Attack)
-# K-A Fact 1: actor.stat('core/resolution_roll_modifier') == 1 (Advantage on this resolution)
+# K-A Fact 1: actor.resolution_roll_modifier == 1 (Advantage on this resolution)
 # K-A Fact 2: peers_near_target('srd.faction.', 1524, 'srd/condition/incapacitated') >= 1
 # Once-per-turn reset: condition srd/condition/sneak-attack-expended expires_at_boundary turn_start owner=Actor
 # sk-jay0.1.8.63.40: the /miss consequence Inscribes srd/attack-miss
@@ -39,7 +39,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/attack/sneak-attack/outcome"
 predicate_bool = false
-predicate_source = "actor.has_capability('srd/class-feature/rogue/sneak-attack') && actor.stat('srd/rogue/sneak-attack-dice') >= 1 && actor.status('srd/condition/sneak-attack-expended') == false && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.finesse') && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.stat('core/distance_to_actor_mm') <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0)"
+predicate_source = "actor.has_capability('srd/class-feature/rogue/sneak-attack') && actor.stat('srd/rogue/sneak-attack-dice') >= 1 && actor.status('srd/condition/sneak-attack-expended') == false && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.finesse') && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.melee') && target.distance_to_actor_mm <= actor.effective('srd/reach_mm') + cond(actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.property.reach'), 1524, 0)"
 range_m = 45.720001220703125
 reads_occupancy = false
 spends_channel = "srd/economy_channel/primary"
@@ -56,7 +56,7 @@ movement_cost_expression_source = ""
 niche_id = "srd/niche/attack-verb"
 outcome_template_id = "srd/attack/sneak-attack/outcome"
 predicate_bool = false
-predicate_source = "actor.has_capability('srd/class-feature/rogue/sneak-attack') && actor.stat('srd/rogue/sneak-attack-dice') >= 1 && actor.status('srd/condition/sneak-attack-expended') == false && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.ranged') && target.stat('core/distance_to_actor_mm') <= actor.equipped_item('srd/slot/main-hand').source('srd/attack_range_mm')"
+predicate_source = "actor.has_capability('srd/class-feature/rogue/sneak-attack') && actor.stat('srd/rogue/sneak-attack-dice') >= 1 && actor.status('srd/condition/sneak-attack-expended') == false && actor.equipped_item('srd/slot/main-hand').has_tag('srd.weapon.range.ranged') && target.distance_to_actor_mm <= actor.equipped_item('srd/slot/main-hand').source('srd/attack_range_mm')"
 range_m = 45.720001220703125
 reads_occupancy = false
 stratification_ok = true
@@ -64,6 +64,8 @@ template_id = "srd/attack/sneak-attack/affordance-ranged"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/sneak-attack-expended"
 description = "You have used Sneak Attack this turn. It ends at the start of your next turn, when you can use Sneak Attack again."
 display_name = "Sneak Attack Expended"
@@ -104,7 +106,7 @@ template_id = "srd/attack/sneak-attack/success"
 
 [consequence_frame_writes.frame_write.ModifyResource]
 actor = "TargetActor"
-delta_source = "0 - cond(actor.stat('core/resolution_roll_modifier') == 1 || peers_near_target('srd.faction.', 1524, 'srd/condition/incapacitated') >= 1 && actor.stat('core/resolution_roll_modifier') != -1, cond(actor.stat('srd/level') >= 3, 2d6, 1d6), 0)"
+delta_source = "0 - cond(actor.resolution_roll_modifier == 1 || peers_near_target('srd.faction.', 1524, 'srd/condition/incapacitated') >= 1 && actor.resolution_roll_modifier != -1, cond(actor.stat('srd/level') >= 3, 2d6, 1d6), 0)"
 resource = "srd/hp"
 
 [[consequence_frame_writes]]

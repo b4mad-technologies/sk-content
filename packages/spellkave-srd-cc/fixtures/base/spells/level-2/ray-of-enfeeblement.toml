@@ -143,6 +143,8 @@ template_id = "srd/spell/ray-of-enfeeblement/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/enfeebled"
 description = "A weakening magical effect that reduces the damage you deal with Strength-based weapon attacks. It lasts until the spell ends or the effect is removed."
 display_name = "Ray of Enfeeblement"

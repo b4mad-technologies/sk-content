@@ -1,7 +1,7 @@
 // pattern: blueprint-instance-override
 // pattern: draft-then-confirm-wizard
 /** Source-backed finite kit recipes; each consequence inserts the complete kit atomically. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { equipmentChoiceMenus } from "../../dm/creation/equipment-choices.ts";
 import { creationKitActionId, equipmentRecipe } from "../../dm/creation/equipment-plan.ts";
 import { classCreationData, classKitChoice } from "../../dm/data/index.ts";

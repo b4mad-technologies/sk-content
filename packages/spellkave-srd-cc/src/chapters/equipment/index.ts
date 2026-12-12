@@ -23,7 +23,7 @@
 // Off Hand equipment slots; the weapon Category/Range/Property/Mastery tag
 // catalog) still ships as ITS OWN small descriptively-named file — it is not
 // itself an "entity" a DM would browse.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { SRD_DOCS_PAGE, srdRootMetadata } from "../../compendium-metadata";

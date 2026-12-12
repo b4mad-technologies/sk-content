@@ -5,9 +5,9 @@
  *
  * WHY THE SEAT NEEDS STAGING AT ALL (sk-dms.9): a player-facing surface cannot
  * bootstrap itself. The pi extension's `spellkave_connect` and `sk`'s session
- * daemon both route through `@spellkave/session`'s `openSession`, which calls
+ * daemon both route through `@spellkave/host`'s `openSession`, which calls
  * `resolveActor` BEFORE any claim — and `resolveActor` reads
- * `visible_actor_spatial_location`, a view that is EMPTY for an identity
+ * `actor_spatial_location`, a view that is EMPTY for an identity
  * controlling nothing. Fresh world + fresh identity => fail-closed, forever.
  * sk-dms.5's player-agent broke out of that loop with bash (hand-written
  * `r_claim_actor` scripts + a hand-authored persona profile); once the play

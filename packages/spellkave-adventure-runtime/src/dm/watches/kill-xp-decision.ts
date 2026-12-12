@@ -5,7 +5,7 @@
  * the live watch so it is offline-testable without a node.
  *
  * The live watcher (`./initiative-watch.ts`) observes a creature reaching
- * `srd/condition/dead` via `visible_target_condition` (the DM's watch
+ * `srd/condition/dead` via `target_condition` (the DM's watch
  * elevation makes that row visible). It then reads the victim's
  * `srd/xp_value` through `readObjectStateInt` (NPC-tool surface, NOT DSL -
  * BL-23) and asks this helper whether to grant.

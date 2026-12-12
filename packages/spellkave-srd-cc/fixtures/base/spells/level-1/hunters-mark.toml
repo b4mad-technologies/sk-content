@@ -130,6 +130,8 @@ template_id = "srd/spell/hunters-mark/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/hunters-mark"
 description = "A creature you mark with a spell becomes easier for you to track and strike. The mark lasts while you maintain the spell or until it ends."
 display_name = "Hunter's Mark"

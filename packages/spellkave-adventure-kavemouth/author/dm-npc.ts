@@ -56,7 +56,7 @@ import {
 	SRD_BUNDLE_ID,
 	TELEPATHY_CAPABILITY_ID,
 } from "@spellkave/adventure-runtime/srd-ids";
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import { ADVANCEMENT_LIMBO_NODE_ID } from "./advancement-limbo.ts";
 import { CREATION_LIMBO_NODE_ID } from "./creation-candidate.ts";
 import {
@@ -176,9 +176,10 @@ export function dmNpc(): VerbCall[] {
 		// NO define-aldwin: Aldwin instantiates srd/creature/commoner
 		// (BL-56 / #2227). Role tags that open niches stay on the instance.
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: "place-aldwin",
 			params: {
+				as: "actor",
 				bundle: BUNDLE,
 				kind: "npc",
 				entity_def: ALDWIN_DEF_ID,
@@ -360,8 +361,8 @@ export function dmNpc(): VerbCall[] {
 						// CEILING a grant confers (ADR-0084), not the mere fact
 						// of broadening. Aldwin must keep reading as the elevated
 						// DM/operator caller the elevation-only views
-						// (`visible_event_create_entity`,
-						// `visible_event_spawn_entity_definition`) expect, so his
+						// (`event_create_entity`,
+						// `event_spawn_entity_definition`) expect, so his
 						// own `kavemouth/dm/*` grants flip to `full` here — the
 						// hero's Hidden-class party grant (dm-npc.ts's own
 						// `PARTY_SIGHT_CAPABILITY_ID` above) never does.

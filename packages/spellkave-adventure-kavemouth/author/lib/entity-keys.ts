@@ -2,7 +2,7 @@
  * Adventure entity keys and node ids used at both seed and run time.
  * Leaf module: no srd-cc chapter imports (sk-jay0.7.21 / ADR-0115).
  */
-import { asEntityRef } from "@spellkave/sdk";
+import { asEntityRef } from "@spellkave/world-client";
 import { STORYLINE_NPC_KEYS } from "../quests.ts";
 import { BUNDLE, GRAPHS, nodeId } from "./ids.ts";
 

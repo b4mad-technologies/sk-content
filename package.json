@@ -14,7 +14,7 @@
     "audit:flavor": "node scripts/audit-flavor.mjs"
   },
   "devDependencies": {
-    "@spellkave/validate-wasm": "0.1.0",
+    "@spellkave/validate-wasm": "3.1.1",
     "smol-toml": "1.9.1",
     "@types/node": "24.12.4",
     "typescript": "~5.9.3",

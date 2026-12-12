@@ -61,6 +61,9 @@ describe("authored flavor completeness", () => {
 	it("every required catalog/rule id has authored/flavor/en/<kind>/<slug>.md", () => {
 		const missing: string[] = [];
 		for (const row of rows) {
+			// World vocabulary (kernel permission ids, the mark-surface niche) is
+			// not SRD rule text and carries no flavor.
+			if (row.id.startsWith("frontier.") || row.id === "srd/niche/mark_surface") continue;
 			const rel = flavorRelPath(row);
 			if (rel === null) continue;
 			const abs = join(FLAVOR_ROOT, "en", rel);

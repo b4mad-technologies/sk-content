@@ -43,6 +43,8 @@ template_id = "srd/help/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/helped"
 description = "Your ability checks have Advantage until the start of your next turn."
 display_name = "Helped"

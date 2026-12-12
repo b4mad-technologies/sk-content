@@ -93,7 +93,7 @@
 // kill time (sk-0m4.27). Claim Victory stays as a flourish that only zeros
 // the latch. The retired hardcoded `300` literal is gone — a second XP write
 // here would double-pay whenever both paths run.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../flavor/read";
 import { readCharacterAdvancementTable } from "../../markdown/character-creation";
 import { markdownHeadingBlock, srdTextAttachmentWriteCall, withSrdTextNamespace } from "../../text";

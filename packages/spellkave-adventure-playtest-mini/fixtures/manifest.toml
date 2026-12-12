@@ -125,6 +125,7 @@ bearing = 0.0
 blueprint_id = ""
 bundle_id = "playtest_mini"
 description = "A two-room cellar under an abandoned farmhouse."
+elevation_component_id = "elevation"
 display_name = "Cellar"
 is_ephemeral_instance = false
 metres_per_unit = 1.0

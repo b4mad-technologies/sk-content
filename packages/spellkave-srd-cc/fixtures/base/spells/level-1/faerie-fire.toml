@@ -138,6 +138,8 @@ template_id = "srd/spell/faerie-fire/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/faerie-fire"
 description = "You are outlined in colored light, making you easier to see. Attacks against you gain an advantage while the light remains."
 display_name = "Faerie Fire"

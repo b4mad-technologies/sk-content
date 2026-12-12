@@ -4,7 +4,7 @@
 // `srd/hp_per_level` via `entity_definition_initial_state`; the 12
 // subclass rows, tagged `srd.subclass` + `srd.subclass.<slug>` +
 // their parent's own `srd.class.<slug>` linkage tag.
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { describe, expect, it } from "vitest";
 import {
 	buildClassUnits,

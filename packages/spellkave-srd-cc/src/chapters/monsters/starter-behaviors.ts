@@ -314,19 +314,19 @@ function bakedBreathCalls(
 	const localActionId = `${localCreatureId(creature)}/action/${breath.actionSlug}`;
 	const actionId = `${BUNDLE_ID}/${localActionId}`;
 
-	let shapeId = "core/area/cone";
+	let shapeId = "srd/area/cone";
 	let shapeParamsJson = "{}";
 	let maxRangeM = 15 * 0.3048;
 
 	if (breath.areaShape.kind === "line") {
-		shapeId = "core/area/line";
+		shapeId = "srd/area/line";
 		shapeParamsJson = JSON.stringify({
 			length_m: breath.areaShape.lengthFeet * 0.3048,
 			width_m: breath.areaShape.widthFeet * 0.3048,
 		});
 		maxRangeM = breath.areaShape.lengthFeet * 0.3048;
 	} else if (breath.areaShape.kind === "cone") {
-		shapeId = "core/area/cone";
+		shapeId = "srd/area/cone";
 		shapeParamsJson = JSON.stringify({
 			half_angle_deg: breath.areaShape.halfAngleDeg,
 			range_m: breath.areaShape.rangeFeet * 0.3048,

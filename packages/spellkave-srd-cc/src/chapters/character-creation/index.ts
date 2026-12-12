@@ -32,7 +32,7 @@
 // accident; downstream code must never assume `kind === "provenance_only"`
 // rows exist as manifest rows anywhere. C1's units use the REAL
 // `"tag_value_definitions"` kind, since those units DO write a manifest row.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,

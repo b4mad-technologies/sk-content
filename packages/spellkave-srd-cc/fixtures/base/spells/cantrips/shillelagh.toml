@@ -135,6 +135,8 @@ template_id = "srd/spell/shillelagh/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/shillelagh"
 description = "A spell effect that empowers a club or quarterstaff you hold, letting you use your spellcasting ability for its attacks and damage. It ends if you let go of the weapon or the effect expires."
 display_name = "Shillelagh"

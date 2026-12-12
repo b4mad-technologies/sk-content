@@ -84,6 +84,8 @@ template_id = "srd/magic_item/potion-of-resistance/consume/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/magic_item/potion-of-resistance"
 description = "For 1 hour after you drink it, you have resistance to one type of damage. The damage type is determined by the potion."
 display_name = "Potion of Resistance"

@@ -173,6 +173,8 @@ template_id = "srd/spell/hold-person/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/held-person"
 description = "A magical restraint that leaves a humanoid unable to move or act. It lasts while the spell holds you, ending if the spell ends or the caster’s focus is broken."
 display_name = "Hold Person"

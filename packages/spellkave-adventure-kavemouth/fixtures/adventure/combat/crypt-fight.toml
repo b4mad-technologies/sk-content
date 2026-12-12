@@ -2,8 +2,6 @@
 auto_join_on_targeting = false
 bundle_id = "kavemouth"
 combat_grid_blueprint_id = "srd/combat-grid/standard-10x10"
-grid_edge_affordance_bindings_json = "{}"
-grid_edge_affordance_template_id = ""
 initial_state = ""
 legal_moves_csv = ""
 on_terminate = ""

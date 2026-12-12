@@ -64,7 +64,7 @@ export { SPEAK_CAPABILITY_ID } from "../vocal-communication-identity-units";
  * in afterwards (`observer_knowledge::learn_at_node`), while the row itself
  * survives so the room keeps a history an elevated/DM caller can read back.
  * Expiring the row instead (`Inscribe.expires_at_tick`) would delete it —
- * and `visible_trace` resolves each remembered trace back through the
+ * and `trace` resolves each remembered trace back through the
  * `trace` table, skipping dangling ids, so decay would silently UN-HEAR a
  * listener who had already heard.
  *

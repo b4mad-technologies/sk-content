@@ -19,7 +19,7 @@ export interface ApplyPort {
 }
 
 /** The `AuthorToolContext.applyDelta`-shaped function every conforming host
- * wires (`@spellkave/tool-authoring`'s own field, matched STRUCTURALLY
+ * wires (`@spellkave/author-tools`'s own field, matched STRUCTURALLY
  * here — no direct dependency on that type, so a caller can hand this a
  * bare function without importing shared tool runtime for the type alone). */
 export type ApplyDeltaFn = (toml: string) => Promise<ApplyResult>;

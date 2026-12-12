@@ -1,4 +1,4 @@
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { readResourceFlavor } from "../../../flavor/read";
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { RESOURCEFUL_TRAIT_TAG } from "../../character-origins/trait-units";
@@ -295,8 +295,6 @@ export async function buildRestFragment(
 						auto_join_on_targeting: false,
 						bundle_id: "srd",
 						combat_grid_blueprint_id: "",
-						grid_edge_affordance_bindings_json: "",
-						grid_edge_affordance_template_id: "",
 						initial_state: "",
 						legal_moves_csv: "",
 						on_terminate: "",

@@ -8,15 +8,15 @@
 // 'what does a Fighter get at level 2'" contract the design note names.
 //
 // SURFACE (design note's own concrete naming): `AuthorTarget.lookup(rowKind,
-// filter)` (`@spellkave/tool-authoring`'s `author-target.ts`) — the SAME
+// filter)` (`@spellkave/author-tools`'s `author-target.ts`) — the SAME
 // connection-level target `src/dm/creation/seat-steps.ts`'s
 // `runCreationCycle` already threads as an OPTIONAL parameter. `lookup`
 // returns rows in the manifest's OWN snake_case shape (`ManifestRow = Record
 // <string, unknown>`, `author-target.ts:41`'s own doc comment — "never live
 // camelCase"), NOT the SDK's `MetadataAttachmentRow` camelCase live-table
-// shape (`@spellkave/sdk`'s `readAffordanceGroupMembership` is the sibling
+// shape (`@spellkave/world-client`'s `readAffordanceGroupMembership` is the sibling
 // reader for that DIFFERENT surface — this module deliberately does not
-// import from `@spellkave/sdk` at all).
+// import from `@spellkave/world-client` at all).
 //
 // ONE DOCUMENTED EXCEPTION to this DIRECTORY's own "no dependency on the
 // server/shared tool runtime authoring surface at all" boundary
@@ -32,7 +32,7 @@
 // rows, no DSL, no server dependency — it only READS rows K1's own generator
 // already authored, through the SAME target the creation-dialogue brain
 // already threads.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 const SRD_BUNDLE = "srd";
 const METADATA_ATTACHMENTS_ROW_KIND = "metadata_attachments";
@@ -78,7 +78,7 @@ function asString(value: unknown): string | undefined {
 /**
  * Parse one `metadata_attachments` row's `payload_json` into a plain object,
  * tolerating malformed JSON/non-object payloads by returning `undefined`
- * (same "skip, never throw" posture `@spellkave/sdk`'s
+ * (same "skip, never throw" posture `@spellkave/world-client`'s
  * `readAffordanceGroupMembership`'s own `parseGroupPayload` uses for the
  * sibling `ui.affordance_group` namespace) — ADR-0073 D-5: payload keys are
  * author-defined, never server-schema-enforced, so a reader must be

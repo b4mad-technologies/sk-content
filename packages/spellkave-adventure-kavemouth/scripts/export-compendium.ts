@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { inspectManifest, ROW_KIND_NATURAL_KEY } from "@spellkave/world-author";
+import { inspectManifest, ROW_KIND_NATURAL_KEY } from "@spellkave/world-manifest";
 import {
 	catalogNamesForLinkify,
 	hrefForCompendiumEntry,

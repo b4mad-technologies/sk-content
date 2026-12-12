@@ -143,6 +143,8 @@ template_id = "srd/spell/guidance/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/guided"
 description = "A magical effect that helps you succeed at a task. While it lasts, you can add a small bonus when you make an ability check."
 display_name = "Guidance"

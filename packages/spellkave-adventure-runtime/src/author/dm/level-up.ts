@@ -1,5 +1,5 @@
 /** Shared level-up vocabulary authored by dmAldwin(); no instance keys or placements. */
-import { DEFINE_ACTION_VERB_TOOL, DEFINE_CAPABILITY_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_ACTION_VERB_TOOL, DEFINE_CAPABILITY_TOOL } from "@spellkave/author-tools";
 import {
 	ACCEPT_LEVEL_UP_OFFER_LOCAL_ID,
 	APPLY_LEVEL_UP_LOCAL_ID,

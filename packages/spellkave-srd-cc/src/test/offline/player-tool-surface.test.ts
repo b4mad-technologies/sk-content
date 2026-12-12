@@ -6,17 +6,28 @@
 import {
 	createPlayerFacingToolMap,
 	type SpellkaveToolContext,
-} from "@spellkave/session/player-tools";
+} from "@spellkave/host/player-tools";
+import { createMemoryOperationHost } from "@spellkave/tool-contracts/operation/testing";
 import { describe, expect } from "vitest";
 
 import { findingEvidence, findingGap } from "../srd-coverage/evidence";
 
-function stubToolContext(): SpellkaveToolContext {
-	return {
+function stubInvocation() {
+	const client: SpellkaveToolContext = {
 		db: () => {
 			throw new Error(
 				"player-tool-surface.test.ts: db() must not be called at map-construction time",
 			);
+		},
+	};
+	return {
+		host: createMemoryOperationHost(),
+		config: {},
+		signal: new AbortController().signal,
+		world: {
+			kind: "session" as const,
+			connection: { url: "http://offline.invalid", db: "offline", profile: undefined },
+			client,
 		},
 	};
 }
@@ -38,7 +49,7 @@ describe("createPlayerFacingToolMap surface", () => {
 			],
 		},
 		() => {
-			const toolMap = createPlayerFacingToolMap(stubToolContext());
+			const toolMap = createPlayerFacingToolMap(stubInvocation());
 			expect(Object.keys(toolMap)).toContain("communicate");
 		},
 	);
@@ -59,7 +70,7 @@ describe("createPlayerFacingToolMap surface", () => {
 			],
 		},
 		() => {
-			const toolMap = createPlayerFacingToolMap(stubToolContext());
+			const toolMap = createPlayerFacingToolMap(stubInvocation());
 			expect(Object.keys(toolMap)).toContain("sessionOpen");
 		},
 	);

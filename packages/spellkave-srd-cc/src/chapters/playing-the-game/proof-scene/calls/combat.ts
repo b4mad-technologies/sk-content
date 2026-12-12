@@ -115,9 +115,10 @@ export const COMBAT_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-guard-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: PROOF_GUARD_DEF_ID,

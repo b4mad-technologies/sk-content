@@ -19,8 +19,8 @@ import {
 import { DIALOG_OPEN_RESOURCE_ID } from "@spellkave/adventure-runtime/dm/dialog";
 import { renderRuntimeDelta } from "@spellkave/adventure-runtime/dm/lib";
 import { ACTION_SURGE_USES_RESOURCE_ID } from "@spellkave/adventure-runtime/srd-ids";
-import type { AuthorTarget, ManifestRow } from "@spellkave/tool-authoring";
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import type { AuthorTarget, ManifestRow } from "@spellkave/author-tools";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { kavemouthBundleHeaderCall } from "../../author/bundle-header";
 import {
@@ -231,7 +231,7 @@ describe("seeded bodies", () => {
 		expect(rows("spatial_niche_attachments")).toContainEqual(
 			expect.objectContaining({
 				place_node_id: "kavemouth/creation_limbo/station",
-				niche_id: "core/mark_surface",
+				niche_id: "srd/niche/mark_surface",
 			}),
 		);
 		expect(locationOf(ENCOUNTER_KEYS.sisterMaelis)).toBe("kavemouth/mill/altar");
@@ -526,7 +526,7 @@ describe("companion command reach", () => {
 		expect(say).toHaveLength(companionSpokenCommandActions().length);
 		for (const a of say) {
 			expect(a.range_m).toBe(10);
-			expect(a.predicate_source).toContain("target.stat('core/distance_to_actor_mm') <= 10000");
+			expect(a.predicate_source).toContain("target.distance_to_actor_mm <= 10000");
 		}
 		const stone = rows("affordance_templates").filter((r) =>
 			/companion\/(hold|follow|cancel)\/affordance$/.test(String(r.template_id)),

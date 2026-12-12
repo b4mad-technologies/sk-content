@@ -9,7 +9,7 @@ import { ABILITY_KEYS } from "@spellkave/adventure-runtime/dm/creation";
 import { creationSheetValues } from "@spellkave/adventure-runtime/dm/creation/confirmation-plan";
 import { classCreationData } from "@spellkave/adventure-runtime/dm/data";
 import { SPEED_WALK_RESOURCE_ID } from "@spellkave/adventure-runtime/srd-ids";
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 export function creationSheetInitializationActs(target: AuthorTarget): AuthoredAct[] {
 	const separate = new Set([...ABILITY_KEYS.map((key) => `srd/${key}`), SPEED_WALK_RESOURCE_ID]);

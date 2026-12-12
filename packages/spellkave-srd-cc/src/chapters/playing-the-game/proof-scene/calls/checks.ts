@@ -587,9 +587,10 @@ export const CHECK_TARGET_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_entity",
+		toolName: "spellkave_place",
 		label: "proof-pressure-plate-placement",
 		params: {
+			as: "entity",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "item",
 			entity_def: PROOF_PRESSURE_PLATE_DEF_ID,
@@ -599,9 +600,10 @@ export const CHECK_TARGET_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-dummy-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: PROOF_DUMMY_DEF_ID,
@@ -611,9 +613,10 @@ export const CHECK_TARGET_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-advantage-dummy-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: PROOF_DUMMY_DEF_ID,
@@ -626,9 +629,10 @@ export const CHECK_TARGET_CALLS: readonly VerbCall[] = [
 		},
 	},
 	{
-		toolName: "spellkave_place_actor",
+		toolName: "spellkave_place",
 		label: "proof-cover-dummy-placement",
 		params: {
+			as: "actor",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "npc",
 			entity_def: PROOF_DUMMY_DEF_ID,

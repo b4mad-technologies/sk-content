@@ -6,7 +6,7 @@
  * does not rebind them. Parsed adoption uses fixed handles; dynamic menus
  * use the publisher-prepared numbered question vocabulary.
  */
-import { DEFINE_CAPABILITY_TOOL, WRITE_ROWS_TOOL } from "@spellkave/tool-authoring";
+import { DEFINE_CAPABILITY_TOOL, WRITE_ROWS_TOOL } from "@spellkave/author-tools";
 import { SPEECH_TRACE_KIND_ID } from "../../srd-ids.ts";
 import { classCreationData } from "../data";
 import { DIALOG_CHOOSE_CAPABILITY_ID, DIALOG_NICHE_ID } from "../dialog/ids";

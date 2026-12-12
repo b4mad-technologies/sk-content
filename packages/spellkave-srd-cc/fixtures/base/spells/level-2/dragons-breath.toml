@@ -160,7 +160,7 @@ template_id = "srd/spell/dragons-breath/cast/success"
 [consequence_frame_writes.frame_write.ForEachActorInRadius]
 center_ref = "ActorSpatialRef"
 predicate_source = "actor.has_tag('srd.player_character') == false"
-shape_id = "core/area/cone"
+shape_id = "srd/area/cone"
 shape_params_json = '{"half_angle_deg":27,"range_m":4.572}'
 
 [[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
@@ -186,7 +186,7 @@ template_id = "srd/spell/dragons-breath/cast/success"
 [consequence_frame_writes.frame_write.ForEachActorInRadius]
 center_ref = "ActorSpatialRef"
 predicate_source = "actor.has_tag('srd.monster') && actor.stat('srd/hp') <= 0"
-shape_id = "core/area/cone"
+shape_id = "srd/area/cone"
 shape_params_json = '{"half_angle_deg":27,"range_m":4.572}'
 
 [[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
@@ -203,7 +203,7 @@ template_id = "srd/spell/dragons-breath/cast/success"
 [consequence_frame_writes.frame_write.ForEachActorInRadius]
 center_ref = "ActorSpatialRef"
 predicate_source = "actor.has_tag('srd.player_character') && actor.stat('srd/hp') <= 0"
-shape_id = "core/area/cone"
+shape_id = "srd/area/cone"
 shape_params_json = '{"half_angle_deg":27,"range_m":4.572}'
 
 [[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]

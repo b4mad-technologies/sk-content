@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { loadBundleChainDetailed } from "@spellkave/world-author";
+import { loadBundleChainDetailed } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import { armorWeightClass } from "../../chapters/equipment/armor-units";

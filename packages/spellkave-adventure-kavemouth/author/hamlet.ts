@@ -6,7 +6,7 @@
  */
 import { planMetrics, planPins } from "./lib/layouts.ts";
 import { GRAPHS } from "./lib/ids.ts";
-import { GRAPH_SCALE_M, HAMLET_NODE_CELLS } from "./lib/outdoor-h3.ts";
+import { GRAPH_SCALE_M } from "./lib/outdoor-h3.ts";
 import { footprintFromCells, type GraphSlice, placeGraph } from "./lib/place.ts";
 
 const HAMLET_MAP = planMetrics("hamlet");
@@ -49,7 +49,6 @@ export function hamlet(): GraphSlice {
 			name: p.name,
 			x: p.x,
 			y: p.y,
-			cell_res10: HAMLET_NODE_CELLS[p.local],
 			description: NODE_DESCRIPTIONS[p.local],
 			...footprintFromCells(
 				p.footprint,

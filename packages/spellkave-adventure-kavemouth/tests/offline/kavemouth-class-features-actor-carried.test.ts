@@ -4,7 +4,7 @@
 // anchors either class-feature niche.
 import { join } from "node:path";
 
-import { loadFlattened } from "@spellkave/world-author";
+import { loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 
 import {

@@ -569,7 +569,7 @@ describe("Spells (L6) still-deferred package forms", () => {
 			const rendered = fixture("base/spells/level-2/misty-step.toml");
 			expect(rendered).toContain("RelocateEntity");
 			expect(rendered).toContain("TargetSpatialRef");
-			expect(rendered).toContain("core/distance_to_actor_mm");
+			expect(rendered).toContain("target.distance_to_actor_mm");
 		},
 	);
 });

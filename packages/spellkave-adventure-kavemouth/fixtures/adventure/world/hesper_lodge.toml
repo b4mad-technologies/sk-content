@@ -294,20 +294,24 @@ blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A gamekeeper's cottage in a forest clearing — porch, hearth, and a loft under the eaves."
 display_name = "Hesper's Lodge"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 12.0
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = "kavemouth/region"
 place_graph_id = "kavemouth/hesper_lodge"
+placement_node_id = ""
 substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A narrow forest path opens onto the lodge clearing, needles soft underfoot."
 display_name = "Forest Path"
 extent_params_json = '{"extent_m":3.048,"extent_x_m":3.048,"extent_y_m":3.048,"extent_z_m":1.5}'
@@ -325,9 +329,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A packed-earth clearing ringed by tall pines, the lodge at its heart."
 display_name = "Lodge Clearing"
 extent_params_json = '{"radius_m":7.62,"radius_x_m":7.62,"radius_y_m":6.858,"radius_z_m":1.5}'
@@ -345,9 +349,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A rough porch with a woodpile and a pair of muddy boots by the door."
 display_name = "Lodge Porch"
 extent_params_json = '{"extent_m":4.572,"extent_x_m":4.572,"extent_y_m":2.286,"extent_z_m":1.5}'
@@ -365,9 +369,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The main room of the lodge — table, racks of tools, and a smell of pine resin."
 display_name = "Main Room"
 extent_params_json = '{"extent_m":6.096,"extent_x_m":6.096,"extent_y_m":3.81,"extent_z_m":1.5}'
@@ -385,9 +389,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A stone hearth still warm, a kettle hanging empty over ash."
 display_name = "Hearth"
 extent_params_json = '{"extent_m":3.81,"extent_x_m":3.048,"extent_y_m":3.81,"extent_z_m":1.5}'
@@ -405,9 +409,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A low sleeping loft under the eaves, blankets folded neat."
 display_name = "Sleeping Loft"
 extent_params_json = '{"extent_m":3.81,"extent_x_m":3.81,"extent_y_m":3.81,"extent_z_m":1.5}'
@@ -425,9 +429,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "A lean-to woodshed stacked with split oak."
 display_name = "Woodshed"
 extent_params_json = '{"extent_m":3.81,"extent_x_m":3.81,"extent_y_m":3.81,"extent_z_m":1.5}'
@@ -445,9 +449,9 @@ substrate_id = "outdoor"
 
 [[place_nodes]]
 bundle_id = "kavemouth"
-cell_res10 = 622215095456956415
-cell_res4 = 595193501273030655
-cell_res7 = 608704296581595135
+cell_res10 = 0
+cell_res4 = 0
+cell_res7 = 0
 description = "The tree line at the clearing's edge, where the forest closes in again."
 display_name = "Tree Line"
 extent_params_json = '{"extent_m":4.572,"extent_x_m":4.572,"extent_y_m":4.572,"extent_z_m":1.5}'

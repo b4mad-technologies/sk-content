@@ -155,6 +155,8 @@ template_id = "srd/spell/bane/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/baned"
 description = "A harmful spell effect that weakens your efforts. While it lasts, your attacks and attempts to resist danger are less reliable."
 display_name = "Bane"

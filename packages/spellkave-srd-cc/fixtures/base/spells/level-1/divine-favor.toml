@@ -129,6 +129,8 @@ template_id = "srd/spell/divine-favor/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/divine-favor"
 description = "A magical blessing empowers your attacks for a short time, causing your weapon strikes to deal extra radiant damage."
 display_name = "Divine Favor"

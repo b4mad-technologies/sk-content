@@ -341,13 +341,17 @@ blueprint_id = ""
 bundle_id = "kavemouth"
 description = "A goblin lair in the hills, joined by a tunnel to the chief's hideout deeper in the rock."
 display_name = "Goblin Warren"
+elevation_component_id = "elevation"
 is_ephemeral_instance = false
 metres_per_unit = 1.5240000486373901
 origin_cell_res10 = 0
 origin_cell_res4 = 0
 origin_cell_res7 = 0
+origin_east_m = 0.0
+origin_north_m = 0.0
 parent_graph_id = "kavemouth/region"
 place_graph_id = "kavemouth/goblin_warren"
+placement_node_id = ""
 substrate_id = "indoor"
 
 [[place_nodes]]

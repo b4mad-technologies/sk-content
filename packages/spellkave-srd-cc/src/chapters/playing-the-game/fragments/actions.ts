@@ -1,4 +1,4 @@
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterUnitSummary } from "../../chapter-types";
 import { driveUnitFragment, type VerbCall } from "../../verb-runner";

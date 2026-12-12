@@ -66,7 +66,7 @@
 // regardless of any bundle, the offline validator treats them as always
 // visible (`spellkave_schema::CORE_DISTANCE_METRIC_IDS`, MF-VAL-332), and
 // growing the closed `DistanceMetricShape` behind them is §17 K-5 server
-// territory. `srd/combat-grid/standard-10x10` names `core/metric/chebyshev`
+// territory. `srd/combat-grid/standard-10x10` names `srd/metric/chebyshev`
 // (SRD 5.2: every grid step is 5 ft) — referencing the existing kernel
 // vocabulary as-is, never a `core` bundle dependency.
 //
@@ -101,8 +101,8 @@ import { FIXTURES_DIR } from "../../pipeline";
 
 const KERNEL_AREA_SHAPE_ID_CARVE_OUT = [
 	"core/area/sphere",
-	"core/area/cone",
-	"core/area/line",
+	"srd/area/cone",
+	"srd/area/line",
 	"core/area/cube",
 	"core/area/node_ball",
 ] as const;
@@ -135,7 +135,7 @@ const KERNEL_SPATIAL_FACT_CARVE_OUT = [
  * as its own pinned list like the area shapes above. */
 const KERNEL_DISTANCE_METRIC_ID_CARVE_OUT = [
 	"core/metric/euclidean",
-	"core/metric/chebyshev",
+	"srd/metric/chebyshev",
 	"core/metric/manhattan",
 ] as const;
 
@@ -229,8 +229,8 @@ describe("self-sufficiency (AGENTS.md, ledger/archive/general-decisions.md's 202
 	it("the KNOWN_AREA_SHAPE_IDS carve-out is exactly the 5 strings server/src/spatial/vocabulary.rs:87-93 seeds (no broader drift)", () => {
 		expect(KERNEL_AREA_SHAPE_ID_CARVE_OUT).toEqual([
 			"core/area/sphere",
-			"core/area/cone",
-			"core/area/line",
+			"srd/area/cone",
+			"srd/area/line",
 			"core/area/cube",
 			"core/area/node_ball",
 		]);
@@ -251,7 +251,7 @@ describe("self-sufficiency (AGENTS.md, ledger/archive/general-decisions.md's 202
 	it("the distance-metric carve-out is exactly the 3 ids server/src/spatial/distance_metric.rs's CORE_DISTANCE_METRICS seeds (no broader drift)", () => {
 		expect(KERNEL_DISTANCE_METRIC_ID_CARVE_OUT).toEqual([
 			"core/metric/euclidean",
-			"core/metric/chebyshev",
+			"srd/metric/chebyshev",
 			"core/metric/manhattan",
 		]);
 	});

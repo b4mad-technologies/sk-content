@@ -1,5 +1,5 @@
 import path from "node:path";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { describe, expect, it } from "vitest";
 import { equipmentRecipe } from "../../../../spellkave-adventure-runtime/src/dm/creation/equipment-plan.ts";
 

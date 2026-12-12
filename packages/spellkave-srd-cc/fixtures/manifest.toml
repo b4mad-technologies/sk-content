@@ -24651,6 +24651,9 @@ path = "base/playing-the-game/level.toml"
 path = "base/playing-the-game/action-economy.toml"
 
 [[include]]
+path = "base/playing-the-game/vocabulary.toml"
+
+[[include]]
 path = "base/playing-the-game/armor-class.toml"
 
 [[include]]

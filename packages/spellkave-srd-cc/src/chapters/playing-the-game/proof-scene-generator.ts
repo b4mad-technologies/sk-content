@@ -1,4 +1,4 @@
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import { driveSrdScene, renderManifestRoot } from "../verb-runner";
 import { PROOF_BUNDLE_ROW } from "./proof-scene";

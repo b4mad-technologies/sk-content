@@ -19,9 +19,9 @@ import {
 	type AuthorToolContext,
 	type AuthorWorkspace,
 	queryToolDef,
-} from "@spellkave/tool-authoring";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { bindTool } from "@spellkave/tool-runtime";
+} from "@spellkave/author-tools";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { bindTool } from "@spellkave/tool-contracts/runtime";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
 	OBJECT_INTERACTION_CHANNEL_ID,
@@ -454,11 +454,12 @@ describe("Combat-arena proof (Slice B, ledger/designs/combat-arena-proof.md)", (
 		]);
 	});
 
-	it("never references core/* vocabulary in the blueprint row (self-sufficiency: bare node_ball elsewhere, no core edge template here either)", () => {
+	it("references no core/* vocabulary in the blueprint row except the cube cell shape the SDK hardcodes (self-sufficiency: no core edge template here)", () => {
 		const blueprintCall = COMBAT_ARENA_GRID_CALLS.find(
 			(call) => call.label === "proof-combat-arena-blueprint",
 		);
-		expect(JSON.stringify(blueprintCall?.params)).not.toContain("core/");
+		const json = JSON.stringify(blueprintCall?.params).replaceAll("core/area/cube", "");
+		expect(json).not.toContain("core/");
 	});
 
 	it("authors a dedicated arena staging node, distinct from the shared proof cell", async () => {

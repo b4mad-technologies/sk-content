@@ -31,7 +31,7 @@
 // character-creation.md`'s addendum): the proof HERO is tagged with the
 // Soldier background and receives its concrete grants — see
 // `proof-scene/calls/identity.ts`'s own header for the exact rows.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import {
 	type ChapterReaderProseResult,
@@ -568,7 +568,7 @@ async function buildTraitsFragment(target?: AuthorTarget): Promise<{
 						// Hook facts: event detail + core/entity_id + statuses only —
 						// do NOT read resource stats here (UnknownField → fail closed).
 						detail_filter_source: [
-							`$event.detail.entity_id == target.stat('core/entity_id')`,
+							`$event.detail.entity_id == target.entity_id`,
 							`$event.detail.resource_id == 'srd/hp'`,
 							`$event.detail.new_value <= 0`,
 						].join(" && "),

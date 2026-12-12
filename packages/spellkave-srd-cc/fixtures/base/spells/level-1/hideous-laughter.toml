@@ -155,6 +155,8 @@ template_id = "srd/spell/hideous-laughter/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/hideous-laughter"
 description = "You fall prone and cannot stand while laughter overwhelms you. The effect ends when it expires, you take damage, or something rouses you."
 display_name = "Hideous Laughter"

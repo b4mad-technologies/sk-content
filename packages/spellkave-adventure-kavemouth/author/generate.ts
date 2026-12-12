@@ -12,8 +12,8 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { driveManifestScene } from "@spellkave/adventure-runtime/dm/lib";
-import { inspectManifest, renderSchemaManifest } from "@spellkave/world-author";
+import { driveManifestScene, localInvocation } from "@spellkave/adventure-runtime/dm/lib";
+import { inspectManifest, renderSchemaManifest } from "@spellkave/world-manifest";
 import { parse as parseToml } from "smol-toml";
 import { renderManifestRoot } from "../../spellkave-srd-cc/src/chapters/verb-runner";
 import { FIXTURES_DIR } from "../../spellkave-srd-cc/src/pipeline";
@@ -111,7 +111,7 @@ async function main(): Promise<void> {
 	// for why a straight `createLocalAuthorTarget(FIXTURES_DIR/"dm")` can't
 	// resolve `dm`'s own `depends_on = ["srd"]`).
 	const target = kavemouthAuthorTarget(FIXTURES_DIR);
-	const adventureToml = await driveManifestScene(buildAdventure(target), target);
+	const adventureToml = await driveManifestScene(buildAdventure(target), localInvocation(), target);
 	// H3 origin/cells + parent_graph_id + portal cell_anchor come from author_place / link_places.
 	const inspected = inspectManifest(adventureToml).manifest as Record<string, unknown>;
 	const all = asRowTables(inspected);

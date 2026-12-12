@@ -44,7 +44,7 @@ const _GENESIS_REDIRECT_ANCHOR =
  * finding #38, `ledger/findings.md`): each modifier's `applies_to` must
  * resolve against that row WITHIN this call's own isolated workspace
  * (MF-VAL-225, Fatal) — a DIFFERENT chapter's (`equipment/index.ts`) own
- * workspace already authors it, but `@spellkave/tool-authoring`'s
+ * workspace already authors it, but `@spellkave/author-tools`'s
  * target-augmentation mechanism (`VALIDATION_AUGMENT_KINDS`,
  * `authoring-verbs.ts`) does NOT cover `modifier_target_definitions` — only
  * `resource_definitions`/`entity_definitions`/`object_state_definitions`/

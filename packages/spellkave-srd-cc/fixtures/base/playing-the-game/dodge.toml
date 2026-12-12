@@ -45,6 +45,8 @@ template_id = "srd/dodge/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/dodging/dex-save"
 description = "While you are Dodging, you have advantage on Dexterity saving throws."
 display_name = "Dodging: Dexterity Save Advantage"
@@ -60,6 +62,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/dodging"
 description = "While this lasts, attacks against you are less likely to hit, and you have an edge on Dexterity saving throws. It ends at the start of your next turn."
 display_name = "Dodging"

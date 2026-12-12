@@ -1012,6 +1012,8 @@ display_name = "Armor of Shadows"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/bardic-inspiration"
 description = "You have an inspiration die from a bard. You can spend it after an ability check to gain a brief bonus to that check."
 display_name = "Bardic Inspiration (banked die)"
@@ -1027,6 +1029,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/innate-sorcery"
 description = "A magical state that lasts until the start of your next turn."
 display_name = "Innate Sorcery"
@@ -1042,6 +1046,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/metamagic-careful"
 description = "You have prepared Careful Spell for your next spell that calls for saving throws. When you cast it, chosen allies automatically succeed on their saving throws against that spell."
 display_name = "Metamagic: Careful Spell (armed)"
@@ -1057,6 +1063,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/bardic-inspiration-spent-boost"
 description = "You have a bonus from a spent Bardic Inspiration die. Add it to one ability check, attack roll, or saving throw before the start of your next turn."
 display_name = "Bardic Inspiration Die (spent)"
@@ -1072,6 +1080,8 @@ suppresses_capability_while_active = []
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/mage-armor"
 description = "While it lasts, your Armor Class gains a +3 bonus. It ends when its duration expires or the magic is dismissed."
 display_name = "Mage Armor"

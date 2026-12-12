@@ -3,7 +3,7 @@
 // per-chapter flag AGENTS.md's "Where things go" table calls for: whether
 // this chapter has moved past identity-only content into authored
 // mechanic/behavior rows.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 
 import type { ChapterReaderProseResult, ReaderSubjectAttachment } from "../compendium-metadata";
 import type { ChapterSlice, ChapterUnitSummary } from "./chapter-types";
@@ -122,6 +122,7 @@ export const CHAPTERS: readonly ChapterEntry[] = [
 					"base/playing-the-game/skills.toml": output.skillsToml,
 					"base/playing-the-game/level.toml": output.levelToml,
 					"base/playing-the-game/action-economy.toml": output.actionEconomyToml,
+					"base/playing-the-game/vocabulary.toml": output.vocabularyToml,
 					"base/playing-the-game/armor-class.toml": output.armorClassToml,
 					"base/playing-the-game/heroic-inspiration.toml": output.heroicInspirationToml,
 					"base/playing-the-game/macros.toml": output.macrosToml,

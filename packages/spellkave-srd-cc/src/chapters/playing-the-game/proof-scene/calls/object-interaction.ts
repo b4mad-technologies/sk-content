@@ -110,9 +110,10 @@ export const OBJECT_INTERACTION_DEFINITION_CALLS: readonly VerbCall[] = [
 
 export const OBJECT_INTERACTION_SCENE_CALLS: readonly VerbCall[] = [
 	{
-		toolName: "spellkave_place_entity",
+		toolName: "spellkave_place",
 		label: "proof-interactable-lever-placement",
 		params: {
+			as: "entity",
 			bundle: PROOF_BUNDLE_ID,
 			kind: "item",
 			at: PROOF_PLACE_NODE_ID,

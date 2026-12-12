@@ -1,5 +1,5 @@
 /** Physical starting-kit recipe, resolved from the same authored catalog as the wizard. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	resolveEquipmentComponent,
 	startingEquipmentSelection,

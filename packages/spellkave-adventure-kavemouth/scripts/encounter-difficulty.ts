@@ -99,7 +99,7 @@ export function encounterDifficulty() {
 	// Consume actual generator placements, including Q1 and the entry Warden,
 	// rather than the inventory prose or quest kill-XP summary lists.
 	for (const call of [...q1Rats(), ...encounters(), ...cryptFight(), ...combatantOccupancy()]) {
-		if (call.toolName !== "spellkave_place_actor") continue;
+		if (call.toolName !== "spellkave_place" || call.params.as !== "actor") continue;
 		const params = call.params as Row;
 		const def = String(params.entity_def);
 		if (!def.startsWith("srd/creature/")) throw new Error(`Uncatalogued actor ${def}`);

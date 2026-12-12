@@ -494,7 +494,7 @@ describe("Martial L1-4 — findingGaps for known substrate limits", () => {
 				"When attack conditions are met, weapon damage includes the Sneak Attack dice ladder.",
 			observed:
 				"Dedicated srd/attack/sneak-attack (pattern mastery-gated-attack-variant) adds Nd6 when " +
-				"core/resolution_roll_modifier == 1 OR peers_near_target(srd.faction., 1524, incapacitated) >= 1; " +
+				"actor.resolution_roll_modifier == 1 OR peers_near_target(srd.faction., 1524, incapacitated) >= 1; " +
 				"once-per-turn via sneak-attack-expended@turn_start (L12a2 / sk-609b.12.1 K-A).",
 			impact: "Rogue L1 flagship damage feature is live on the dedicated shallow action.",
 			references: [
@@ -507,7 +507,7 @@ describe("Martial L1-4 — findingGaps for known substrate limits", () => {
 		() => {
 			const sa = readFixture("base/playing-the-game/sneak-attack.toml");
 			expect(sa).toContain('action_id = "srd/attack/sneak-attack"');
-			expect(sa).toContain("core/resolution_roll_modifier");
+			expect(sa).toContain("actor.resolution_roll_modifier");
 			expect(sa).toContain("peers_near_target");
 			expect(sa).toContain("srd/condition/sneak-attack-expended");
 			expect(sa).toContain("srd/rogue/sneak-attack-dice");

@@ -4,8 +4,8 @@
  * `srd.creature` grants, what `srd/takes-turn` expands to); keeping the
  * relative import here keeps that cross-package coupling to a single line.
  */
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { FIXTURES_DIR } from "../../../spellkave-srd-cc/src/pipeline";
 
 type Row = Record<string, unknown>;

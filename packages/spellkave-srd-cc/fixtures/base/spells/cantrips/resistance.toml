@@ -143,6 +143,8 @@ template_id = "srd/spell/resistance/cast/affordance"
 
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/spell/resistance"
 description = "You take reduced damage from a specified source while this condition lasts."
 display_name = "Resistance"

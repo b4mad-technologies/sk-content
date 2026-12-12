@@ -3,7 +3,7 @@
 // one SRD-owned ui.affordance_group {group:combat} attachment. Grounded in
 // the capability column from the canonical manifest loader, not a path/name
 // heuristic or a parallel TOML parser.
-import { inspectManifest, loadFlattened } from "@spellkave/world-author";
+import { inspectManifest, loadFlattened } from "@spellkave/world-manifest";
 import { describe, expect, it } from "vitest";
 import { FIXTURES_DIR } from "../../pipeline";
 import {

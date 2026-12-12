@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
 import { describe, expect, it } from "vitest";
 import { advancementMetadataGapsByClass } from "../../chapters/classes/advancement-metadata-units";
 import { dmGrantCatalog } from "../../chapters/classes/dm-act-catalog";

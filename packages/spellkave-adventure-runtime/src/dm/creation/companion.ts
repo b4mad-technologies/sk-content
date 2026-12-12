@@ -5,7 +5,7 @@
  * fixture deltas avoid duplicate state seeds in one apply (MF-VAL-270).
  */
 
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type CandidatePlacement,
 	type CreationStarterKit,
@@ -92,9 +92,10 @@ export function renderCompanionCreation(
 	const placeCalls: VerbCall[] = [
 		config.bundleHeaderCall(),
 		{
-			toolName: "spellkave_place_actor",
+			toolName: "spellkave_place",
 			label: `place-${config.classSlug}-companion`,
 			params: {
+				as: "actor",
 				bundle: config.bundle,
 				kind: "npc",
 				entity_def: placement.entityDefId,

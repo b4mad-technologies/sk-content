@@ -1,5 +1,5 @@
 /** Source-backed equipment menus. Physical identity and proficiency stay distinct. */
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import { startingEquipmentChoices } from "../data/starting-equipment.ts";
 import { DIALOG_SLOT_COUNT } from "../dialog/ids.ts";
 import type { CreationDraftState, CreationPick } from "./draft-state";

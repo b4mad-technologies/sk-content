@@ -47,6 +47,8 @@ resource_definition_id = "srd/spellcasting_mod"
 value_kind = "int"
 [[condition_definitions]]
 bundle_id = "srd"
+claim_contended_outcome_id = ""
+claim_lock = false
 condition_definition_id = "srd/condition/concentrating"
 description = "You are maintaining a spell effect that requires your focus. When you take damage, make a Constitution saving throw or lose this condition and end the effects it supports."
 display_name = "Concentrating"
@@ -60,7 +62,7 @@ stacking_rule = "srd/stacking/single"
 suppresses_capability_while_active = []
 
 [[condition_definitions.hooks]]
-detail_filter_source = "$event.detail.entity_id == target.stat('core/entity_id') && $event.detail.resource_id == 'srd/hp' && $event.detail.delta < 0"
+detail_filter_source = "$event.detail.entity_id == target.entity_id && $event.detail.resource_id == 'srd/hp' && $event.detail.delta < 0"
 event_kind = "Layer2.ResourceDelta"
 expression_source = "invoke_outcome_graph('srd/concentration/check')"
 

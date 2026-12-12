@@ -54,7 +54,7 @@
 //   gap on saves).
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { type AuthorTarget, routeDamage } from "@spellkave/tool-authoring";
+import { type AuthorTarget, routeDamage } from "@spellkave/author-tools";
 
 import { CACHE_MARKDOWN_DIR } from "../../markdown/paths.ts";
 import type { ChapterUnitSummary } from "../chapter-types.ts";

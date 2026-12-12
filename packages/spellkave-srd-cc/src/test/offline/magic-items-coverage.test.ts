@@ -373,7 +373,7 @@ describe("Magic Items (Potion catalog & consumables) executable coverage", () =>
 				"[consequence_frame_writes.frame_write.RemoveItem.source.TargetItem]",
 			);
 			expect(consume).toContain(
-				"predicate_source = \"target.has_niche('srd.consumable') && target.has_niche('core/owned')\"",
+				"predicate_source = \"target.has_niche('srd.consumable') && target.owned\"",
 			);
 
 			const toml = fixture("base/magic-items/consumables-potion-of-healing.toml");

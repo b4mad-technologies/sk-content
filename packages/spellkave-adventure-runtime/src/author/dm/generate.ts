@@ -18,8 +18,8 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { createLocalAuthorTarget } from "@spellkave/tool-node/authoring";
-import { withRootApplyset } from "@spellkave/world-author";
+import { createLocalAuthorTarget } from "@spellkave/author-tools/node/authoring";
+import { withRootApplyset } from "@spellkave/world-manifest";
 import { driveSrdScene } from "../../../../spellkave-srd-cc/src/chapters/verb-runner";
 import { FIXTURES_DIR } from "../../../../spellkave-srd-cc/src/pipeline";
 import { dmAldwin } from "./aldwin.ts";

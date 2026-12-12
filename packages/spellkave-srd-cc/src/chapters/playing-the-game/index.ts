@@ -1,6 +1,6 @@
 // Chapter generator: Playing the Game (SRD 5.2.1). Fragment builders live
 // beside their generated review units under ./fragments/.
-import type { AuthorTarget } from "@spellkave/tool-authoring";
+import type { AuthorTarget } from "@spellkave/author-tools";
 import {
 	type ChapterReaderProseResult,
 	type ReaderSubjectAttachment,
@@ -8,6 +8,7 @@ import {
 } from "../../compendium-metadata";
 import type { ChapterUnitSummary } from "../chapter-types";
 import { buildActionEconomyFragment } from "./fragments/action-economy";
+import { buildVocabularyFragment } from "./fragments/vocabulary";
 import { buildActionsFragment } from "./fragments/actions";
 import { buildArmorClassFragment } from "./fragments/armor-class";
 import { buildAttacksFragment } from "./fragments/attacks";
@@ -70,6 +71,7 @@ export interface PlayingTheGameOutput {
 	skillsToml: string;
 	levelToml: string;
 	actionEconomyToml: string;
+	vocabularyToml: string;
 	armorClassToml: string;
 	heroicInspirationToml: string;
 	macrosToml: string;
@@ -119,6 +121,7 @@ export async function generatePlayingTheGame(target?: AuthorTarget): Promise<Pla
 		skills,
 		level,
 		actionEconomy,
+		vocabulary,
 		armorClass,
 		heroicInspiration,
 		macros,
@@ -151,6 +154,7 @@ export async function generatePlayingTheGame(target?: AuthorTarget): Promise<Pla
 		buildSkillsFragment(),
 		buildLevelFragment(),
 		buildActionEconomyFragment(),
+		buildVocabularyFragment(),
 		buildArmorClassFragment(),
 		buildHeroicInspirationFragment(),
 		buildMacrosFragment(),
@@ -158,11 +162,11 @@ export async function generatePlayingTheGame(target?: AuthorTarget): Promise<Pla
 		buildConditionsFragment(target),
 		buildDeathSavesFragment(target),
 		buildGridFragment(target),
-		// Attack rows are wholly generator-owned. Build them in a fresh workspace:
-		// rendering against a prior target preserves stale write-only rows.
-		buildAttacksFragment(),
-		buildWeaponMasteryRidersFragment(),
-		buildSneakAttackFragment(),
+		// Attack rows are wholly generator-owned and render into a fresh workspace;
+		// the target only resolves the resources their formulas name.
+		buildAttacksFragment(target),
+		buildWeaponMasteryRidersFragment(target),
+		buildSneakAttackFragment(target),
 		buildDodgeFragment(target),
 		buildDashFragment(target),
 		buildPerceptionConditionsFragment(target),
@@ -198,6 +202,7 @@ export async function generatePlayingTheGame(target?: AuthorTarget): Promise<Pla
 		skillsToml: skills.toml,
 		levelToml: level.toml,
 		actionEconomyToml: actionEconomy.toml,
+		vocabularyToml: vocabulary.toml,
 		armorClassToml: armorClass.toml,
 		heroicInspirationToml: heroicInspiration.toml,
 		macrosToml: macros.toml,
@@ -235,6 +240,7 @@ export async function generatePlayingTheGame(target?: AuthorTarget): Promise<Pla
 			...skills.units,
 			...level.units,
 			...actionEconomy.units,
+			...vocabulary.units,
 			...armorClass.units,
 			...heroicInspiration.units,
 			...macros.units,
