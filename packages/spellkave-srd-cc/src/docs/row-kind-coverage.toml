@@ -256,7 +256,7 @@ note = "Kernel-registered, no authored rows yet."
 [[kinds]]
 kind = "extent_kind_definitions"
 surface = "page"
-note = "Kernel-registered, no authored rows yet."
+note = "Shared place-graph, party and bundle extent kinds are authored by srd."
 
 [[kinds]]
 kind = "object_state_definitions"
