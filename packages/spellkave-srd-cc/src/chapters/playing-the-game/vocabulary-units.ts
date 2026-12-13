@@ -11,6 +11,14 @@ import type { VerbCall } from "@spellkave/author-tools/node";
 
 export const VOCABULARY_ROWS: ReadonlyArray<readonly [string, ReadonlyArray<Record<string, unknown>>]> = [
 	[
+		"extent_kind_definitions",
+		[
+			{ kind_id: "place_graph", resolution_shape: "PlaceGraph", bundle_id: "srd", description: "Grants scoped to a place graph." },
+			{ kind_id: "party", resolution_shape: "Party", bundle_id: "srd", description: "Grants scoped to a party." },
+			{ kind_id: "bundle", resolution_shape: "Bundle", bundle_id: "srd", description: "Grants scoped to a content bundle." },
+		],
+	],
+	[
 		"coordinate_kind_definitions",
 		[
 			{
@@ -287,6 +295,7 @@ export const VOCABULARY_ROWS: ReadonlyArray<readonly [string, ReadonlyArray<Reco
 export const FRONTIER_CAPABILITY_IDS: readonly string[] = ["frontier.read_hidden","frontier.read_internal","frontier.spawn_entity_definition","frontier.despawn","frontier.set_state","frontier.transfer","frontier.afflict","frontier.inscribe","frontier.open_session","frontier.impersonate","frontier.apply_manifest","frontier.prune","frontier.drive","frontier.pace_time"];
 
 export const VOCABULARY_KEYS: Readonly<Record<string, readonly string[]>> = {
+	"extent_kind_definitions": ["kind_id"],
 	"coordinate_kind_definitions": [
 		"coordinate_kind_id"
 	],

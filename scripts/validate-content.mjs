@@ -10,6 +10,7 @@ import {
   validate_manifest_toml,
 } from "@spellkave/validate-wasm";
 import { parse, stringify } from "smol-toml";
+import { checkExtentKindReferences } from "./lib/extent-kind-references.mjs";
 
 const packages = resolve(dirname(fileURLToPath(import.meta.url)), "../packages");
 
@@ -85,6 +86,7 @@ for (const [root, dependencies] of roots) {
   const check = dependencies.length === 0
     ? combined
     : `${schemaDirective}\n${stringify(merged)}`;
+  checkExtentKindReferences(merged, relative(packages, root));
   const diagnostics = JSON.parse(validate_manifest_toml(check));
   const fatal = diagnostics.filter(({ severity }) => severity === "fatal");
   const label = relative(packages, root);

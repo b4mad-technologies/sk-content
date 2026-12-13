@@ -170,6 +170,24 @@ description = "King-move distance: max(|dx|, |dy|) cells. Every straight or diag
 metric_id = "srd/metric/chebyshev"
 metric_shape = "Chebyshev"
 
+[[extent_kind_definitions]]
+bundle_id = "srd"
+description = "Grants scoped to a place graph."
+kind_id = "place_graph"
+resolution_shape = "PlaceGraph"
+
+[[extent_kind_definitions]]
+bundle_id = "srd"
+description = "Grants scoped to a party."
+kind_id = "party"
+resolution_shape = "Party"
+
+[[extent_kind_definitions]]
+bundle_id = "srd"
+description = "Grants scoped to a content bundle."
+kind_id = "bundle"
+resolution_shape = "Bundle"
+
 [[niche_definitions]]
 bundle_id = "srd"
 description = "An authored place where an actor may leave a generic mark."
