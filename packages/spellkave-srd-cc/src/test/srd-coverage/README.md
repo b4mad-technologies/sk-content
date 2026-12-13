@@ -1,9 +1,11 @@
 # Executable SRD evidence: fresh-session recipe
 
 The test declaration is the record; generated Markdown is only a projection.
-Never add a status row, finding array, or parallel unit checklist. Start at
-`ledger/STATUS.md`, follow a generated entry to its
-test, and keep new evidence beside the closest stable assertion.
+Never add a status row, finding array, or parallel unit checklist.
+`ledger/STATUS.md` is not kept in this repository and is not an output of the
+retained `reporter.ts`, which writes per-chapter `ledger/<chapter>.md` reports.
+Start with the test declarations under `src/test/offline/`, and keep new
+evidence beside the closest stable assertion.
 
 ## Read the states literally
 
