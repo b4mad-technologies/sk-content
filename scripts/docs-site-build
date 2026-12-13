@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import { buildInfo, readGit } from '@spellkave/docs-theme/build';
-import { root, catalog, linkTarget, pageFile, route, slug } from './lib/docs-site.mjs';
+import { root, catalog, linkTarget, privateLinkDefects, pageFile, route, slug } from './lib/docs-site.mjs';
 
 const revision = buildInfo(root).revision;
 const routeForSearch = (source) => { const path = route(source); return path.endsWith('/') ? path : path + '.html'; };
@@ -26,6 +26,8 @@ try {
  run(process.execPath, ['scripts/docs-content', '--check']);
  const entries = catalog();
  const tracked = new Set(readGit(root, ['ls-files', '-z']).split('\0').filter(Boolean));
+ assert.deepEqual([...tracked].filter((file) => file.endsWith('.md')).flatMap((file) =>
+   privateLinkDefects(file, readFileSync(join(root, file), 'utf8'))), [], 'Private repository link checks');
  const md = new MarkdownIt({ html: true });
  const parsed = new Map(entries.map((entry) => [entry.source, md.parse(entry.body, {})]));
  const anchors = new Map([...parsed].map(([source, tokens]) => {

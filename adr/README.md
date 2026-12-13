@@ -19,3 +19,12 @@ access to that repository.
 | --- | --- | --- |
 | [0096](0096-runtime-rendered-dm-content.md) | Runtime-Rendered DM Content from a Typed Component Library | Active |
 | [0115](0115-adventure-package-cut.md) | Adventure package cut — srd-cc is the ruleset compiler; each adventure is `spellkave-adventure-<slug>` | Active |
+
+## Private repository links
+
+The moved records retain links to the private repositories
+`b4mad-technologies/sk-server`, `b4mad-technologies/sk-meta`,
+`b4mad-technologies/sk-npc-host`, `b4mad-technologies/sk-operations`, and the
+old monorepo `b4arena/spellkave`. These targets are not reachable by outside
+readers; GitHub returns 404 without repository access. The links are kept as
+part of the historical record.
