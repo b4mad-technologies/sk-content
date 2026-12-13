@@ -12,6 +12,28 @@ export const qualities = new Set(['tested', 'origin', 'unverified', 'historical'
 export const pageFile = (file) => file.replace(/(^|\/)README\.md$/, '$1index.md');
 export const route = (file) => '/' + pageFile(file).replace(/\.md$/, '').replace(/(^|\/)index$/, '$1');
 export const slug = (value) => value.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+const privateRepositories = new Set([
+  'b4mad-technologies/sk-server',
+  'b4mad-technologies/sk-meta',
+  'b4mad-technologies/sk-npc-host',
+  'b4mad-technologies/sk-operations',
+  'b4arena/spellkave',
+]);
+// Frozen records may retain their original links; new Markdown files may not.
+const privateLinkRecords = new Set([
+  'adr/0096-runtime-rendered-dm-content.md',
+  'adr/0115-adventure-package-cut.md',
+]);
+export function privateLinkDefects(source, text) {
+  if (privateLinkRecords.has(source)) return [];
+  const defects = [];
+  // Scan source text so reference links, autolinks and HTML links are covered too.
+  for (const match of text.matchAll(/(?:https?:)?\/\/github\.com\/([^\s/<>"'`()[\]?#]+\/[^\s/<>"'`()[\]?#]+)/gi)) {
+    const repository = match[1].toLowerCase().replace(/\.git$/, '');
+    if (privateRepositories.has(repository)) defects.push(`${source}: private repository link ${match[0]} (only moved ADRs may retain these links; see adr/README.md)`);
+  }
+  return defects;
+}
 export function frontmatter(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
   const fields = {};
