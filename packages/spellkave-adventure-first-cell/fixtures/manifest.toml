@@ -12,6 +12,10 @@ depends_on = []
 default_extent_shape_id = "first_cell/pool_extent"
 default_extent_params_json = '{"extent_m": 1.0}'
 
+# Declare only the runtime's seat marker, without importing the SRD bundle.
+[[bundles.tag_prefixes]]
+prefix = "srd.player_character"
+
 [[coordinate_kind_definitions]]
 bundle_id = "first_cell"
 coordinate_kind_id = "first_cell/local"
@@ -58,6 +62,13 @@ place_node_id = "first_cell/pool_graph/pool"
 bundle_id = "first_cell"
 entity_key = "first_cell/cell"
 name = "Cell"
+
+# Runtime seat admission requires this exact tag; it does not load SRD rules.
+[[entity_tag]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+tag = "srd.player_character"
+source = "manifest"
 
 [[resource_definitions]]
 bundle_id = "first_cell"

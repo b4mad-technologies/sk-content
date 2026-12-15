@@ -1,8 +1,8 @@
 ---
 title: "First Cell fixture"
-summary: "Validate a standalone cell that feeds itself from ambient food."
+summary: "Validate a standalone cell and check the prerequisites for its player seat."
 kind: guide
-audience: [author, developer]
+audience: [author, developer, player]
 quality: unverified
 tags: [content, fixture, validation]
 ---
@@ -10,11 +10,17 @@ tags: [content, fixture, validation]
 # First Cell
 
 [The manifest](./fixtures/manifest.toml) defines one pool without exits and one
-player-controlled cell. It owns its vocabulary and has no bundle dependencies.
+cell offered as a player seat. It defines its feeding vocabulary and has no
+bundle dependencies.
 Food is always available in the water; there is no separate food entity,
 timer or reproduction rule. Energy is an integer from zero to one, explicitly
 seeded at zero. The cell receives the `first_cell/feed` capability directly.
 Player-seat assignment is a runtime operation and is not embedded in the fixture.
+The body carries `srd.player_character`, the exact tag required by the runtime
+seat catalog and claim admission. `kind = "player"` alone does not offer a seat.
+The bundle declares only that compatibility tag prefix; it does not load SRD
+content or obtain capabilities from SRD. The test-only second cell carries the
+same marker so it can also be offered in the isolated negative setup.
 
 Feed Self uses an actor-provided niche and a self-only action. Both discovery
 eligibility and action resolution require the feeding capability and energy
@@ -27,9 +33,24 @@ pnpm run validate
 pnpm --filter @spellkave/adventure-first-cell test
 ```
 
+With released `sk` CLI 0.7.1 and bindings 4.3.0, these read-only commands
+also work offline from the repository root:
+
+```sh
+sk --version
+sk --format json validate packages/spellkave-adventure-first-cell/fixtures/manifest.toml --bundle
+sk --format json inspect packages/spellkave-adventure-first-cell/fixtures/manifest.toml --bundle
+sk --format json --target packages/spellkave-adventure-first-cell/fixtures explore summary --tag srd.player_character --source local
+```
+
+Require zero validation diagnostics, one entity, one actor, one entity-tag row,
+and an instance tag count of one. This proves an authored offer, not a stored
+body or an available live seat. The fixture has no identity bindings, role
+bindings or tag-based capability grants.
+
 The validator checks this manifest on its own. The tests check local vocabulary
-references and discovery wiring, execute the authored predicates and delta with
-`@spellkave/validate-wasm`, and validate the isolated
+references, the seat marker and discovery wiring, execute the authored predicates
+and delta with `@spellkave/validate-wasm`, and validate the isolated
 [other-actor overlay](./tests/offline/other-actor.toml). The overlay adds another hungry cell
 with the same feeding capability; it is not part of the one-cell fixture.
 
@@ -47,3 +68,51 @@ checks do not prove these world assertions. A full reserve must cause refusal;
 a successful second action with a clamped value is insufficient. Verify stored
 state after each action and use fresh context for the repeat. Run the cross-actor
 case separately with both cells hungry so fullness cannot mask a targeting error.
+
+## Player seat prerequisite
+
+Use a distinct signed-in player who is authorized to reach the intended world.
+The owner applies the standalone bundle; the player needs control of the cell,
+not an author role. Confirm the runtime body and its seat before attempting to
+play. The seat's `actor_id` is the claim identifier; its `entity_id` is the body
+identifier used by PLAYER tools. Do not substitute the authored key
+`first_cell/cell` or assume that these numeric IDs are equal.
+
+CLI 0.7.1 has no `sk` command to list or claim seats. `--actor` selects an
+already controlled body; it does not claim a seat or grant rights. The released
+guides `sk docs playable-seats` and `sk docs client/identity-and-seats --full`
+describe the separate seat read and claim contract. A seat client must confirm
+an embodied, unclaimed offer, claim its actor as `primary` using the player's
+identity, and read back that player's binding and controlled location. A second
+identity must be refused once the cell is held. Do not use author bindings or
+an owner profile to stand in for the separate player. This missing `sk` step
+prevents a complete CLI-only walkthrough here.
+
+Once the player has that binding and a player connection profile, set
+`PLAYER_PROFILE` to its name and `CELL_BODY_ID` to the confirmed runtime body ID.
+These commands use flags checked against released help; their world results
+remain unverified:
+
+```sh
+sk --format json --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" orient
+sk --format json --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" self_states --kind state --state-prefix first_cell/energy
+sk --format json --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulation_context --action-ids first_cell/feed
+```
+
+Require the pool, the cell, energy zero and the Feed Self syntax. Set
+`SELF_TARGET_REF` to the observed typed self target, `entity:<body-id>`, with
+the same body ID. Then attempt one meal and read the stored state:
+
+```sh
+sk --format json --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --target-ref "$SELF_TARGET_REF" --action-id first_cell/feed
+sk --format json --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" self_states --kind state --state-prefix first_cell/energy
+```
+
+Require a successful world evaluation and energy one. Refresh
+`manipulation_context`, repeat the same typed attempt and read `self_states`
+again. Require a world refusal and energy still one, even if discovery no
+longer presents the action. CLI exit 2 denotes a world rejection; exit 1 is a
+usage or infrastructure error and cannot prove the rule. Keep the receipt and
+evaluation evidence: an unchanged clamped reserve alone does not prove refusal.
+No hosted claim, discovery, feeding result or independent reader pass is
+established by these offline checks.

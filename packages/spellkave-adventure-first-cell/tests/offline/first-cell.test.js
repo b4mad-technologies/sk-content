@@ -80,6 +80,21 @@ describe("first_cell standalone content", () => {
     expect(write.actor).toBe("Actor");
   });
 
+  it("offers the cell through the runtime seat tag without prebinding a player", () => {
+    // The seat catalog and new runtime claims require this exact tag on the
+    // actor's body (or its definition); kind = "player" is insufficient.
+    expect(manifest.entity_tag).toEqual([{
+      bundle_id: "first_cell",
+      entity_key: manifest.actors[0].entity_key,
+      tag: "srd.player_character",
+      source: "manifest",
+    }]);
+    expect(manifest.actor_identities ?? []).toEqual([]);
+    expect(manifest.role_bindings ?? []).toEqual([]);
+    expect(manifest.tag_capability_grant ?? []).toEqual([]);
+    expect(manifest.bundles[0].tag_prefixes).toEqual([{ prefix: "srd.player_character" }]);
+  });
+
   it("executes authored hunger predicates and the +1 delta with real Wasm DSL evaluation", () => {
     for (const expression of [affordance.predicate_source, action.resolution_predicate_source]) {
       expect(evaluate(expression, "predicate", facts(0))).toEqual({ type: "Bool", value: true });
@@ -98,6 +113,7 @@ describe("first_cell standalone content", () => {
     expect(negative.entities).toHaveLength(2);
     expect(negative.actors).toHaveLength(2);
     for (const { entity_key } of negative.actors) {
+      expect(negative.entity_tag).toContainEqual(expect.objectContaining({ entity_key, tag: "srd.player_character" }));
       expect(negative.object_state).toContainEqual(expect.objectContaining({ entity_key, state_id: write.resource, value_int: 0 }));
       expect(negative.actor_capabilities).toContainEqual(expect.objectContaining({ actor_entity_key: entity_key, capability_id: action.required_capability }));
     }

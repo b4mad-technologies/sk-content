@@ -11,6 +11,12 @@ bundle_id = "first_cell"
 entity_key = "first_cell/other_cell"
 name = "Other Cell"
 
+[[entity_tag]]
+bundle_id = "first_cell"
+entity_key = "first_cell/other_cell"
+tag = "srd.player_character"
+source = "manifest"
+
 [[object_state]]
 bundle_id = "first_cell"
 entity_key = "first_cell/other_cell"
