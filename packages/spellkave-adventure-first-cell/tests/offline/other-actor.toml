@@ -11,6 +11,12 @@ bundle_id = "first_cell"
 entity_key = "first_cell/other_cell"
 name = "Other Cell"
 
+[[actor_spatial_locations]]
+bundle_id = "first_cell"
+entity_key = "first_cell/other_cell"
+place_node_id = "first_cell/pool_graph/pool"
+selection_path = "manifest:first_cell/other_cell"
+
 [[entity_tag]]
 bundle_id = "first_cell"
 entity_key = "first_cell/other_cell"

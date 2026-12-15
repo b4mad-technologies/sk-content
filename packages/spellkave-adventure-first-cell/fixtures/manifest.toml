@@ -63,6 +63,13 @@ bundle_id = "first_cell"
 entity_key = "first_cell/cell"
 name = "Cell"
 
+# Entity placement alone does not establish an actor's scene position.
+[[actor_spatial_locations]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+place_node_id = "first_cell/pool_graph/pool"
+selection_path = "manifest:first_cell/cell"
+
 # Runtime seat admission requires this exact tag; it does not load SRD rules.
 [[entity_tag]]
 bundle_id = "first_cell"
