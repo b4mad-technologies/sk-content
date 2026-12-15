@@ -54,6 +54,34 @@ and delta with `@spellkave/validate-wasm`, and validate the isolated
 [other-actor overlay](./tests/offline/other-actor.toml). The overlay adds another hungry cell
 with the same feeding capability; it is not part of the one-cell fixture.
 
+## Initial position
+
+The cell declares both `entities.place_node_id` and an
+`actor_spatial_locations` row at `first_cell/pool_graph/pool`. The first is
+the entity's authored placement; the second supplies the actor's initial
+spatial position used by scene readers. The isolated second cell declares
+both too. Released CLI 0.7.1 documents this pair in `sk place --help`:
+`--as actor` writes the entity, actor and spatial-location rows to scratch.
+The fixture includes those rows directly and needs no separate placement call.
+
+The runtime's manifest application
+resolves each spatial row's authored entity key, checks the node and stores
+the position. An inspected native scene regression
+shows why the distinction matters: an entity placement without a spatial
+position leaves location views empty even after player binding. An existing
+owner-only placement operation supplies the position as a positive control,
+after which the bound player's location views contain the cell. The unbound
+owner still has no player scene. Seat binding alone does not place the body.
+
+The offline regression requires a spatial row matching each actor's entity
+placement and validates both setups. It failed before the rows were added.
+This verifies the authored input against the supported runtime path; it does
+not execute the changed manifest in a world or prove a player's scene. Keep
+the world discovery TODO until that separate evidence exists. For an already
+populated world, have its owner review the stored position and supported
+application path before making a change; these offline checks authorize no
+reapply or relocation.
+
 | Input | Offline evidence | Required world behavior |
 | --- | --- | --- |
 | Hungry cell feeds itself | Eligibility and resolution predicates return true; delta evaluates to 1 | Store energy 0 → 1 |

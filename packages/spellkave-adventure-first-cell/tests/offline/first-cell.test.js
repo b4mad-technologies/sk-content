@@ -80,6 +80,17 @@ describe("first_cell standalone content", () => {
     expect(write.actor).toBe("Actor");
   });
 
+  it("authors the cell's initial spatial position as well as its entity placement", () => {
+    // Runtime scene readers need actor_spatial_locations; entities.place_node_id
+    // alone creates an entity placement and leaves the bound player's scene empty.
+    expect(manifest.actor_spatial_locations).toEqual([{
+      bundle_id: "first_cell",
+      entity_key: manifest.actors[0].entity_key,
+      place_node_id: manifest.entities[0].place_node_id,
+      selection_path: "manifest:first_cell/cell",
+    }]);
+  });
+
   it("offers the cell through the runtime seat tag without prebinding a player", () => {
     // The seat catalog and new runtime claims require this exact tag on the
     // actor's body (or its definition); kind = "player" is insufficient.
@@ -112,7 +123,13 @@ describe("first_cell standalone content", () => {
     const negative = parse(`${source}\n${overlay}`);
     expect(negative.entities).toHaveLength(2);
     expect(negative.actors).toHaveLength(2);
+    expect(negative.actor_spatial_locations).toHaveLength(2);
     for (const { entity_key } of negative.actors) {
+      const entity = negative.entities.find((row) => row.entity_key === entity_key);
+      expect(negative.actor_spatial_locations).toContainEqual({
+        bundle_id: "first_cell", entity_key, place_node_id: entity.place_node_id,
+        selection_path: `manifest:${entity_key}`,
+      });
       expect(negative.entity_tag).toContainEqual(expect.objectContaining({ entity_key, tag: "srd.player_character" }));
       expect(negative.object_state).toContainEqual(expect.objectContaining({ entity_key, state_id: write.resource, value_int: 0 }));
       expect(negative.actor_capabilities).toContainEqual(expect.objectContaining({ actor_entity_key: entity_key, capability_id: action.required_capability }));
