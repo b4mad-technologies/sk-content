@@ -1,0 +1,111 @@
+import { readFileSync } from "node:fs";
+import { parse, stringify } from "smol-toml";
+import {
+  evaluate_dsl_expression_json,
+  validate_manifest_toml,
+} from "@spellkave/validate-wasm";
+import { describe, expect, it } from "vitest";
+
+const source = readFileSync(new URL("../../fixtures/first_cell/manifest.toml", import.meta.url), "utf8");
+const overlay = readFileSync(new URL("../../fixtures/first_cell/other-actor.toml", import.meta.url), "utf8");
+const manifest = parse(source);
+const action = manifest.action_definitions[0];
+const affordance = manifest.affordance_templates[0];
+const write = manifest.consequence_frame_writes[0].frame_write.ModifyResource;
+const directive = source.split("\n")[0];
+const diagnostics = (text) => JSON.parse(validate_manifest_toml(text));
+const facts = (energy, capability = true) => ({
+  actor: {
+    stat: { "first_cell/energy": energy },
+    has_capability: { "first_cell/feed": capability },
+  },
+});
+function evaluate(expression, kind, input) {
+  const result = JSON.parse(evaluate_dsl_expression_json(expression, kind, JSON.stringify(input), "[]", source));
+  expect(result.ok, JSON.stringify(result)).toBe(true);
+  expect(result.draws).toEqual([]);
+  return result.value;
+}
+
+describe("first_cell standalone content", () => {
+  it("validates without another bundle or bootstrap manifest", () => {
+    expect(manifest.bundles).toHaveLength(1);
+    expect(manifest.bundles[0].depends_on).toEqual([]);
+    expect(diagnostics(source)).toEqual([]);
+  });
+
+  it("declares local spatial and feeding vocabulary", () => {
+    const node = manifest.place_nodes[0];
+    const graph = manifest.place_graphs[0];
+    const substrate = manifest.substrate_definitions[0];
+    expect(node.place_graph_id).toBe(graph.place_graph_id);
+    expect(graph.anchor_node_id).toBe(node.node_id);
+    expect([node.substrate_id, graph.substrate_id]).toEqual([substrate.substrate_id, substrate.substrate_id]);
+    expect(substrate.coordinate_kind_id).toBe(manifest.coordinate_kind_definitions[0].coordinate_kind_id);
+    expect(manifest.bundles[0].default_extent_shape_id).toBe(manifest.area_shape_definitions[0].shape_id);
+    expect(affordance.niche_id).toBe(manifest.niche_definitions[0].niche_id);
+    expect(affordance.capability_id).toBe(manifest.capability_definitions[0].capability_id);
+    expect(action.required_capability).toBe(affordance.capability_id);
+    expect(write.resource).toBe(manifest.resource_definitions[0].resource_definition_id);
+    expect(manifest.object_state_definitions[0].state_id).toBe(write.resource);
+  });
+
+  it.each(["capability_definitions", "resource_definitions", "substrate_definitions"])(
+    "rejects removal of %s through the project validator", (collection) => {
+      const broken = `${directive}\n${stringify({ ...manifest, [collection]: [] })}`;
+      expect(diagnostics(broken).some(({ severity }) => severity === "fatal")).toBe(true);
+    },
+  );
+
+  it("seeds one player cell in one pool with integer energy zero", () => {
+    expect(manifest.entities).toHaveLength(1);
+    expect(manifest.actors).toHaveLength(1);
+    expect(manifest.place_nodes).toHaveLength(1);
+    expect(manifest.place_edges ?? []).toEqual([]);
+    expect(manifest.entities[0]).toMatchObject({ kind: "player", entity_key: manifest.actors[0].entity_key, place_node_id: manifest.place_nodes[0].node_id });
+    expect(manifest.object_state).toEqual([expect.objectContaining({ entity_key: manifest.entities[0].entity_key, state_id: write.resource, value_int: 0 })]);
+    expect(manifest.resource_definitions[0]).toMatchObject({ value_kind: "int", min_value: 0, max_value: 1, initial_value: 0 });
+    expect(manifest.actor_capabilities).toEqual([expect.objectContaining({ actor_entity_key: manifest.entities[0].entity_key, capability_id: action.required_capability })]);
+    expect(action.cost_time_ms).toBe(0);
+    expect(manifest.session_definitions ?? []).toEqual([]);
+  });
+
+  it("wires actor-provided discovery to a self-only action and its consequence", () => {
+    expect(manifest.niche_definitions[0].provider).toBe("actor");
+    expect(action).toMatchObject({ self_eligible: true, self_only: true, resolution_mode: "Deterministic" });
+    expect(manifest.outcome_templates[0]).toMatchObject({ outcome_template_id: affordance.outcome_template_id, manipulation_action_id: action.action_id });
+    expect(action.on_success).toBe(manifest.consequence_templates[0].template_id);
+    expect(manifest.consequence_frame_writes).toHaveLength(1);
+    expect(manifest.consequence_frame_writes[0].template_id).toBe(action.on_success);
+    expect(write.actor).toBe("Actor");
+  });
+
+  it("executes authored hunger predicates and the +1 delta with real Wasm DSL evaluation", () => {
+    for (const expression of [affordance.predicate_source, action.resolution_predicate_source]) {
+      expect(evaluate(expression, "predicate", facts(0))).toEqual({ type: "Bool", value: true });
+      // A fresh input at full energy must fail, even though a resource clamp could hide a second write.
+      expect(evaluate(expression, "predicate", facts(1))).toEqual({ type: "Bool", value: false });
+      expect(evaluate(expression, "predicate", facts(0, false))).toEqual({ type: "Bool", value: false });
+    }
+    expect(evaluate(write.delta_source, "int", facts(0))).toEqual({ type: "Int", value: 1 });
+    // Outcome eligibility is compiled as a predicate by world dispatch.
+    expect(evaluate(manifest.outcome_templates[0].outcome_expression_source, "predicate", facts(0))).toEqual({ type: "Bool", value: true });
+  });
+
+  it("validates a separate negative setup with two hungry capable actors", () => {
+    expect(diagnostics(`${source}\n${overlay}`)).toEqual([]);
+    const negative = parse(`${source}\n${overlay}`);
+    expect(negative.entities).toHaveLength(2);
+    expect(negative.actors).toHaveLength(2);
+    for (const { entity_key } of negative.actors) {
+      expect(negative.object_state).toContainEqual(expect.objectContaining({ entity_key, state_id: write.resource, value_int: 0 }));
+      expect(negative.actor_capabilities).toContainEqual(expect.objectContaining({ actor_entity_key: entity_key, capability_id: action.required_capability }));
+    }
+  });
+
+  // The installed offline API evaluates expressions, not world operations.
+  // These require a real dispatcher and datastore; no local substitute is used.
+  it.todo("discovers the self target from a player seat through world views");
+  it.todo("commits the first meal from 0 to 1 and refuses a fresh repeat with stored energy unchanged");
+  it.todo("denies another capable actor targeting the hungry cell and leaves both stored reserves at zero");
+});
