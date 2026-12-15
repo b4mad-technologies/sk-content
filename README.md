@@ -42,6 +42,9 @@ The package manifests name the SDK packages at 0.3.1 and the
 validator and authoring Wasm packages at 3.1.2. The SRD,
 Adventure Runtime and Kavemouth packages link within this workspace.
 
+The standalone [First Cell fixture](fixtures/first_cell/README.md) defines its own
+vocabulary and exercises feeding eligibility without adventure dependencies.
+
 ## Authoring
 
 The SRD cache contains pinned input hashes. Fixture generators and the

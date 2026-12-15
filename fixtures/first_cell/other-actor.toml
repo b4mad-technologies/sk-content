@@ -1,0 +1,25 @@
+# Negative-test overlay only; append to manifest.toml in an isolated world.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/other_cell"
+kind = "player"
+name = "Other Cell"
+place_node_id = "first_cell/pool_graph/pool"
+
+[[actors]]
+bundle_id = "first_cell"
+entity_key = "first_cell/other_cell"
+name = "Other Cell"
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/other_cell"
+state_id = "first_cell/energy"
+source_template_id = ""
+value_int = 0
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/other_cell"
+capability_id = "first_cell/feed"
+source = "manifest"
