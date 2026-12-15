@@ -36,6 +36,18 @@ importers:
         specifier: 3.5.30
         version: 3.5.30(typescript@5.9.3)
 
+  packages/spellkave-adventure-first-cell:
+    devDependencies:
+      '@spellkave/validate-wasm':
+        specifier: 3.1.2
+        version: 3.1.2
+      smol-toml:
+        specifier: 1.9.1
+        version: 1.9.1
+      vitest:
+        specifier: 3.2.6
+        version: 3.2.6(@types/node@24.12.4)(tsx@4.23.15)
+
   packages/spellkave-adventure-kavemouth:
     dependencies:
       '@spellkave/adventure-runtime':

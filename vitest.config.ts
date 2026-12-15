@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 // The offline content tests compile whole SRD chapters; some take longer
@@ -5,6 +6,6 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	test: {
 		testTimeout: 60_000,
-		setupFiles: ["./vitest.setup.ts"],
+		setupFiles: [fileURLToPath(new URL("./vitest.setup.ts", import.meta.url))],
 	},
 });

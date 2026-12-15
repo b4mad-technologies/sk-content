@@ -6,8 +6,8 @@ import {
 } from "@spellkave/validate-wasm";
 import { describe, expect, it } from "vitest";
 
-const source = readFileSync(new URL("../../fixtures/first_cell/manifest.toml", import.meta.url), "utf8");
-const overlay = readFileSync(new URL("../../fixtures/first_cell/other-actor.toml", import.meta.url), "utf8");
+const source = readFileSync(new URL("../../fixtures/manifest.toml", import.meta.url), "utf8");
+const overlay = readFileSync(new URL("./other-actor.toml", import.meta.url), "utf8");
 const manifest = parse(source);
 const action = manifest.action_definitions[0];
 const affordance = manifest.affordance_templates[0];

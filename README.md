@@ -1,12 +1,13 @@
 # Spellkave content
 
-Executable fifth-edition SRD rules and two example adventures for Spellkave's
+Executable fifth-edition SRD rules and example adventures for Spellkave's
 manifest language 1.0.0. The authored material is licensed under CC BY 4.0.
 See [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md) for the code licence,
 third-party credits and source changes.
 
 | Bundle | Entry point | Dependencies |
 | --- | --- | --- |
+| [First Cell](packages/spellkave-adventure-first-cell/README.md) | `packages/spellkave-adventure-first-cell/fixtures/manifest.toml` | — |
 | SRD | `packages/spellkave-srd-cc/fixtures/manifest.toml` | — |
 | Shared DM | `packages/spellkave-srd-cc/fixtures/dm/manifest.toml` | SRD |
 | Kavemouth | `packages/spellkave-adventure-kavemouth/fixtures/adventure.manifest.toml` | SRD, Shared DM |
@@ -41,9 +42,6 @@ matching world API release.
 The package manifests name the SDK packages at 0.3.1 and the
 validator and authoring Wasm packages at 3.1.2. The SRD,
 Adventure Runtime and Kavemouth packages link within this workspace.
-
-The standalone [First Cell fixture](fixtures/first_cell/README.md) defines its own
-vocabulary and exercises feeding eligibility without adventure dependencies.
 
 ## Authoring
 
