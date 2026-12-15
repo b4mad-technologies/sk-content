@@ -88,6 +88,8 @@ describe("first_cell standalone content", () => {
       expect(evaluate(expression, "predicate", facts(0, false))).toEqual({ type: "Bool", value: false });
     }
     expect(evaluate(write.delta_source, "int", facts(0))).toEqual({ type: "Int", value: 1 });
+    // Outcome eligibility is compiled as a predicate by world dispatch.
+    expect(evaluate(manifest.outcome_templates[0].outcome_expression_source, "predicate", facts(0))).toEqual({ type: "Bool", value: true });
   });
 
   it("validates a separate negative setup with two hungry capable actors", () => {

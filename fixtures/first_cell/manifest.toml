@@ -120,7 +120,7 @@ bundle_id = "first_cell"
 outcome_template_id = "first_cell/feed/outcome"
 display_name = "Feed Self"
 manipulation_action_id = "first_cell/feed"
-outcome_expression_source = "true"
+outcome_expression_source = "1 == 1"
 
 [[action_definitions]]
 bundle_id = "first_cell"
