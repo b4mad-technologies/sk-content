@@ -2,7 +2,10 @@
   "groups": ["Start here","Guides","Concepts","Reference","Language","Behaviour","Decisions","Agent skills","Maintainers","Content","Status"],
   "rules": [
     {"path":"docs/site.md","group":"Guides"},
-    {"path":"fixtures/first_cell/README.md","group":"Guides"},
+    {"path":"AGENTS.md","group":"Maintainers"},
+    {"path":"packages/AGENTS.md","group":"Maintainers"},
+    {"path":"scripts/AGENTS.md","group":"Maintainers"},
+    {"path":"packages/spellkave-adventure-first-cell/README.md","group":"Guides"},
     {"path":"LICENSE.md","group":"Reference"},
     {"path":"LICENSES/PolyForm-Shield-1.0.0.md","group":"Reference"},
     {"path":"NOTICE.md","group":"Reference"},

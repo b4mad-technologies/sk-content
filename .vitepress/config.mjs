@@ -78,5 +78,9 @@ export default {
  // Let the shared theme render its Status component while all repository Markdown stays non-executable.
  transformHtml(html, id, context) { return shared.transformHtml(html, id, context); },
  themeConfig: { ...shared.themeConfig, nav: [{ text: 'Start here', link: '/' }, ...shared.themeConfig.nav], search: { provider: 'local' } },
- buildEnd({ outDir }) { writeCorpus({ root, outDir, corpus }); }
+ buildEnd({ outDir }) {
+   writeCorpus({ root, outDir, corpus });
+   // Preserve the published guide URL after moving the adventure into packages/.
+   writeFileSync(join(outDir, '_redirects'), '/fixtures/first_cell/ /packages/spellkave-adventure-first-cell/ 301\n');
+ }
 };

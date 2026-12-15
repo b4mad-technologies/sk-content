@@ -1,0 +1,16 @@
+{
+  "name": "@spellkave/adventure-first-cell",
+  "version": "0.0.0",
+  "private": true,
+  "description": "First Cell standalone adventure and offline tests.",
+  "type": "module",
+  "license": "(CC-BY-4.0 AND PolyForm-Shield-1.0.0)",
+  "scripts": {
+    "test": "vitest run tests/offline"
+  },
+  "devDependencies": {
+    "@spellkave/validate-wasm": "3.1.2",
+    "smol-toml": "1.9.1",
+    "vitest": "3.2.6"
+  }
+}

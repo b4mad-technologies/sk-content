@@ -9,7 +9,7 @@ tags: [content, fixture, validation]
 
 # First Cell
 
-[The manifest](./manifest.toml) defines one pool without exits and one
+[The manifest](./fixtures/manifest.toml) defines one pool without exits and one
 player-controlled cell. It owns its vocabulary and has no bundle dependencies.
 Food is always available in the water; there is no separate food entity,
 timer or reproduction rule. Energy is an integer from zero to one, explicitly
@@ -24,13 +24,13 @@ Run the existing offline checks from the repository root:
 
 ```sh
 pnpm run validate
-pnpm exec vitest run scripts/lib/first-cell.test.js
+pnpm --filter @spellkave/adventure-first-cell test
 ```
 
 The validator checks this manifest on its own. The tests check local vocabulary
 references and discovery wiring, execute the authored predicates and delta with
 `@spellkave/validate-wasm`, and validate the isolated
-[other-actor overlay](./other-actor.toml). The overlay adds another hungry cell
+[other-actor overlay](./tests/offline/other-actor.toml). The overlay adds another hungry cell
 with the same feeding capability; it is not part of the one-cell fixture.
 
 | Input | Offline evidence | Required world behavior |
