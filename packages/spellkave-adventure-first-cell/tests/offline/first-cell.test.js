@@ -142,3 +142,22 @@ describe("first_cell standalone content", () => {
   it.todo("commits the first meal from 0 to 1 and refuses a fresh repeat with stored energy unchanged");
   it.todo("denies another capable actor targeting the hungry cell and leaves both stored reserves at zero");
 });
+
+it("keeps the optional public reader separate from the playable applyset", () => {
+  const text = readFileSync(new URL("../../fixtures/visitor.toml", import.meta.url), "utf8");
+  const visitor = parse(text);
+  expect(diagnostics(text)).toEqual([expect.objectContaining({
+    code: "MF-VAL-379", path: "role_definitions", severity: "warning",
+  })]);
+  expect(visitor.applyset).not.toBe(manifest.applyset);
+  expect(Object.keys(visitor).sort()).toEqual([
+    "applyset", "area_shape_definitions", "bundles", "role_definitions", "schema_version",
+  ]);
+  expect(visitor.bundles).toHaveLength(1);
+  expect(visitor.bundles[0].bundle_id).toBe("first_cell_observation");
+  expect(visitor.role_definitions).toEqual([expect.objectContaining({
+    role_id: "first_cell_observation/visitor",
+    bundle_id: visitor.bundles[0].bundle_id,
+    capability_ids: [],
+  })]);
+});
