@@ -144,3 +144,19 @@ usage or infrastructure error and cannot prove the rule. Keep the receipt and
 evaluation evidence: an unchanged clamped reserve alone does not prove refusal.
 No hosted claim, discovery, feeding result or independent reader pass is
 established by these offline checks.
+
+## Optional public observation
+
+[The visitor manifest](./fixtures/visitor.toml) adds a dedicated role in
+its own bundle and applyset. It contains no player seat, binding, actor
+or gameplay capability. Apply it separately so adding the role to a populated
+world does not require reapplying the cell or its initial energy.
+
+A compatible world module and explicit operator configuration are also
+required. The role alone publishes nothing. An operator can pair
+`first_cell_observation/visitor` with its bundle `first_cell_observation`
+and choose the public scope. Anyone can read an enabled view. The offline
+test checks the manifest and role, without connecting to a hosted world.
+
+Validation reports `MF-VAL-379` because adding a role requires appropriate
+authoring authority even when its capability list is empty.

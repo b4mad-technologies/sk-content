@@ -1,0 +1,26 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+applyset = "first_cell_observation"
+
+[[bundles]]
+bundle_id = "first_cell_observation"
+author = "Spellkave contributors"
+display_name = "First Cell observation"
+version = "1.0.0"
+description = "Optional public reader role for First Cell."
+depends_on = []
+default_extent_shape_id = "first_cell_observation/extent"
+default_extent_params_json = '{"extent_m": 1.0}'
+
+[[area_shape_definitions]]
+bundle_id = "first_cell_observation"
+shape_id = "first_cell_observation/extent"
+geometry = "Cube"
+parameter_schema_json = '{"extent_m":"f32"}'
+
+[[role_definitions]]
+role_id = "first_cell_observation/visitor"
+bundle_id = "first_cell_observation"
+display_name = "First Life"
+description = "Public observer with no gameplay capabilities."
+capability_ids = []
