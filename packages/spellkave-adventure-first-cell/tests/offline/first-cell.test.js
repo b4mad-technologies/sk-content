@@ -87,6 +87,27 @@ describe("first_cell standalone content", () => {
     expect(manifest.session_definitions ?? []).toEqual([]);
   });
 
+  it("adds only a new place to the pool graph without opening a route", () => {
+    const text = readFileSync(new URL("../../fixtures/shaded-shallow.toml", import.meta.url), "utf8");
+    const delta = parse(text);
+    expect(Object.keys(delta).sort()).toEqual(["place_nodes", "schema_version"]);
+    expect(delta.schema_version).toBe(manifest.schema_version);
+    expect(delta.place_nodes).toHaveLength(1);
+    const [shallow] = delta.place_nodes;
+    const [pool] = manifest.place_nodes;
+    expect(shallow).toMatchObject({
+      bundle_id: pool.bundle_id,
+      place_graph_id: pool.place_graph_id,
+      substrate_id: pool.substrate_id,
+      local_id: "shaded_shallow",
+      node_id: pool.place_graph_id + "/shaded_shallow",
+    });
+    expect(shallow.node_id).not.toBe(pool.node_id);
+    expect(shallow.local_id).not.toBe(pool.local_id);
+    const combined = { ...manifest, place_nodes: [...manifest.place_nodes, shallow] };
+    expect(diagnostics(`${directive}\n${stringify(combined)}`)).toEqual([]);
+  });
+
   it("wires actor-provided discovery to a self-only action and its consequence", () => {
     expect(manifest.niche_definitions[0].provider).toBe("actor");
     expect(action).toMatchObject({ self_eligible: true, self_only: true, resolution_mode: "Deterministic" });

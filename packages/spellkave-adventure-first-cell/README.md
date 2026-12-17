@@ -26,6 +26,9 @@ Feed Self uses an actor-provided niche and a self-only action. Both discovery
 eligibility and action resolution require the feeding capability and energy
 below one. The success consequence adds one energy to the acting cell.
 
+After the base manifest, [Shaded Shallow](./fixtures/shaded-shallow.toml) adds
+one place beside the Pool, and the next chapter opens the way there.
+
 Run the existing offline checks from the repository root:
 
 ```sh
