@@ -1,48 +1,20 @@
-import { readFileSync } from "node:fs";
-import { parse, stringify } from "smol-toml";
 import { evaluate_dsl_expression_json, validate_manifest_toml } from "@spellkave/validate-wasm";
 import { expect, it } from "vitest";
 
-const fixture = (name) => parse(readFileSync(new URL(`../../fixtures/${name}.toml`, import.meta.url), "utf8"));
-const base = fixture("manifest");
-const shallow = fixture("shaded-shallow");
-const visitor = fixture("visitor");
-const delta = fixture("currents");
+import { base, chapter } from "./chapters.js";
+
+const { delta, world, source, checkAdditions } = chapter("currents");
 const graph = "first_cell/pool_graph";
 const pool = graph + "/pool";
 const vent = graph + "/warm_vent";
 const shade = graph + "/shaded_shallow";
 
 it("adds only new rows, including a second capability on the same actor", () => {
-  const keys = {
-    place_nodes: ["node_id"],
-    place_edges: ["edge_key"],
-    capability_definitions: ["capability_id"],
-    niche_definitions: ["niche_id"],
-    spatial_niche_attachments: ["place_edge_id", "niche_id"],
-    outcome_templates: ["outcome_template_id"],
-    affordance_templates: ["template_id"],
-    movement_defaults: ["bundle_id"],
-    actor_capabilities: ["actor_entity_key", "capability_id"],
-  };
-  expect(Object.keys(delta).sort()).toEqual(["schema_version", ...Object.keys(keys)].sort());
-  expect(delta.schema_version).toBe(base.schema_version);
-  for (const [table, fields] of Object.entries(keys)) {
-    const rows = [base, shallow, visitor, delta].flatMap((part) => part[table] ?? []);
-    const ids = rows.map((row) => fields.map((field) => row[field]).join("|"));
-    expect(new Set(ids).size, table).toBe(rows.length);
-    expect(delta[table]).toHaveLength(table === "place_edges" ? 4 : 1);
-    for (const row of delta[table]) expect(row.bundle_id).toBe("first_cell");
+  checkAdditions();
+  for (const [table, rows] of Object.entries(delta)) {
+    if (table !== "schema_version") expect(rows).toHaveLength(table === "place_edges" ? 4 : 1);
   }
 });
-
-const world = structuredClone(base);
-for (const part of [shallow, delta]) {
-  for (const [table, rows] of Object.entries(part)) {
-    if (table !== "schema_version") (world[table] ??= []).push(...rows);
-  }
-}
-const source = "#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json\n" + stringify(world);
 
 it("validates the accumulated adventure and maps both round trips with no shortcut", () => {
   expect(JSON.parse(validate_manifest_toml(source))).toEqual([]);

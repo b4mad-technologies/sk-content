@@ -177,6 +177,36 @@ ones. Only rules that ask for this niche use it. The offline checks validate
 the combined inputs, compare row identities, check the routes and evaluate
 the movement predicate with mocked capability and niche facts.
 
+## Food particles
+
+Apply [Food particles](./fixtures/particles.toml) once after Currents.
+The Cell can now store three energy. Its individual bound overrides the
+original maximum of one, which still appears in the resource description.
+Feed Self still filters plain water only below one. Absorb takes a whole
+particle and adds one energy up to three. The delta leaves stored energy alone.
+
+At authoring time the drift table chose where five flecks landed. The
+offline test replays entropy values 0 through 4 in file order. Each draw
+gives the x coordinate of a place. Four flecks settled in the east under
+the stone and one in the west among the bubbles. No clock or regrowth
+supplies more. Save some for the next swimmer.
+
+Start with one energy in the Pool. Swim east and inspect `sk scene`.
+Use a fleck's numeric entity ID from that scene as `FLECK_ID` and the
+player profile and body from the seat instructions above.
+
+```sh
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/absorb --target-ref "entity:$FLECK_ID"
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" self_states --kind state --state-prefix first_cell/energy
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" scene
+```
+
+The fleck disappears and energy rises to two. At three, an attempt on a
+remaining fleck must fail. From the empty Pool, a fleck in the shallow
+is out of reach even with room to feed. Check the fleck and energy after
+each refusal. The server uses a claim condition on the particle during
+absorption. No lasting condition or new energy state is needed.
+
 ## Optional public observation
 
 [The visitor manifest](./fixtures/visitor.toml) adds a dedicated role in

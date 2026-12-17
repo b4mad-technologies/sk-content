@@ -21,12 +21,14 @@ const playtest = join(packages, "spellkave-adventure-playtest-mini/fixtures");
 const firstCell = join(packages, "spellkave-adventure-first-cell/fixtures");
 const cellRoot = join(firstCell, "manifest.toml");
 const shallow = join(firstCell, "shaded-shallow.toml");
+const currents = join(firstCell, "currents.toml");
 const srdRoot = join(srd, "manifest.toml");
 const dmRoot = join(srd, "dm/manifest.toml");
 const roots = new Map([
   [cellRoot, []],
   [shallow, [cellRoot]],
-  [join(firstCell, "currents.toml"), [cellRoot, shallow]],
+  [currents, [cellRoot, shallow]],
+  [join(firstCell, "particles.toml"), [cellRoot, shallow, currents]],
   [srdRoot, []],
   [dmRoot, [srdRoot]],
   [join(kavemouth, "fixtures/adventure.manifest.toml"), [srdRoot, dmRoot]],
