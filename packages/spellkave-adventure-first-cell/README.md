@@ -25,13 +25,13 @@ sk node start "$name" --backend local --port 29180 &&
 
 [The rebuild script](./author/rebuild.mjs) accepts a local publisher profile.
 It checks for tick zero, no authored entities and no bundles. It sends the
-base, visitor role, Shaded Shallow, Currents, Food particles, Sensing and
-Harm and shelter in that order. Each file commits separately. If a step
+base, visitor role, Shaded Shallow, Currents, Food particles, Sensing, Violet fleck
+and Harm and shelter in that order. Each file commits separately. If a step
 fails, inspect the partial world and start fresh with a new name. The script
 never resets a world. Stop the local node with `sk node stop "$name"` when
 finished. The visitor role alone enables no public access.
 
-A successful run ends with the Cell in the Pool, one unclaimed seat, five
+A successful run ends with the Cell in the Pool, one unclaimed seat, six
 flecks, zero energy, four integrity and zero base protection. The script
 prints the following evidence.
 
@@ -253,9 +253,14 @@ absorption. No lasting condition or new energy state is needed.
 
 ## Sensing
 
-[Sensing](./fixtures/sensing.toml) follows Food particles. From the Pool,
-sample the water coming from the stone. Use the player profile and body
-from the seat instructions.
+Apply [Sensing](./fixtures/sensing.toml) after Food particles. Once the Cell
+knows the original flecks in Shaded Shallow and is back in the Pool, apply
+[Violet fleck](./fixtures/violet-fleck.toml) once. A new particle drifts
+under the stone. A world with Sensing already applied needs only the new
+fleck file. If you rebuilt all chapters at once, both files are already in.
+
+From the Pool, sample the water coming from the stone. Use the player
+profile and body from the seat instructions.
 
 ```sh
 sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" sense_context
@@ -264,17 +269,25 @@ sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" sense --query-kind smell:
 
 Local sensing reaches one edge away. The Warm Vent is too far from the
 shallow to smell its food directly. Requesting Hidden visibility also
-fails. On a fresh world the first successful Local query from the Pool
-names the Gold, Green, Silver and Amber flecks in Shaded Shallow. If a
-swimmer has already eaten some, expect only the remaining flecks.
+fails. On CLI 0.8.0 the first successful smell after the new arrival
+names just **Violet fleck** if the Cell already knew the other flecks.
+Repeat the query and expect `nothing_new`. A Cell that has never visited or
+sensed the shallow can discover all five flecks together on a fresh rebuild.
 
-Use `sk orient` with the same profile and body to recall what the Cell
-learned. Memory can outlast the food. Use `sk scene` to see what is here
-now. The Cell is still in the Pool after smelling the shallow.
+Use `sk orient` to recall what the Cell learned. Memory can outlast the
+food. The Cell is still in the Pool. Swim east and find Violet fleck in
+`sk scene`. With less than three energy, use its numeric ID in the
+[Absorb command](#food-particles). At three energy the Cell can smell the
+fleck but cannot eat it. A refused attempt leaves it in the shallow.
+If the refusal mentions a misconfigured action, check the reserve first.
+At three energy this refusal is expected.
 
-The player readout was verified with SDK candidate `261ce117` on a local
-4.4.1 world. CLI 0.7.8 accepts the query but does not show the learned
-flecks.
+Two disposable worlds ran the released 4.4.1 modules with world-node
+4.4.1 and SDK checkout `261ce117` for local publication. CLI 0.8.0 with
+bindings 4.3.0 handled play. Both swimmers learned only Violet fleck,
+then nothing new. One ate it at two energy and reached three. The other
+already had three energy and Shelter applied. Its attempt left both
+the fleck and the reserve unchanged.
 
 ### Following a chemical trail
 
