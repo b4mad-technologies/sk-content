@@ -23,6 +23,7 @@ const cellRoot = join(firstCell, "manifest.toml");
 const shallow = join(firstCell, "shaded-shallow.toml");
 const currents = join(firstCell, "currents.toml");
 const particles = join(firstCell, "particles.toml");
+const sensing = join(firstCell, "sensing.toml");
 const srdRoot = join(srd, "manifest.toml");
 const dmRoot = join(srd, "dm/manifest.toml");
 const roots = new Map([
@@ -30,7 +31,8 @@ const roots = new Map([
   [shallow, [cellRoot]],
   [currents, [cellRoot, shallow]],
   [particles, [cellRoot, shallow, currents]],
-  [join(firstCell, "sensing.toml"), [cellRoot, shallow, currents, particles]],
+  [sensing, [cellRoot, shallow, currents, particles]],
+  [join(firstCell, "shelter.toml"), [cellRoot, shallow, currents, particles, sensing]],
   [srdRoot, []],
   [dmRoot, [srdRoot]],
   [join(kavemouth, "fixtures/adventure.manifest.toml"), [srdRoot, dmRoot]],
