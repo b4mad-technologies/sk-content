@@ -9,7 +9,7 @@
     "test": "vitest run tests/offline"
   },
   "devDependencies": {
-    "@spellkave/validate-wasm": "3.1.2",
+    "@spellkave/validate-wasm": "4.4.0",
     "smol-toml": "1.9.1",
     "vitest": "3.2.6"
   }
