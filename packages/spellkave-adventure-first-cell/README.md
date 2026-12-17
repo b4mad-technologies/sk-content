@@ -27,7 +27,7 @@ eligibility and action resolution require the feeding capability and energy
 below one. The success consequence adds one energy to the acting cell.
 
 After the base manifest, [Shaded Shallow](./fixtures/shaded-shallow.toml) adds
-one place beside the Pool, and the next chapter opens the way there.
+one place beside the Pool. [Currents](#currents) opens the way there.
 
 Run the existing offline checks from the repository root:
 
@@ -154,6 +154,28 @@ usage or infrastructure error and cannot prove the rule. Keep the receipt and
 evaluation evidence: an unchanged clamped reserve alone does not prove refusal.
 No hosted claim, discovery, feeding result or independent reader pass is
 established by these offline checks.
+
+## Currents
+
+Apply [Currents](./fixtures/currents.toml) once as a delta after the base and
+Shaded Shallow. Send only the delta to a world that already has both.
+It adds Swim to the existing Cell and leaves its seat, position and energy alone.
+
+From the Pool, follow the bubbles west to the Warm Vent. Swim east back to
+the Pool and east again to slip under the stone at Shaded Shallow. Return
+west. Each leg has its own directed edge. There is no shortcut between
+the vent and the shallow.
+
+Use `sk scene` with the controlled body. Copy the chosen exit's own
+`rev` and `handle` into `sk move --rev "$REV" --handle "$HANDLE"`.
+Read the scene again after each move. A missing edge or a swimmer without
+Swim must leave the body in place.
+
+The movement default selects Swim for the bundle. The current attachment
+uses edge ID zero, which marks **every edge in the world**, including future
+ones. Only rules that ask for this niche use it. The offline checks validate
+the combined inputs, compare row identities, check the routes and evaluate
+the movement predicate with mocked capability and niche facts.
 
 ## Optional public observation
 

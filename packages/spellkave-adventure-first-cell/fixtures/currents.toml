@@ -1,0 +1,86 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[place_nodes]]
+bundle_id = "first_cell"
+node_id = "first_cell/pool_graph/warm_vent"
+local_id = "warm_vent"
+place_graph_id = "first_cell/pool_graph"
+display_name = "Warm Vent"
+description = "Bubbles rise from a crack in the stone. Each burst sends a pulse of warm water back toward the pool."
+substrate_id = "first_cell/water"
+pos_x = -1
+pos_y = 0
+
+[[place_edges]]
+bundle_id = "first_cell"
+edge_key = "first_cell/pool_graph/pool-warm_vent"
+place_graph_id = "first_cell/pool_graph"
+from_node_id = "first_cell/pool_graph/pool"
+to_node_id = "first_cell/pool_graph/warm_vent"
+
+[[place_edges]]
+bundle_id = "first_cell"
+edge_key = "first_cell/pool_graph/warm_vent-pool"
+place_graph_id = "first_cell/pool_graph"
+from_node_id = "first_cell/pool_graph/warm_vent"
+to_node_id = "first_cell/pool_graph/pool"
+
+[[place_edges]]
+bundle_id = "first_cell"
+edge_key = "first_cell/pool_graph/pool-shaded_shallow"
+place_graph_id = "first_cell/pool_graph"
+from_node_id = "first_cell/pool_graph/pool"
+to_node_id = "first_cell/pool_graph/shaded_shallow"
+
+[[place_edges]]
+bundle_id = "first_cell"
+edge_key = "first_cell/pool_graph/shaded_shallow-pool"
+place_graph_id = "first_cell/pool_graph"
+from_node_id = "first_cell/pool_graph/shaded_shallow"
+to_node_id = "first_cell/pool_graph/pool"
+[[capability_definitions]]
+capability_id = "first_cell/swim"
+bundle_id = "first_cell"
+actor_kind = "player"
+display_name = "Swim"
+description = "Swim along currents."
+
+[[niche_definitions]]
+niche_id = "first_cell/current"
+bundle_id = "first_cell"
+display_name = "Current"
+description = "A current a body can swim along."
+provider = "place"
+
+[[spatial_niche_attachments]]
+bundle_id = "first_cell"
+place_edge_id = 0
+niche_id = "first_cell/current"
+
+[[outcome_templates]]
+outcome_template_id = "first_cell/swim/outcome"
+bundle_id = "first_cell"
+display_name = "Swim"
+movement_descriptor = "move"
+outcome_bool = true
+
+[[affordance_templates]]
+template_id = "first_cell/swim/affordance"
+bundle_id = "first_cell"
+display_name = "Swim a current"
+niche_id = "first_cell/current"
+capability_id = "first_cell/swim"
+predicate_source = "actor.has_capability('first_cell/swim') && target.has_niche('first_cell/current')"
+outcome_template_id = "first_cell/swim/outcome"
+range_m = 0.0
+
+[[movement_defaults]]
+bundle_id = "first_cell"
+affordance_template_id = "first_cell/swim/affordance"
+
+[[actor_capabilities]]
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/swim"
+source = "manifest"
+bundle_id = "first_cell"
