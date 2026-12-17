@@ -1,0 +1,14 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+# For existing worlds only. Replace the energy definition without reseeding the Cell.
+[[resource_definitions]]
+bundle_id = "first_cell"
+resource_definition_id = "first_cell/energy"
+display_name = "Energy"
+description = "The Cell stores energy in whole units. At zero, its reserve is empty."
+value_kind = "int"
+min_value = 0
+max_value = 1
+initial_value = 0
+recovery_rule = "persistent"

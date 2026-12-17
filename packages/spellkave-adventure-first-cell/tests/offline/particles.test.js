@@ -28,6 +28,18 @@ it("adds an individual bound without replacing the energy definition or stored v
   });
 });
 
+it("keeps Feed Self limited to an empty reserve after storage grows", () => {
+  const feed = world.affordance_templates.find((row) => row.capability_id === "first_cell/feed");
+  for (const energy of [0, 1, 2, 3]) {
+    const actor = {
+      stat: { [bound.resource_definition_id]: energy },
+      resource: { [bound.resource_definition_id]: { min: bound.min_value, max: bound.max_value } },
+      has_capability: { [feed.capability_id]: true },
+    };
+    expect(evaluate(feed.predicate_source, "predicate", { actor })).toBe(energy === 0);
+  }
+});
+
 it("replays the five recorded draws, leaving the Pool empty and food at both ends", () => {
   expect(delta.entities).toHaveLength(5);
   const landings = delta.entities.map((item, entropy) => {

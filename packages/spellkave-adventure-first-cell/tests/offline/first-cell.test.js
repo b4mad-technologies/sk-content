@@ -87,6 +87,16 @@ describe("first_cell standalone content", () => {
     expect(manifest.session_definitions ?? []).toEqual([]);
   });
 
+  it("updates only the energy definition and describes it independently of capacity", () => {
+    const text = readFileSync(new URL("../../fixtures/energy-description.toml", import.meta.url), "utf8");
+    const energy = manifest.resource_definitions.find((row) => row.resource_definition_id === "first_cell/energy");
+    expect(energy.description).toBe("The Cell stores energy in whole units. At zero, its reserve is empty.");
+    expect(parse(text)).toEqual({
+      schema_version: manifest.schema_version,
+      resource_definitions: [energy],
+    });
+  });
+
   it("adds only a new place to the pool graph without opening a route", () => {
     const text = readFileSync(new URL("../../fixtures/shaded-shallow.toml", import.meta.url), "utf8");
     const delta = parse(text);
