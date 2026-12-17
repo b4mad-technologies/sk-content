@@ -1,0 +1,312 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[resource_definitions]]
+bundle_id = "first_cell"
+resource_definition_id = "first_cell/integrity"
+display_name = "Integrity"
+description = "Rest restores the surface of the cell."
+value_kind = "int"
+min_value = 0
+max_value = 4
+initial_value = 4
+recovery_rule = "persistent"
+
+[[object_state_definitions]]
+bundle_id = "first_cell"
+state_id = "first_cell/integrity"
+display_name = "Integrity"
+target_kind = "player"
+default_visibility = "Public"
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+state_id = "first_cell/integrity"
+source_template_id = ""
+value_int = 4
+
+[[object_state_definitions]]
+bundle_id = "first_cell"
+state_id = "first_cell/protection"
+display_name = "Protection"
+target_kind = "player"
+default_visibility = "Public"
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+state_id = "first_cell/protection"
+source_template_id = ""
+value_int = 0
+
+[[modifier_target_definitions]]
+bundle_id = "first_cell"
+target_id = "first_cell/protection"
+shape = "Numeric"
+display_name = "Protection"
+
+[[modifier_templates]]
+bundle_id = "first_cell"
+modifier_template_id = "first_cell/membrane/bonus"
+display_name = "Insulation"
+applies_to = "first_cell/protection"
+delta_kind = "Plus"
+modifier_expression_source = "let bonus = 1; bonus"
+predicate_source = "1 == 1"
+
+[[condition_definitions]]
+bundle_id = "first_cell"
+condition_definition_id = "first_cell/membrane"
+display_name = "Membrane"
+gate_predicate_source = "1 == 1"
+stacking_rule = "first_cell/single"
+remove_time_policy = "first_cell/independent"
+modifier_template_id = "first_cell/membrane/bonus"
+
+[[condition_definitions]]
+bundle_id = "first_cell"
+condition_definition_id = "first_cell/stunned"
+display_name = "Stunned"
+gate_predicate_source = "1 == 1"
+stacking_rule = "first_cell/single"
+remove_time_policy = "first_cell/independent"
+suppresses_capability_while_active = ["first_cell/feed", "first_cell/absorb"]
+
+[[niche_definitions]]
+bundle_id = "first_cell"
+niche_id = "first_cell/exposure"
+display_name = "Exposed water"
+description = "Heat wells up from the vent. Bands of light cross the shallow as the shadow shifts."
+provider = "place"
+
+[[spatial_niche_attachments]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/warm_vent"
+niche_id = "first_cell/exposure"
+
+[[spatial_niche_attachments]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+niche_id = "first_cell/exposure"
+
+[[capability_definitions]]
+bundle_id = "first_cell"
+capability_id = "first_cell/bask"
+actor_kind = "player"
+display_name = "Bask"
+description = "Drift into the heat at the vent or the light in the shallow. Exposure damages the cell and stuns it until it rests."
+default_visibility = "Public"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/bask"
+source = "manifest"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/bask/affordance"
+display_name = "Bask"
+capability_id = "first_cell/bask"
+niche_id = "first_cell/exposure"
+outcome_template_id = "first_cell/bask/outcome"
+predicate_source = "actor.has_capability('first_cell/bask')"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/bask/outcome"
+display_name = "Bask"
+manipulation_action_id = "first_cell/bask"
+outcome_expression_source = "invoke_outcome_graph('first_cell/bask/graph')"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/bask"
+display_name = "Bask"
+description = "Drift into the heat at the vent or the light in the shallow. Exposure damages the cell and stuns it until it rests."
+required_capability = "first_cell/bask"
+self_eligible = false
+self_only = false
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/bask')"
+on_success = "first_cell/bask/success"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/bask/success"
+description = "Drift into the heat at the vent or the light in the shallow. Exposure damages the cell and stuns it until it rests."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[capability_definitions]]
+bundle_id = "first_cell"
+capability_id = "first_cell/coat"
+actor_kind = "player"
+display_name = "Form membrane"
+description = "Build a single insulating layer that prevents one point of damage per exposure."
+default_visibility = "Public"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/coat"
+source = "manifest"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/coat/affordance"
+display_name = "Form membrane"
+capability_id = "first_cell/coat"
+niche_id = "first_cell/self"
+outcome_template_id = "first_cell/coat/outcome"
+predicate_source = "actor.has_capability('first_cell/coat') && actor.effective('first_cell/protection') == 0"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/coat/outcome"
+display_name = "Form membrane"
+manipulation_action_id = "first_cell/coat"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/coat"
+display_name = "Form membrane"
+description = "Build a single insulating layer that prevents one point of damage per exposure."
+required_capability = "first_cell/coat"
+self_eligible = true
+self_only = true
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/coat') && actor.effective('first_cell/protection') == 0"
+on_success = "first_cell/coat/success"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/coat/success"
+description = "Build a single insulating layer that prevents one point of damage per exposure."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/coat/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "first_cell/membrane"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[capability_definitions]]
+bundle_id = "first_cell"
+capability_id = "first_cell/rest"
+actor_kind = "player"
+display_name = "Rest"
+description = "Fold inward, repair the cell surface and recover from stun."
+default_visibility = "Public"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/rest"
+source = "manifest"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/rest/affordance"
+display_name = "Rest"
+capability_id = "first_cell/rest"
+niche_id = "first_cell/self"
+outcome_template_id = "first_cell/rest/outcome"
+predicate_source = "actor.has_capability('first_cell/rest')"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/rest/outcome"
+display_name = "Rest"
+manipulation_action_id = "first_cell/rest"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/rest"
+display_name = "Rest"
+description = "Fold inward, repair the cell surface and recover from stun."
+required_capability = "first_cell/rest"
+self_eligible = true
+self_only = true
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/rest')"
+on_success = "first_cell/rest/success"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/rest/success"
+description = "Fold inward, repair the cell surface and recover from stun."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/rest/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/integrity"
+delta_source = "actor.resource_max('first_cell/integrity') - actor.stat('first_cell/integrity')"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/rest/success"
+ordinal = 1
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "first_cell/stunned"
+target_kind = "entity"
+target_ref = "Actor"
+source_match = "Any"
+
+[[outcome_graphs]]
+bundle_id = "first_cell"
+outcome_graph_id = "first_cell/bask/graph"
+display_name = "Exposure"
+root_node_id = "pulse"
+max_depth = 1
+max_draws = 1
+max_nodes = 1
+
+[[outcome_graph_nodes]]
+outcome_graph_node_id = "first_cell/bask/graph/pulse"
+outcome_graph_id = "first_cell/bask/graph"
+node_id = "pulse"
+terminal = true
+outcome_template_id = "first_cell/bask/pulse"
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/bask/pulse"
+display_name = "A pulse of heat or light"
+outcome_bool = true
+consequence_template_id = "first_cell/bask/harm"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/bask/harm"
+description = "A pulse jolts the cell."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/bask/harm"
+ordinal = 0
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/integrity"
+delta_source = "-max(0, 1d2 - actor.effective('first_cell/protection'))"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/bask/harm"
+ordinal = 1
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "first_cell/stunned"
+target_kind = "entity"
+target_ref = "Actor"

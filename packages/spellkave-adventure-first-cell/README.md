@@ -234,6 +234,35 @@ reader is separate from this discovery window.
 The clock can stay still for sensing and finding a fresh trail. The
 boundary at two ticks is checked offline only.
 
+## Harm and shelter
+
+Apply [Harm and shelter](./fixtures/shelter.toml) after Sensing. The Cell
+starts with four integrity and zero base protection. Swimming is still safe.
+Choose **Bask** at the Warm Vent to feel the heat, or in Shaded Shallow
+to catch the light when the stone's shadow shifts. The Pool offers shelter
+and refuses Bask.
+
+At the vent, target the place itself. Rest and Form membrane target the
+Cell. Use the player profile and controlled body from the seat instructions.
+
+```sh
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/bask --target-ref place_node:first_cell/pool_graph/warm_vent
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" self_summary
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" self_states --kind state
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/rest --target-ref "entity:$CELL_BODY_ID"
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/coat --target-ref "entity:$CELL_BODY_ID"
+```
+
+Bask rolls one or two points of damage and stuns the Cell. While stunned,
+the Cell can neither filter water nor absorb a particle. Rest restores all
+integrity and clears stun, even at zero integrity. It leaves the membrane
+intact.
+
+A membrane subtracts one from each damage roll. Even a fully absorbed
+pulse stuns the Cell. The stored protection stays at zero because the
+membrane modifies the effective value. Check `self_summary` for one
+membrane. A second attempt to form it must fail.
+
 ## Optional public observation
 
 [The visitor manifest](./fixtures/visitor.toml) adds a dedicated role in
