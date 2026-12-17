@@ -6,7 +6,7 @@ const fixture = (name) => parse(readFileSync(new URL(`../../fixtures/${name}.tom
 export const base = fixture("manifest");
 const shallow = fixture("shaded-shallow");
 const visitor = fixture("visitor");
-const chapters = ["currents", "particles"];
+const chapters = ["currents", "particles", "sensing"];
 
 // Include only the chapters up to the one under test. The optional visitor
 // bundle participates in identity checks but has no gameplay dependencies.
@@ -28,7 +28,8 @@ function checkAdditions(prior, delta) {
     place_edges: ["edge_key"],
     capability_definitions: ["capability_id"],
     niche_definitions: ["niche_id"],
-    spatial_niche_attachments: ["place_edge_id", "niche_id"],
+    trace_kind_definitions: ["kind_id"],
+    spatial_niche_attachments: ["niche_id"],
     outcome_templates: ["outcome_template_id"],
     affordance_templates: ["template_id"],
     movement_defaults: ["bundle_id"],
@@ -52,7 +53,9 @@ function checkAdditions(prior, delta) {
     const fields = keys[table];
     expect(fields, table).toBeDefined();
     const rows = [...prior.flatMap((part) => part[table] ?? []), ...additions];
-    const ids = rows.map((row) => JSON.stringify(fields.map((field) => row[field])));
+    const ids = rows.map((row) => table === "spatial_niche_attachments"
+      ? JSON.stringify([row.place_node_id, row.place_edge_id, row.niche_id])
+      : JSON.stringify(fields.map((field) => row[field])));
     expect(new Set(ids).size, table).toBe(rows.length);
     for (const row of additions) {
       for (const field of fields) expect(row[field], field).toBeDefined();

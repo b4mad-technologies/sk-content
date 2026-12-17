@@ -11,6 +11,7 @@ third-party credits and source changes.
 | Shaded Shallow | `packages/spellkave-adventure-first-cell/fixtures/shaded-shallow.toml` | First Cell |
 | [Currents](packages/spellkave-adventure-first-cell/README.md#currents) | `packages/spellkave-adventure-first-cell/fixtures/currents.toml` | First Cell, Shaded Shallow |
 | [Food particles](packages/spellkave-adventure-first-cell/README.md#food-particles) | `packages/spellkave-adventure-first-cell/fixtures/particles.toml` | First Cell, Shaded Shallow, Currents |
+| [Sensing](packages/spellkave-adventure-first-cell/README.md#sensing) | `packages/spellkave-adventure-first-cell/fixtures/sensing.toml` | First Cell through Food particles |
 | SRD | `packages/spellkave-srd-cc/fixtures/manifest.toml` | — |
 | Shared DM | `packages/spellkave-srd-cc/fixtures/dm/manifest.toml` | SRD |
 | Kavemouth | `packages/spellkave-adventure-kavemouth/fixtures/adventure.manifest.toml` | SRD, Shared DM |

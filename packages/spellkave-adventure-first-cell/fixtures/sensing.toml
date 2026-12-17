@@ -1,0 +1,68 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[capability_definitions]]
+bundle_id = "first_cell"
+capability_id = "first_cell/smell"
+actor_kind = "player"
+display_name = "Smell"
+description = "Sample the water for food in this place or one current away."
+default_visibility = "Public"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/smell"
+source = "manifest"
+
+[[niche_definitions]]
+bundle_id = "first_cell"
+niche_id = "first_cell/scent"
+display_name = "Scent"
+description = "Dissolved molecules carried through the water."
+provider = "place"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/smell/affordance"
+display_name = "Smell"
+capability_id = "first_cell/smell"
+niche_id = "first_cell/scent"
+outcome_template_id = "first_cell/smell/outcome"
+predicate_source = "actor.has_capability('first_cell/smell')"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/smell/outcome"
+display_name = "Smell"
+sense_query_kind = "smell"
+sense_visibility = "local"
+discovery_validated = true
+outcome_bool = true
+
+[[trace_kind_definitions]]
+bundle_id = "first_cell"
+kind_id = "first_cell/trail"
+description = "As the cell swims away, a ribbon of dissolved chemicals hangs in the water."
+kernel_role = "Departure"
+location_kinds = "place_node"
+perceptible_for_ticks = 2
+
+[[spatial_niche_attachments]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/pool"
+niche_id = "first_cell/scent"
+visibility = "Local"
+
+[[spatial_niche_attachments]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+niche_id = "first_cell/scent"
+visibility = "Local"
+
+[[spatial_niche_attachments]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/warm_vent"
+niche_id = "first_cell/scent"
+visibility = "Local"
