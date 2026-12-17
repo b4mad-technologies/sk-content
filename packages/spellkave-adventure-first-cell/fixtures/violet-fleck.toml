@@ -1,0 +1,12 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/violet_fleck"
+entity_def_id = "first_cell/particle"
+kind = "item"
+name = "Violet fleck"
+description = "A violet speck turns slowly in the eddy under the stone."
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+quantity = 1

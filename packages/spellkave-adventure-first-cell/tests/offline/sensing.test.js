@@ -67,3 +67,43 @@ it("ends discovery after two ticks without erasing an earlier swimmer's memory",
   arrive("late", 4);
   expect([...learned]).toEqual(["immediate", "early"]);
 });
+
+it("lets a returning swimmer discover one new fleck and absorb it only with room", () => {
+  const next = chapter("violet-fleck");
+  next.checkAdditions();
+  expect(JSON.parse(validate_manifest_toml(next.source))).toEqual([]);
+  expect(Object.keys(next.delta).sort()).toEqual(["entities", "schema_version"]);
+  const shallow = "first_cell/pool_graph/shaded_shallow";
+  const [fleck] = next.delta.entities;
+  expect(next.delta.entities).toHaveLength(1);
+  expect(fleck).toMatchObject({
+    name: "Violet fleck", place_node_id: shallow, quantity: 1, kind: "item",
+    entity_def_id: "first_cell/particle",
+  });
+  const known = new Set(world.entities.filter((row) => row.place_node_id === shallow)
+    .map((row) => row.entity_key));
+  expect(known.size).toBe(4);
+  function smell() {
+    const found = next.world.entities.filter((row) => row.place_node_id === shallow && !known.has(row.entity_key));
+    for (const row of found) known.add(row.entity_key);
+    return found;
+  }
+  expect(smell()).toEqual([fleck]);
+  expect(smell()).toEqual([]);
+
+  const absorb = world.action_definitions.find((row) => row.action_id === "first_cell/absorb");
+  for (const energy of [2, 3]) {
+    const facts = {
+      actor: {
+        stat: { "first_cell/energy": energy },
+        resource: { "first_cell/energy": { min: 0, max: 3 } },
+        has_capability: { [absorb.required_capability]: true },
+      },
+      target: { has_niche: { [fleck.entity_def_id]: true } },
+    };
+    const result = JSON.parse(evaluate_dsl_expression_json(
+      absorb.resolution_predicate_source, "predicate", JSON.stringify(facts), "[]", next.source,
+    ));
+    expect(result).toMatchObject({ ok: true, value: { type: "Bool", value: energy === 2 } });
+  }
+});
