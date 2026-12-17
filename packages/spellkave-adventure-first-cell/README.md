@@ -207,6 +207,33 @@ is out of reach even with room to feed. Check the fleck and energy after
 each refusal. The server uses a claim condition on the particle during
 absorption. No lasting condition or new energy state is needed.
 
+## Sensing
+
+[Sensing](./fixtures/sensing.toml) follows Food particles. From the Pool,
+sample the water coming from the stone. Use the player profile and body
+from the seat instructions.
+
+```sh
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" sense_context
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" sense --query-kind smell:first_cell/pool_graph/shaded_shallow --visibility Local
+```
+
+Local sensing reaches one edge away. The Warm Vent is too far from the
+shallow to smell its food directly. Requesting Hidden visibility also
+fails. CLI 0.7.8 reports a successful adjacent query without showing which
+flecks the Cell learned about. The offline test models the knowledge change.
+The player readout still needs verification.
+
+Each time a cell leaves, a chemical trail marks the departure point.
+A second swimmer arriving there can use `sk traces --kind first_cell/trail`
+with its profile and body. A new arrival at tick 0 or 1 can discover a
+trail left at tick 0. At tick 2 the opportunity has passed. An earlier
+observer can still remember it. The storage expiry shown by the trace
+reader is separate from this discovery window.
+
+The clock can stay still for sensing and finding a fresh trail. The
+boundary at two ticks is checked offline only.
+
 ## Optional public observation
 
 [The visitor manifest](./fixtures/visitor.toml) adds a dedicated role in
