@@ -220,9 +220,19 @@ sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" sense --query-kind smell:
 
 Local sensing reaches one edge away. The Warm Vent is too far from the
 shallow to smell its food directly. Requesting Hidden visibility also
-fails. CLI 0.7.8 reports a successful adjacent query without showing which
-flecks the Cell learned about. The offline test models the knowledge change.
-The player readout still needs verification.
+fails. On a fresh world the first successful Local query from the Pool
+names the Gold, Green, Silver and Amber flecks in Shaded Shallow. If a
+swimmer has already eaten some, expect only the remaining flecks.
+
+Use `sk orient` with the same profile and body to recall what the Cell
+learned. Memory can outlast the food. Use `sk scene` to see what is here
+now. The Cell is still in the Pool after smelling the shallow.
+
+The player readout was verified with SDK candidate `261ce117` on a local
+4.4.1 world. CLI 0.7.8 accepts the query but does not show the learned
+flecks.
+
+### Following a chemical trail
 
 Each time a cell leaves, a chemical trail marks the departure point.
 A second swimmer arriving there can use `sk traces --kind first_cell/trail`
@@ -231,8 +241,17 @@ trail left at tick 0. At tick 2 the opportunity has passed. An earlier
 observer can still remember it. The storage expiry shown by the trace
 reader is separate from this discovery window.
 
-The clock can stay still for sensing and finding a fresh trail. The
-boundary at two ticks is checked offline only.
+**First Life stays at tick 0 through chapter 5.** Smelling the water and
+finding a fresh trail both work immediately. Trails in that world do not
+fade until the clock runs.
+
+To check the boundary on a paused disposable local node, leave a trail and
+use `sk node step "$NODE" --ticks 1` before each of two arrivals. Use
+separate players who have never visited or sensed the departure point.
+An account controlling both bodies can still see the first swimmer's
+memory. With the node plugin candidate `8a7f99bf`, a trail left at the
+vent at tick 2 appeared for the first arrival at tick 3 and was absent
+for the second at tick 4.
 
 ## Optional public observation
 
