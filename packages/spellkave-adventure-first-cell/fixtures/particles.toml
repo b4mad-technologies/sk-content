@@ -1,0 +1,179 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[entity_resource_bound]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+resource_definition_id = "first_cell/energy"
+min_value = 0
+max_value = 3
+
+[[roll_tables]]
+bundle_id = "first_cell"
+roll_table_id = "first_cell/drift"
+display_name = "Where the water carries food"
+description = "The current pushes twice as much food east as west. The result is the landing place's x coordinate."
+result_kind = "int"
+
+[[roll_table_entries]]
+roll_table_id = "first_cell/drift"
+roll_table_entry_id = "first_cell/drift:west"
+authored_order = 1
+weight = 1
+result_ref = "-1"
+
+[[roll_table_entries]]
+roll_table_id = "first_cell/drift"
+roll_table_entry_id = "first_cell/drift:east"
+authored_order = 2
+weight = 2
+result_ref = "1"
+
+[[entity_definitions]]
+bundle_id = "first_cell"
+entity_def_id = "first_cell/particle"
+display_name = "Food particle"
+description = "A fleck of food caught in the current."
+
+[[capability_definitions]]
+bundle_id = "first_cell"
+capability_id = "first_cell/absorb"
+actor_kind = "player"
+display_name = "Absorb"
+description = "Enclose a food particle and take in its energy."
+default_visibility = "Public"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/absorb"
+source = "manifest"
+
+[[niche_definitions]]
+bundle_id = "first_cell"
+niche_id = "first_cell/particle"
+display_name = "Food"
+description = "A floating particle within reach."
+provider = "entity"
+predicate_source = "target.has_niche('first_cell/particle')"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/absorb/affordance"
+display_name = "Absorb"
+capability_id = "first_cell/absorb"
+niche_id = "first_cell/particle"
+outcome_template_id = "first_cell/absorb/outcome"
+predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.has_niche('first_cell/particle')"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/absorb/outcome"
+display_name = "Absorb"
+manipulation_action_id = "first_cell/absorb"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/absorb"
+display_name = "Absorb"
+description = "Absorb one nearby food particle for one energy."
+required_capability = "first_cell/absorb"
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.has_niche('first_cell/particle')"
+on_success = "first_cell/absorb/success"
+
+[[effect_definitions]]
+bundle_id = "first_cell"
+effect_def_id = "first_cell/dissolve"
+primitives_csv = "Despawn"
+parameters_schema_json = '{"target_ref":{"kind":"binding","id":"TargetEntity"}}'
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/absorb/success"
+description = "The particle dissolves inside the cell."
+effect_refs_csv = "first_cell/dissolve"
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/absorb/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/energy"
+delta_source = "1"
+
+# Drift draw with entropy 0.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/fleck_0"
+entity_def_id = "first_cell/particle"
+kind = "item"
+name = "Gold fleck"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+quantity = 1
+
+# Drift draw with entropy 1.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/fleck_1"
+entity_def_id = "first_cell/particle"
+kind = "item"
+name = "Green fleck"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+quantity = 1
+
+# Drift draw with entropy 2.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/fleck_2"
+entity_def_id = "first_cell/particle"
+kind = "item"
+name = "Rust fleck"
+place_node_id = "first_cell/pool_graph/warm_vent"
+quantity = 1
+
+# Drift draw with entropy 3.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/fleck_3"
+entity_def_id = "first_cell/particle"
+kind = "item"
+name = "Silver fleck"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+quantity = 1
+
+# Drift draw with entropy 4.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/fleck_4"
+entity_def_id = "first_cell/particle"
+kind = "item"
+name = "Amber fleck"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+quantity = 1
+
+[[stacking_discipline_definitions]]
+bundle_id = "first_cell"
+discipline_id = "first_cell/single"
+display_name = "Single instance"
+expires_at_tick_outcome_source = "-1"
+stack_count_outcome_source = "1"
+
+[[condition_remove_policy_definitions]]
+bundle_id = "first_cell"
+policy_id = "first_cell/independent"
+display_name = "Independent removal"
+remove_predicate_source = "1 == 1"
+
+[[condition_definitions]]
+bundle_id = "first_cell"
+condition_definition_id = "first_cell/claimed"
+display_name = "Claimed"
+description = "A cell has laid claim to this particle."
+gate_predicate_source = "1 == 1"
+stacking_rule = "first_cell/single"
+remove_time_policy = "first_cell/independent"
+claim_lock = true
