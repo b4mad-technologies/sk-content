@@ -224,10 +224,16 @@ the movement predicate with mocked capability and niche facts.
 ## Food particles
 
 Apply [Food particles](./fixtures/particles.toml) once after Currents.
-The Cell can now store three energy. Its individual bound overrides the
-original maximum of one, which still appears in the resource description.
-Feed Self still filters plain water only below one. Absorb takes a whole
-particle and adds one energy up to three. The delta leaves stored energy alone.
+The Cell’s individual bound raises its storage limit from one to three
+without changing how much energy it has. Feed Self still works only at
+zero energy. Absorb consumes one whole particle and adds one energy until
+the Cell reaches three.
+
+For worlds built with the old energy description, the optional
+[description update](./fixtures/energy-description.toml) replaces the
+`first_cell/energy` resource definition. Compare the existing definition
+first. Every field except the description must match. The update contains
+no stored energy or individual bound. Skip it on fresh builds.
 
 At authoring time the drift table chose where five flecks landed. The
 offline test replays entropy values 0 through 4 in file order. Each draw
