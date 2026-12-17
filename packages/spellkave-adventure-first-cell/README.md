@@ -55,8 +55,7 @@ and delta with `@spellkave/validate-wasm`, and validate the isolated
 with the same feeding capability; it is not part of the one-cell fixture.
 
 The repository and this package pin the released `@spellkave/validate-wasm@4.4.0`,
-which includes the outcome-expression validation fix from
-[sk-server #351](https://github.com/b4mad-technologies/sk-server/pull/351).
+which includes the outcome-expression validation fix.
 The offline regression requires a bare `true` outcome source to fail with fatal
 `MF-VAL-204` and the authored `1 == 1` comparison to validate without diagnostics.
 The previous 3.1.2 validator accepted the bare literal. This checks released
