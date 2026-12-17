@@ -1,6 +1,6 @@
 ---
 title: "First Cell fixture"
-summary: "Validate a standalone cell and check the prerequisites for its player seat."
+summary: "Rebuild First Life through chapter five, check the fresh world and play the Cell."
 kind: guide
 audience: [author, developer, player]
 quality: unverified
@@ -8,6 +8,50 @@ tags: [content, fixture, validation]
 ---
 
 # First Cell
+
+## Build chapters 1 to 5 from scratch
+
+Run this once from the repository root with Node 24, dependencies installed,
+and a released `sk` on PATH. Local provisioning needs the world-node plugin
+and its matching module assets configured. Use an unused port and a fresh
+node name. This sequence was exercised with CLI 0.7.8 and world-node 4.4.1.
+
+```sh
+name="first-life-$(date +%s)"
+sk node start "$name" --backend local --port 29180 &&
+  sk node publish "$name" &&
+  node packages/spellkave-adventure-first-cell/author/rebuild.mjs "world-$name"
+```
+
+[The rebuild script](./author/rebuild.mjs) accepts a local publisher profile.
+It checks for tick zero, no authored entities and no bundles. It sends the
+base, visitor role, Shaded Shallow, Currents, Food particles, Sensing and
+Harm and shelter in that order. Each file commits separately. If a step
+fails, inspect the partial world and start fresh with a new name. The script
+never resets a world. Stop the local node with `sk node stop "$name"` when
+finished. The visitor role alone enables no public access.
+
+A successful run ends with the Cell in the Pool, one unclaimed seat, five
+flecks, zero energy, four integrity and zero base protection. The script
+prints the following evidence.
+
+- Each successful delta receipt must match the SHA-256 of the entire input.
+- Export and live queries check the three places, positions, four directed
+  edges, entities and quantities, actor and grants, state, tags, bundles,
+  affordances, outcomes and the substrate, resource, object state, action,
+  condition, entity, capability, niche and role definitions. Separate reads
+  check the seat and the tick-zero values.
+- The script lists the kinds checked only by receipt. They include movement
+  defaults, the individual energy bound, trace kind, roll table, modifiers
+  and outcome graph. The released readers also omit or change outcome
+  booleans, the claim lock flag and action descriptions. A matching receipt
+  proves acceptance of those inputs but cannot confirm their stored values.
+
+The rebuild stops before play. The chapter instructions below exercise
+movement, meals, sensing, trail discovery, harm and recovery separately.
+Player bindings and later game progress are outside the starting content.
+
+## The first meal
 
 [The manifest](./fixtures/manifest.toml) defines one pool without exits and one
 cell offered as a player seat. It defines its feeding vocabulary and has no
