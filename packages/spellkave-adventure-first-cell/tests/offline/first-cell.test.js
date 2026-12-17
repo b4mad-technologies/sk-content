@@ -34,6 +34,27 @@ describe("first_cell standalone content", () => {
     expect(diagnostics(source)).toEqual([]);
   });
 
+  it("adds only a new place to the pool graph without opening a route", () => {
+    const text = readFileSync(new URL("../../fixtures/shaded-shallow.toml", import.meta.url), "utf8");
+    const delta = parse(text);
+    expect(Object.keys(delta).sort()).toEqual(["place_nodes", "schema_version"]);
+    expect(delta.schema_version).toBe(manifest.schema_version);
+    expect(delta.place_nodes).toHaveLength(1);
+    const [shallow] = delta.place_nodes;
+    const [pool] = manifest.place_nodes;
+    expect(shallow).toMatchObject({
+      bundle_id: pool.bundle_id,
+      place_graph_id: pool.place_graph_id,
+      substrate_id: pool.substrate_id,
+      local_id: "shaded_shallow",
+      node_id: pool.place_graph_id + "/shaded_shallow",
+    });
+    expect(shallow.node_id).not.toBe(pool.node_id);
+    expect(shallow.local_id).not.toBe(pool.local_id);
+    const combined = { ...manifest, place_nodes: [...manifest.place_nodes, shallow] };
+    expect(diagnostics(`${directive}\n${stringify(combined)}`)).toEqual([]);
+  });
+
   it("declares local spatial and feeding vocabulary", () => {
     const node = manifest.place_nodes[0];
     const graph = manifest.place_graphs[0];

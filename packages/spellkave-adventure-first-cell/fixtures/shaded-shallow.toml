@@ -1,0 +1,13 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+[[place_nodes]]
+bundle_id = "first_cell"
+node_id = "first_cell/pool_graph/shaded_shallow"
+local_id = "shaded_shallow"
+place_graph_id = "first_cell/pool_graph"
+display_name = "Shaded Shallow"
+description = "A flat stone casts a cool shadow over the shallow water beside the pool."
+substrate_id = "first_cell/water"
+pos_x = 1
+pos_y = 0
