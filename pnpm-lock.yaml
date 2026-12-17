@@ -12,8 +12,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(vitepress@1.6.4(@algolia/client-search@5.67.0)(@types/node@24.12.4)(postcss@8.5.33)(typescript@5.9.3))(vue@3.5.30(typescript@5.9.3))
       '@spellkave/validate-wasm':
-        specifier: 3.1.2
-        version: 3.1.2
+        specifier: 4.4.0
+        version: 4.4.0
       '@types/node':
         specifier: 24.12.4
         version: 24.12.4
@@ -39,8 +39,8 @@ importers:
   packages/spellkave-adventure-first-cell:
     devDependencies:
       '@spellkave/validate-wasm':
-        specifier: 3.1.2
-        version: 3.1.2
+        specifier: 4.4.0
+        version: 4.4.0
       smol-toml:
         specifier: 1.9.1
         version: 1.9.1
@@ -852,6 +852,9 @@ packages:
 
   '@spellkave/validate-wasm@3.1.2':
     resolution: {integrity: sha512-ujFLrmnNvvlZTfEf7NGIQpU4LEBTwPCoFK2Zp3OfE6M4mbrKE+WBnk6oBNRWdJ/N8LR1GhbijJaT+H3fY4UENA==}
+
+  '@spellkave/validate-wasm@4.4.0':
+    resolution: {integrity: sha512-aYZ0/Ce0DQanKKMgqxTYSRDdHN5+sRF79YdAVVGcKM7auzsm7Pw0ZsY/vMMUXDZ5kSipEjMTGFIFme+PAVbCCA==}
 
   '@spellkave/world-client@0.3.1':
     resolution: {integrity: sha512-6f+i7Zy/jObVLs7tiUz7fEW+gUjzUPxpP8fi0HTG7olGN+3X0/zWXk4uE3kU6FkPylXYnlFDBC2C6IdBhW3deQ==}
@@ -2192,6 +2195,8 @@ snapshots:
       typebox: 1.1.38
 
   '@spellkave/validate-wasm@3.1.2': {}
+
+  '@spellkave/validate-wasm@4.4.0': {}
 
   '@spellkave/world-client@0.3.1(vue@3.5.30(typescript@5.9.3))':
     dependencies:

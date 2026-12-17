@@ -39,8 +39,8 @@ The package manifests pin the grimoire and SDK APIs. The SDK stack pins
 the content language only. Live compatibility and staging require a
 matching world API release.
 
-The package manifests name the SDK packages at 0.3.1 and the
-validator and authoring Wasm packages at 3.1.2. The SRD,
+The package manifests name the SDK packages at 0.3.1, the
+validator Wasm at 4.4.0 and authoring Wasm at 3.1.2. The SRD,
 Adventure Runtime and Kavemouth packages link within this workspace.
 
 ## Authoring
