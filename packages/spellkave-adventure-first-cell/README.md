@@ -279,6 +279,15 @@ food. The Cell is still in the Pool. Swim east and find Violet fleck in
 `sk scene`. With less than three energy, use its numeric ID in the
 [Absorb command](#food-particles). At three energy the Cell can smell the
 fleck but cannot eat it. A refused attempt leaves it in the shallow.
+If the refusal mentions a misconfigured action, check the reserve first.
+At three energy this refusal is expected.
+
+Two disposable worlds ran the released 4.4.1 modules with world-node
+4.4.1 and SDK checkout `261ce117` for local publication. CLI 0.8.0 with
+bindings 4.3.0 handled play. Both swimmers learned only Violet fleck,
+then nothing new. One ate it at two energy and reached three. The other
+already had three energy and Shelter applied. Its attempt left both
+the fleck and the reserve unchanged.
 
 ### Following a chemical trail
 
