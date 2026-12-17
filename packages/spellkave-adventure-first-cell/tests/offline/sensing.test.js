@@ -52,9 +52,18 @@ it("keeps the neighboring food unknown until an admitted smell", () => {
   expect([...known]).toEqual(["first_cell/fleck_2"]);
 });
 
-it("admits a new arrival for two ticks, excluding the boundary", () => {
-  expect(trail).toMatchObject({ kernel_role: "Departure", location_kinds: "place_node" });
-  const emitted = 7;
-  const canDiscover = (arrival) => arrival < emitted + trail.perceptible_for_ticks;
-  expect([7, 8, 9].map(canDiscover)).toEqual([true, true, false]);
+it("ends discovery after two ticks without erasing an earlier swimmer's memory", () => {
+  expect(trail).toMatchObject({
+    kind_id: "first_cell/trail", kernel_role: "Departure", location_kinds: "place_node",
+  });
+  // Model admission on arrival separately from storage and recall.
+  const learned = new Set();
+  const emitted = 2;
+  function arrive(observer, tick) {
+    if (tick >= emitted && tick - emitted < trail.perceptible_for_ticks) learned.add(observer);
+  }
+  arrive("immediate", 2);
+  arrive("early", 3);
+  arrive("late", 4);
+  expect([...learned]).toEqual(["immediate", "early"]);
 });
