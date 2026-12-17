@@ -54,6 +54,14 @@ and delta with `@spellkave/validate-wasm`, and validate the isolated
 [other-actor overlay](./tests/offline/other-actor.toml). The overlay adds another hungry cell
 with the same feeding capability; it is not part of the one-cell fixture.
 
+The repository and this package pin the released `@spellkave/validate-wasm@4.4.0`,
+which includes the outcome-expression validation fix from
+[sk-server #351](https://github.com/b4mad-technologies/sk-server/pull/351).
+The offline regression requires a bare `true` outcome source to fail with fatal
+`MF-VAL-204` and the authored `1 == 1` comparison to validate without diagnostics.
+The previous 3.1.2 validator accepted the bare literal. This checks released
+Wasm validation; it does not apply the manifest or execute a world action.
+
 ## Initial position
 
 The cell declares both `entities.place_node_id` and an

@@ -34,6 +34,23 @@ describe("first_cell standalone content", () => {
     expect(diagnostics(source)).toEqual([]);
   });
 
+  it("rejects a bare true outcome while accepting the authored comparison", () => {
+    expect(manifest.outcome_templates[0].outcome_expression_source).toBe("1 == 1");
+    expect(diagnostics(source)).toEqual([]);
+    const broken = `${directive}\n${stringify({
+      ...manifest,
+      outcome_templates: manifest.outcome_templates.map((row) => ({
+        ...row, outcome_expression_source: "true",
+      })),
+    })}`;
+    expect(diagnostics(broken)).toEqual([expect.objectContaining({
+      code: "MF-VAL-204",
+      path: "outcome_templates.outcome_expression_source",
+      severity: "fatal",
+      details: { row_kind: "outcome_template", row_id: "first_cell/feed/outcome" },
+    })]);
+  });
+
   it("declares local spatial and feeding vocabulary", () => {
     const node = manifest.place_nodes[0];
     const graph = manifest.place_graphs[0];
