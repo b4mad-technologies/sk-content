@@ -94,6 +94,14 @@ recovery_rule = "persistent"
 		},
 	);
 
+	it("registers the place node anchor used by Spawn in the base bundle", async () => {
+		const detail = await query(buildTools(), { kind: "anchor_kind_definitions", id: "place_node" });
+		expect(detail).toMatchObject({
+			found: true,
+			row: { bundle_id: BUNDLE_ID, kind_id: "place_node", resolution_shape: "PlaceNode" },
+		});
+	});
+
 	it("bundle summary reports the complete resource and capability inventory", async () => {
 		const tools = buildTools();
 		const summary = (await query(tools, { bundle: BUNDLE_ID })) as QuerySummaryResult;
