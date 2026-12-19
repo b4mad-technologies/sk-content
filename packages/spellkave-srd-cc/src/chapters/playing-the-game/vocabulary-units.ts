@@ -11,6 +11,12 @@ import type { VerbCall } from "@spellkave/author-tools/node";
 
 export const VOCABULARY_ROWS: ReadonlyArray<readonly [string, ReadonlyArray<Record<string, unknown>>]> = [
 	[
+		"anchor_kind_definitions",
+		[
+			{ kind_id: "place_node", resolution_shape: "PlaceNode", bundle_id: "srd", description: "Resolve a spawn location by its place node ID." },
+		],
+	],
+	[
 		"extent_kind_definitions",
 		[
 			{ kind_id: "place_graph", resolution_shape: "PlaceGraph", bundle_id: "srd", description: "Grants scoped to a place graph." },

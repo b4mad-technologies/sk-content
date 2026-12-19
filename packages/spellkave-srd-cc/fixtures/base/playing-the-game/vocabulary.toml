@@ -5,6 +5,12 @@
 # capabilities and roles. Ids the SDK still hardcodes are listed in
 # src/chapters/playing-the-game/vocabulary-units.ts.
 
+[[anchor_kind_definitions]]
+bundle_id = "srd"
+description = "Resolve a spawn location by its place node ID."
+kind_id = "place_node"
+resolution_shape = "PlaceNode"
+
 [[area_shape_definitions]]
 bundle_id = "srd"
 description = "Sphere/ellipsoid centred on origin. radius_m is the required fallback; optional per-axis radii override it."

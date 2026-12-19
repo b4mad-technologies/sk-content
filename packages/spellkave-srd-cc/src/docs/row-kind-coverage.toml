@@ -571,7 +571,7 @@ reason = "Legacy authoring shape: item_definition_overlay writes it straight int
 [[kinds]]
 kind = "anchor_kind_definitions"
 surface = "none"
-reason = "Parse/resolution handler for a spatial anchor (H3Cell or PlaceNode); no authored rows and no reader page built for it yet. Kernel-registered (manifest-natural-keys 1.1), so sk diff -k can see an edit, but publishing a page is separate work."
+reason = "The SRD registers place_node for Spawn. Anchor resolution is engine vocabulary with no dedicated reader page."
 
 [[kinds]]
 kind = "metadata_attachments"

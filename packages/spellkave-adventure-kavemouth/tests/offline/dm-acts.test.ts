@@ -15,7 +15,7 @@ import {
 } from "../../author/quest-progress.ts";
 import { QUESTS } from "../../author/quests.ts";
 import { authoredRogueCompanion, ROGUE_COMPANION_DEF_ID } from "../../author/rogue-companion.ts";
-import { srdAuthorTarget } from "./srd-manifest.ts";
+import { srdAuthorTarget, srdRows } from "./srd-manifest.ts";
 
 const calls = adventureDmActs();
 function rows(kind: string) {
@@ -139,6 +139,10 @@ describe("finite adventure DM writes", () => {
 			location_ref: { kind: "binding", id: "TargetSpatialRef" },
 			unbound_actor: true,
 		});
+		// TargetSpatialRef at the creation station resolves to place_node.
+		// Spawn looks up the shape in the loaded vocabulary even for that literal kind.
+		expect(srdRows("anchor_kind_definitions").filter((row) => row.kind_id === "place_node"))
+			.toEqual([expect.objectContaining({ bundle_id: "srd", resolution_shape: "PlaceNode" })]);
 	});
 	it("records bond outcomes without runtime capability or entity-tag writes", () => {
 		const bonds = rows("consequence_frame_writes").filter((row) =>
