@@ -15,7 +15,7 @@ Run this once from the repository root with Node 24, dependencies installed,
 and a released `sk` on PATH. Local provisioning needs the world-node plugin
 and its matching module assets configured. Use an unused port and a fresh
 node name. Chapters 1 to 5 were exercised with CLI 0.7.8 and world-node 4.4.1.
-The rebuild with [Time](#time) has not run on a local node yet.
+All six chapters were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
 
 ```sh
 name="first-life-$(date +%s)"
@@ -375,9 +375,12 @@ sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id fi
 
 Bask now has a reward. It still hurts and stuns, but the stunned cell gains
 energy while it stays in the heat or the light. Rest ends the gain, repairs the
-cell and lets it eat again.
+cell and lets it eat again. The clock recognises a basking cell by
+`first_cell/stunned`, whatever caused that stun. Later chapters must use their
+own condition for other harm, or the clock would feed those cells too.
 
-Jobs that change a cell or the mat must have a finite repeat count. One million
+Jobs that change a cell or the mat must have a finite repeat count. The dusk
+and dawn jobs have none because they change places. One million
 repeats of the fastest job last 19 years at the default pace, or 115 days at
 the shortest interval of five seconds per tick. The server refuses the same
 file a second time. An edited file is accepted, but it resets the counts, the
@@ -385,6 +388,28 @@ job times and the stock of the mat.
 
 The jobs name each place. A new place needs its own hunger job. The unplaced
 Passing time entity is the responsible entity of the jobs and cannot act.
+
+### Read the daylight
+
+**Daylight has two rows per lit place once the first dusk has fallen.** The
+file seeds a row with `bundle_id` `first_cell`. That row stays true forever. The
+clock writes a second row with an empty `bundle_id` and changes only that one.
+Rules on the server use the row with the empty `bundle_id`. A client or tester
+who reads `spatial_environment_state` directly must do the same, or the water
+seems lit at night. The vent keeps only its seeded row, which is false.
+
+CLI 0.9.3 serves this kind neither through `sk get spatial_environment_state`
+nor through `sk query --kind spatial_environment_state`. Read the public
+`spatial_environment_state` with anonymous SQL. For energy and algae use
+`sk get object_state` with the local publisher profile.
+
+### What has been checked
+
+The run on 2026-12-24 stepped a local node to tick 14. Light changed at ticks
+6 and 12, the vent stayed dark, the algae grew from one to three and stopped,
+and the unclaimed Cell was neither moved nor changed. Hunger from a positive
+energy, Graze, the Bask reward and the pause in growth at night need a claimed
+seat and have not been exercised on a node.
 
 The [offline test](./tests/offline/time.test.js) runs the authored jobs with
 a mock clock in the order the server documents. It proves the authored rules
