@@ -251,6 +251,9 @@ required_capability = "first_cell/absorb"
 resolution_mode = "Deterministic"
 resolution_predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.has_niche('first_cell/algae') && target.stat('first_cell/algae_stock') > 0"
 on_success = "first_cell/graze/success"
+# The mat is shared. Without this line each mouthful would claim it for ten
+# ticks and shut out every other cell.
+non_steering = true
 
 [[consequence_templates]]
 bundle_id = "first_cell"

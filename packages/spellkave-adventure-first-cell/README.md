@@ -369,6 +369,13 @@ with full energy, from another place and while stunned. Unlike a fleck, the
 mat stays and grows back. The clock cannot create flecks, so eaten flecks
 stay gone.
 
+**The mat is shared.** Taking a fleck claims it, so only one cell gets it.
+Graze sets `non_steering = true` and claims nothing. Several cells can graze on
+the same tick while mouthfuls remain. Without this setting each mouthful would
+close the mat to every other cell for ten ticks. The setting suits an effect
+that takes a share. Do not use it for an effect that moves or controls its
+target.
+
 ```sh
 sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/graze --target-ref "entity:$MAT_ID"
 ```
