@@ -6,7 +6,7 @@ const fixture = (name) => parse(readFileSync(new URL(`../../fixtures/${name}.tom
 export const base = fixture("manifest");
 const shallow = fixture("shaded-shallow");
 const visitor = fixture("visitor");
-const chapters = ["currents", "particles", "sensing", "violet-fleck", "shelter"];
+const chapters = ["currents", "particles", "sensing", "violet-fleck", "shelter", "time"];
 
 // Include only the chapters up to the one under test. The optional visitor
 // bundle participates in identity checks but has no gameplay dependencies.
@@ -54,6 +54,10 @@ function checkAdditions(prior, delta) {
     outcome_graphs: ["outcome_graph_id"],
     outcome_graph_nodes: ["outcome_graph_node_id"],
     outcome_graph_edges: ["outcome_graph_edge_id"],
+    spatial_state_definitions: ["state_id"],
+    spatial_environment_state: ["place_node_id", "state_id"],
+    area_shape_definitions: ["shape_id"],
+    autonomy_jobs: ["job_id"],
   };
   expect(delta.schema_version).toBe(base.schema_version);
   for (const [table, additions] of Object.entries(delta)) {

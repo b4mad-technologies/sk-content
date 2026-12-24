@@ -1,0 +1,344 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+# One tick is 6,000 ms of fiction time. Jobs that fall due on the same tick
+# run in priority order: light, hunger, growth, warmth.
+
+[[spatial_state_definitions]]
+bundle_id = "first_cell"
+state_id = "first_cell/daylight"
+value_type = "Bool"
+writer_policy = "world_interaction"
+freshness_rule = ""
+merge_rule = "replace"
+lod_policy = "retain_latest"
+description = "Sunlight reaches the water here."
+
+[[spatial_environment_state]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/pool"
+state_id = "first_cell/daylight"
+value_bool = true
+visibility = "Public"
+
+[[spatial_environment_state]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+state_id = "first_cell/daylight"
+value_bool = true
+visibility = "Public"
+
+[[spatial_environment_state]]
+bundle_id = "first_cell"
+place_node_id = "first_cell/pool_graph/warm_vent"
+state_id = "first_cell/daylight"
+value_bool = false
+visibility = "Public"
+
+# Six ticks of day, then six of night. The Warm Vent is always dark.
+[[effect_definitions]]
+bundle_id = "first_cell"
+effect_def_id = "first_cell/daylight/dusk"
+primitives_csv = "InscribeTraceCluster"
+parameters_schema_json = '{"traces":[{"kind":"spatial_environment_state","location_kind":"place_node","location_ref":"first_cell/pool_graph/pool","payload_json":"{\"state_id\":\"first_cell/daylight\",\"value\":false,\"visibility\":\"Public\"}","expires_at_tick":null},{"kind":"spatial_environment_state","location_kind":"place_node","location_ref":"first_cell/pool_graph/shaded_shallow","payload_json":"{\"state_id\":\"first_cell/daylight\",\"value\":false,\"visibility\":\"Public\"}","expires_at_tick":null}]}'
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/daylight/dusk"
+description = "The light leaves the water."
+dsl_function = "first_cell/daylight/dusk"
+frequency_ms = 72000
+next_fire_at_ms = 36000
+priority = 0
+
+[[effect_definitions]]
+bundle_id = "first_cell"
+effect_def_id = "first_cell/daylight/dawn"
+primitives_csv = "InscribeTraceCluster"
+parameters_schema_json = '{"traces":[{"kind":"spatial_environment_state","location_kind":"place_node","location_ref":"first_cell/pool_graph/pool","payload_json":"{\"state_id\":\"first_cell/daylight\",\"value\":true,\"visibility\":\"Public\"}","expires_at_tick":null},{"kind":"spatial_environment_state","location_kind":"place_node","location_ref":"first_cell/pool_graph/shaded_shallow","payload_json":"{\"state_id\":\"first_cell/daylight\",\"value\":true,\"visibility\":\"Public\"}","expires_at_tick":null}]}'
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/daylight/dawn"
+description = "Light returns to the water."
+dsl_function = "first_cell/daylight/dawn"
+frequency_ms = 72000
+next_fire_at_ms = 72000
+priority = 0
+
+# Work of the clock needs a responsible entity from the same file. This one has
+# no place and no actor, so it is never in a scene and can never act.
+[[entity_definitions]]
+bundle_id = "first_cell"
+entity_def_id = "first_cell/passing_time"
+display_name = "Passing time"
+description = "Time itself. It changes the water and the bodies in it, and decides nothing."
+
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/passing_time"
+entity_def_id = "first_cell/passing_time"
+kind = "item"
+name = "Passing time"
+place_node_id = ""
+quantity = 1
+
+[[area_shape_definitions]]
+bundle_id = "first_cell"
+shape_id = "first_cell/here"
+geometry = "NodeBall"
+parameter_schema_json = '{"ball_radius":"u32"}'
+
+# Hunger: every cell loses one energy every four ticks, wherever it is.
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/hunger"
+description = "Living costs energy."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/hunger"
+ordinal = 0
+[consequence_frame_writes.frame_write.ForEachActorInRadius]
+center_ref = "TargetSpatialRef"
+shape_id = "first_cell/here"
+shape_params_json = '{"ball_radius": 0}'
+predicate_source = ""
+[[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
+[consequence_frame_writes.frame_write.ForEachActorInRadius.body.ModifyResource]
+actor = "Actor"
+resource = "first_cell/energy"
+delta_source = "-1"
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/hunger/pool"
+description = "Cells here grow hungry."
+dsl_function = "first_cell/hunger"
+subject_entity_key = "first_cell/passing_time"
+anchor_place_node_id = "first_cell/pool_graph/pool"
+frequency_ms = 24000
+next_fire_at_ms = 24000
+repeats_remaining = 1000000
+priority = 1
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/hunger/shaded_shallow"
+description = "Cells here grow hungry."
+dsl_function = "first_cell/hunger"
+subject_entity_key = "first_cell/passing_time"
+anchor_place_node_id = "first_cell/pool_graph/shaded_shallow"
+frequency_ms = 24000
+next_fire_at_ms = 24000
+repeats_remaining = 1000000
+priority = 1
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/hunger/warm_vent"
+description = "Cells here grow hungry."
+dsl_function = "first_cell/hunger"
+subject_entity_key = "first_cell/passing_time"
+anchor_place_node_id = "first_cell/pool_graph/warm_vent"
+frequency_ms = 24000
+next_fire_at_ms = 24000
+repeats_remaining = 1000000
+priority = 1
+
+# Food grows back: a mat that is grazed, not eaten whole. The clock cannot
+# create new flecks, so the stock is a resource of one lasting entity.
+[[entity_definitions]]
+bundle_id = "first_cell"
+entity_def_id = "first_cell/algae"
+display_name = "Algae mat"
+description = "A green film on the stone. It thickens in daylight."
+
+[[resource_definitions]]
+bundle_id = "first_cell"
+resource_definition_id = "first_cell/algae_stock"
+display_name = "Algae"
+description = "Mouthfuls of algae on the mat. It grows back by day."
+value_kind = "int"
+min_value = 0
+max_value = 3
+initial_value = 1
+recovery_rule = "persistent"
+
+[[object_state_definitions]]
+bundle_id = "first_cell"
+state_id = "first_cell/algae_stock"
+display_name = "Algae"
+target_kind = "item"
+default_visibility = "Public"
+
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/algae_mat"
+entity_def_id = "first_cell/algae"
+kind = "item"
+name = "Algae mat"
+description = "A green film spreads along the lit edge of the stone. Grazing thins it. Daylight brings it back."
+place_node_id = "first_cell/pool_graph/shaded_shallow"
+quantity = 1
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/algae_mat"
+state_id = "first_cell/algae_stock"
+source_template_id = ""
+value_int = 1
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/algae/grow"
+description = "The mat thickens in daylight."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/algae/grow"
+ordinal = 0
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/algae_stock"
+delta_source = "cond(target.state('first_cell/daylight'), 1, 0)"
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/algae/grow"
+description = "Algae grow back by day."
+dsl_function = "first_cell/algae/grow"
+subject_entity_key = "first_cell/algae_mat"
+frequency_ms = 12000
+next_fire_at_ms = 12000
+repeats_remaining = 1000000
+priority = 2
+
+# Grazing needs the Absorb capability, which the Cell has and stun suppresses.
+[[niche_definitions]]
+bundle_id = "first_cell"
+niche_id = "first_cell/algae"
+display_name = "Algae"
+description = "A mat to graze on."
+provider = "entity"
+predicate_source = "target.has_niche('first_cell/algae')"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/graze/affordance"
+display_name = "Graze"
+capability_id = "first_cell/absorb"
+niche_id = "first_cell/algae"
+outcome_template_id = "first_cell/graze/outcome"
+predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.has_niche('first_cell/algae') && target.stat('first_cell/algae_stock') > 0"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/graze/outcome"
+display_name = "Graze"
+manipulation_action_id = "first_cell/graze"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/graze"
+display_name = "Graze"
+description = "Take one mouthful from a nearby algae mat for one energy."
+required_capability = "first_cell/absorb"
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.has_niche('first_cell/algae') && target.stat('first_cell/algae_stock') > 0"
+on_success = "first_cell/graze/success"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/graze/success"
+description = "The mat thins and the cell gains one energy."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/graze/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "TargetActor"
+resource = "first_cell/algae_stock"
+delta_source = "-1"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/graze/success"
+ordinal = 1
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/energy"
+delta_source = "1"
+
+# Basking pays off with time. Only Bask stuns a cell and only Rest ends it, so
+# the stun marks a cell that chose exposure and has not folded inward again.
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/warmth/heat"
+description = "Heat from the vent feeds a basking cell."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/warmth/heat"
+ordinal = 0
+[consequence_frame_writes.frame_write.ForEachActorInRadius]
+center_ref = "TargetSpatialRef"
+shape_id = "first_cell/here"
+shape_params_json = '{"ball_radius": 0}'
+predicate_source = "actor.status('first_cell/stunned')"
+[[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
+[consequence_frame_writes.frame_write.ForEachActorInRadius.body.ModifyResource]
+actor = "Actor"
+resource = "first_cell/energy"
+delta_source = "1"
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/warmth/heat"
+description = "The vent feeds basking cells."
+dsl_function = "first_cell/warmth/heat"
+subject_entity_key = "first_cell/passing_time"
+anchor_place_node_id = "first_cell/pool_graph/warm_vent"
+frequency_ms = 12000
+next_fire_at_ms = 12000
+repeats_remaining = 1000000
+priority = 3
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/warmth/light"
+description = "Daylight feeds a basking cell."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/warmth/light"
+ordinal = 0
+[consequence_frame_writes.frame_write.ForEachActorInRadius]
+center_ref = "TargetSpatialRef"
+shape_id = "first_cell/here"
+shape_params_json = '{"ball_radius": 0}'
+predicate_source = "actor.status('first_cell/stunned') && target.state('first_cell/daylight')"
+[[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
+[consequence_frame_writes.frame_write.ForEachActorInRadius.body.ModifyResource]
+actor = "Actor"
+resource = "first_cell/energy"
+delta_source = "1"
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/warmth/light"
+description = "Daylight feeds basking cells."
+dsl_function = "first_cell/warmth/light"
+subject_entity_key = "first_cell/passing_time"
+anchor_place_node_id = "first_cell/pool_graph/shaded_shallow"
+frequency_ms = 12000
+next_fire_at_ms = 12000
+repeats_remaining = 1000000
+priority = 3

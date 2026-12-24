@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { isDeepStrictEqual } from "node:util";
 import { parse } from "smol-toml";
 
-const order = ["manifest", "visitor", "shaded-shallow", "currents", "particles", "sensing", "violet-fleck", "shelter"];
+const order = ["manifest", "visitor", "shaded-shallow", "currents", "particles", "sensing", "violet-fleck", "shelter", "time"];
 const inputs = order.map((name) => readFileSync(new URL(`../fixtures/${name}.toml`, import.meta.url), "utf8"));
 
 function collect(files) {
