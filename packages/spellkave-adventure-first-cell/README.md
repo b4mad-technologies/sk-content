@@ -15,9 +15,7 @@ Run this once from the repository root with Node 24, dependencies installed,
 and a released `sk` on PATH. Local provisioning needs the world-node plugin
 and its matching module assets configured. Use an unused port and a fresh
 node name. Chapters 1 to 5 were exercised with CLI 0.7.8 and world-node 4.4.1.
-Chapters 1 to 6 were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
-The rebuild with [A cell with its own will](#a-cell-with-its-own-will) has not run
-on a local node yet.
+Chapters 1 to 7 were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
 
 ```sh
 name="first-life-$(date +%s)"
@@ -444,6 +442,10 @@ sk --profile "$AGENT_PROFILE" seat held
 sk agent player "$AGENT_PROFILE" --model "$MODEL" --headless --brief "$BRIEF" --transcript "$TRANSCRIPT"
 ```
 
+`seat held` prints a `bodyId`. Pass that number to `--actor` as `CELL_BODY_ID` in
+the commands of this guide. The `actor_id` that `sk player create` prints names
+the seat, not the body. Do not pass it to `--actor`. `sk seat list` shows no body ID.
+
 Write the goal into the brief: read your energy, feed when it is empty, swim to
 Shaded Shallow, graze or absorb below three energy, then stop. `sk agent player`
 offers player tools only. CLI 0.9.3 has no option for a turn or cost limit, so
@@ -452,9 +454,13 @@ fixed time.
 
 **The agent controls only its own cell.** This chapter contains no login, role or
 authority. The world checks each request against the seat of the sender. Acting
-with the first Cell, applying content and stepping the clock are refused. No verb
-up to this chapter changes another cell. Bask aimed at a neighbour in the heat still hurts only the
+with the first Cell and applying content are refused. No verb up to this chapter
+changes another cell. Bask aimed at a neighbour in the heat still hurts only the
 cell that basks.
+
+The player tools have no verb for the clock. `sk node step` is not a player tool.
+It drives a local node with the credential of that node and ignores `--profile`,
+so it also succeeds when you name a player profile.
 
 Two cells can meet at the same food. Both can graze the mat on the same tick while
 mouthfuls remain. The last mouthful feeds only one of them.
