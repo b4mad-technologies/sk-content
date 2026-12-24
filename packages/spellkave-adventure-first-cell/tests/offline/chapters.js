@@ -6,7 +6,7 @@ const fixture = (name) => parse(readFileSync(new URL(`../../fixtures/${name}.tom
 export const base = fixture("manifest");
 const shallow = fixture("shaded-shallow");
 const visitor = fixture("visitor");
-const chapters = ["currents", "particles", "sensing", "violet-fleck", "shelter", "time"];
+const chapters = ["currents", "particles", "sensing", "violet-fleck", "shelter", "time", "will"];
 
 // Include only the chapters up to the one under test. The optional visitor
 // bundle participates in identity checks but has no gameplay dependencies.
@@ -39,6 +39,9 @@ function checkAdditions(prior, delta) {
     roll_table_entries: ["roll_table_entry_id"],
     entity_definitions: ["entity_def_id"],
     entities: ["entity_key"],
+    actors: ["entity_key"],
+    actor_spatial_locations: ["entity_key"],
+    entity_tag: ["entity_key", "tag"],
     action_definitions: ["action_id"],
     effect_definitions: ["effect_def_id"],
     consequence_templates: ["template_id"],

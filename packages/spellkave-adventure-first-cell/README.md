@@ -1,6 +1,6 @@
 ---
 title: "First Cell fixture"
-summary: "Rebuild First Life through chapter six, check the fresh world and play the Cell."
+summary: "Rebuild First Life through chapter seven, check the fresh world and play the Cell."
 kind: guide
 audience: [author, developer, player]
 quality: unverified
@@ -9,13 +9,13 @@ tags: [content, fixture, validation]
 
 # First Cell
 
-## Build chapters 1 to 6 from scratch
+## Build chapters 1 to 7 from scratch
 
 Run this once from the repository root with Node 24, dependencies installed,
 and a released `sk` on PATH. Local provisioning needs the world-node plugin
 and its matching module assets configured. Use an unused port and a fresh
 node name. Chapters 1 to 5 were exercised with CLI 0.7.8 and world-node 4.4.1.
-All six chapters were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
+Chapters 1 to 7 were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
 
 ```sh
 name="first-life-$(date +%s)"
@@ -27,23 +27,23 @@ sk node start "$name" --backend local --port 29180 &&
 [The rebuild script](./author/rebuild.mjs) accepts a local publisher profile.
 It checks for tick zero, no authored entities and no bundles. It sends the
 base, visitor role, Shaded Shallow, Currents, Food particles, Sensing, Violet fleck,
-Harm and shelter and Time in that order. Each file commits separately. If a step
-fails, inspect the partial world and start fresh with a new name. The script
+Harm and shelter, Time and A cell with its own will in that order. Each file
+commits separately. If a step fails, inspect the partial world and start fresh with a new name. The script
 never resets a world. Stop the local node with `sk node stop "$name"` when
 finished. The visitor role alone enables no public access.
 
-A successful run ends with the Cell in the Pool, one unclaimed seat, six
-flecks, an algae mat, zero energy, four integrity and zero base protection. The script
-prints the following evidence.
+A successful run ends with the Cell and the Second Cell in the Pool, two unclaimed
+seats, six flecks and an algae mat. Both cells have zero energy, four integrity and
+zero base protection. The script prints the following evidence.
 
 - Each successful delta receipt must match the SHA-256 of the entire input.
 - Export and live queries check the three places, positions, four directed
   edges, entities and quantities, actor and grants, state, tags, bundles,
   affordances, outcomes and the substrate, resource, object state, action,
   condition, entity, capability, niche and role definitions. Separate reads
-  check the seat and the tick-zero values.
+  check the seats and the tick-zero values.
 - The script lists the kinds checked only by receipt. They include movement
-  defaults, the individual energy bound, clock jobs, daylight, trace kind, roll table, modifiers
+  defaults, the individual energy bounds, clock jobs, daylight, trace kind, roll table, modifiers
   and outcome graph. The released readers also omit or change outcome
   booleans, the claim lock flag and action descriptions. A matching receipt
   proves acceptance of those inputs but cannot confirm their stored values.
@@ -426,6 +426,48 @@ seat and have not been exercised on a node.
 The [offline test](./tests/offline/time.test.js) runs the authored jobs with
 a mock clock in the order the server documents. It proves the authored rules
 and their order, not a stored world.
+
+## A cell with its own will
+
+Apply [A cell with its own will](./fixtures/will.toml) once after Time. It adds
+one body, the Second Cell, to the Pool. It has the same abilities, limits and
+starting values as the first Cell. The clock treats both alike.
+
+The Second Cell is a second player seat. A person can claim it, or an agent can
+play it. The world owner creates a separate player profile for the agent:
+
+```sh
+sk player create "$AGENT_PROFILE" --body first_cell/second_cell --operator-profile "$AUTHOR_PROFILE"
+sk --profile "$AGENT_PROFILE" seat held
+sk agent player "$AGENT_PROFILE" --model "$MODEL" --headless --brief "$BRIEF" --transcript "$TRANSCRIPT"
+```
+
+`seat held` prints a `bodyId`. Pass that number to `--actor` as `CELL_BODY_ID` in
+the commands of this guide. The `actor_id` that `sk player create` prints names
+the seat, not the body. Do not pass it to `--actor`. `sk seat list` shows no body ID.
+
+Write the goal into the brief: read your energy, feed when it is empty, swim to
+Shaded Shallow, graze or absorb below three energy, then stop. `sk agent player`
+offers player tools only. CLI 0.9.3 has no option for a turn or cost limit, so
+name a small number of turns in the brief and stop the run from outside after a
+fixed time.
+
+**The agent controls only its own cell.** This chapter contains no login, role or
+authority. The world checks each request against the seat of the sender. Acting
+with the first Cell and applying content are refused. No verb up to this chapter
+changes another cell. Bask aimed at a neighbour in the heat still hurts only the
+cell that basks.
+
+The player tools have no verb for the clock. `sk node step` is not a player tool.
+It drives a local node with the credential of that node and ignores `--profile`,
+so it also succeeds when you name a player profile.
+
+Two cells can meet at the same food. Both can graze the mat on the same tick while
+mouthfuls remain. The last mouthful feeds only one of them.
+
+The [offline test](./tests/offline/will.test.js) plays the Second Cell with a
+fixed plan in a [small stand-in world](./tests/offline/pond.js) while the first
+Cell does nothing. It proves the authored rules. It runs no model and no server.
 
 ## Optional public observation
 
