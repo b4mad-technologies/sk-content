@@ -16,6 +16,7 @@ third-party credits and source changes.
 | [Harm and shelter](packages/spellkave-adventure-first-cell/README.md#harm-and-shelter) | `packages/spellkave-adventure-first-cell/fixtures/shelter.toml` | First Cell through Sensing |
 | [Time](packages/spellkave-adventure-first-cell/README.md#time) | `packages/spellkave-adventure-first-cell/fixtures/time.toml` | First Cell through Harm and shelter |
 | [A cell with its own will](packages/spellkave-adventure-first-cell/README.md#a-cell-with-its-own-will) | `packages/spellkave-adventure-first-cell/fixtures/will.toml` | First Cell through Time |
+| [Not enough for everyone](packages/spellkave-adventure-first-cell/README.md#not-enough-for-everyone) | `packages/spellkave-adventure-first-cell/fixtures/scarcity.toml` | First Cell through A cell with its own will |
 | SRD | `packages/spellkave-srd-cc/fixtures/manifest.toml` | — |
 | Shared DM | `packages/spellkave-srd-cc/fixtures/dm/manifest.toml` | SRD |
 | Kavemouth | `packages/spellkave-adventure-kavemouth/fixtures/adventure.manifest.toml` | SRD, Shared DM |

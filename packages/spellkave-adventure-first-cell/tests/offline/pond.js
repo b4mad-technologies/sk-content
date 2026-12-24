@@ -28,10 +28,12 @@ export function pond({ world, source }, seed = 1) {
   }
 
   const light = new Map(list(world.spatial_environment_state).map((row) => [row.place_node_id, row.value_bool]));
-  const things = new Map(world.entities.map((row) => [row.entity_key, {
+  const things = new Map(world.entities.map((row, index) => [row.entity_key, {
     key: row.entity_key,
+    number: index + 1,
     at: row.place_node_id,
     kinds: [row.entity_def_id].filter(Boolean),
+    tags: list(world.entity_tag).filter((tag) => tag.entity_key === row.entity_key).map((tag) => tag.tag),
     state: Object.fromEntries(list(world.object_state)
       .filter((state) => state.entity_key === row.entity_key).map((state) => [state.state_id, state.value_int])),
     conditions: new Set(),
@@ -66,6 +68,7 @@ export function pond({ world, source }, seed = 1) {
   function facts(actor, target, place) {
     const side = (thing) => thing && {
       stat: thing.state,
+      has_tag: Object.fromEntries(list(world.entity_tag).map(({ tag }) => [tag, thing.tags.includes(tag)])),
       status: Object.fromEntries(list(world.condition_definitions).map((row) => [row.condition_definition_id, thing.conditions.has(row.condition_definition_id)])),
       has_capability: Object.fromEntries(world.capability_definitions.map((row) => [row.capability_id, can(thing.key, row.capability_id)])),
       resource: Object.fromEntries(Object.keys(thing.state).filter((name) => by("resource_definitions", "resource_definition_id", name)).map((name) => [name, bounds(thing, name)])),
@@ -82,12 +85,30 @@ export function pond({ world, source }, seed = 1) {
     };
   }
 
+  // An event reaches the hooks of every active condition. A filter that names
+  // target.entity_id decides whether the event concerns the holder.
+  function emit(detail) {
+    for (const holder of [...things.values()]) {
+      for (const name of [...holder.conditions]) {
+        for (const hook of list(by("condition_definitions", "condition_definition_id", name).hooks)) {
+          if (hook.event_kind !== "Layer2.ResourceDelta") throw new Error("Unknown event " + hook.event_kind);
+          const filter = hook.detail_filter_source.replaceAll("target.entity_id", String(holder.number));
+          if (!evaluate(filter, "predicate", { event: { detail } })) continue;
+          const [, template] = /^invoke_outcome_graph\('(.+)'\)$/.exec(hook.expression_source);
+          apply(template, { actor: holder, target: holder });
+        }
+      }
+    }
+  }
+
   // Bindings: the acting thing, the target thing and the place of the act.
+  // Like the server, choose the cells of every write before the first write runs.
   function apply(template, bound) {
     const { effect_refs_csv: effects } = by("consequence_templates", "template_id", template);
     list(world.consequence_frame_writes).filter((row) => row.template_id === template)
       .sort((a, b) => a.ordinal - b.ordinal)
-      .forEach((row) => write(row.frame_write, bound));
+      .map(({ frame_write }) => [frame_write, reached(frame_write, bound)])
+      .forEach(([frame, cells]) => write(frame, bound, cells));
     for (const effect of effects.split(",").filter(Boolean)) run(by("effect_definitions", "effect_def_id", effect), bound);
   }
 
@@ -100,7 +121,12 @@ export function pond({ world, source }, seed = 1) {
     }
   }
 
-  function write(frame, bound) {
+  function reached({ ForEachActorInRadius: area }, { place }) {
+    return area && [...things.values()].filter((row) => actors.has(row.key) && row.at === place
+      && (!area.predicate_source || evaluate(area.predicate_source, "predicate", facts(row, row, place))));
+  }
+
+  function write(frame, bound, cells) {
     const [[kind, args]] = Object.entries(frame);
     const known = facts(bound.actor, bound.target, bound.place);
     const thing = (name) => {
@@ -112,16 +138,15 @@ export function pond({ world, source }, seed = 1) {
       const { min, max } = bounds(subject, args.resource);
       if (!(args.resource in subject.state)) throw new Error(`${subject.key} has no ${args.resource}`);
       const value = subject.state[args.resource] + evaluate(args.delta_source, "int", known);
-      subject.state[args.resource] = Math.min(max, Math.max(min, value));
+      const before = subject.state[args.resource];
+      const after = subject.state[args.resource] = Math.min(max, Math.max(min, value));
+      if (after !== before) emit({ entity_id: subject.number, resource_id: args.resource, delta: after - before, new_value: after });
     } else if (kind === "ApplyStatus") {
       thing(args.target_ref).conditions.add(args.condition_definition_id);
     } else if (kind === "RemoveCondition") {
       thing(args.target_ref).conditions.delete(args.condition_definition_id);
     } else if (kind === "ForEachActorInRadius") {
-      for (const actor of [...things.values()].filter((row) => actors.has(row.key) && row.at === bound.place)) {
-        if (args.predicate_source && !evaluate(args.predicate_source, "predicate", facts(actor, actor, bound.place))) continue;
-        for (const inner of args.body) write(inner, { ...bound, actor });
-      }
+      for (const actor of cells) for (const inner of args.body) write(inner, { ...bound, actor });
     } else {
       throw new Error("Unknown write " + kind);
     }

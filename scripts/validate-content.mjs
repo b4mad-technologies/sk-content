@@ -27,6 +27,7 @@ const sensing = join(firstCell, "sensing.toml");
 const violet = join(firstCell, "violet-fleck.toml");
 const shelter = join(firstCell, "shelter.toml");
 const time = join(firstCell, "time.toml");
+const will = join(firstCell, "will.toml");
 const srdRoot = join(srd, "manifest.toml");
 const dmRoot = join(srd, "dm/manifest.toml");
 const roots = new Map([
@@ -38,7 +39,8 @@ const roots = new Map([
   [violet, [cellRoot, shallow, currents, particles, sensing]],
   [shelter, [cellRoot, shallow, currents, particles, sensing, violet]],
   [time, [cellRoot, shallow, currents, particles, sensing, violet, shelter]],
-  [join(firstCell, "will.toml"), [cellRoot, shallow, currents, particles, sensing, violet, shelter, time]],
+  [will, [cellRoot, shallow, currents, particles, sensing, violet, shelter, time]],
+  [join(firstCell, "scarcity.toml"), [cellRoot, shallow, currents, particles, sensing, violet, shelter, time, will]],
   [srdRoot, []],
   [dmRoot, [srdRoot]],
   [join(kavemouth, "fixtures/adventure.manifest.toml"), [srdRoot, dmRoot]],
