@@ -1,6 +1,6 @@
 ---
 title: "First Cell fixture"
-summary: "Rebuild First Life through chapter seven, check the fresh world and play the Cell."
+summary: "Rebuild First Life through chapter eight, check the fresh world and play the Cell."
 kind: guide
 audience: [author, developer, player]
 quality: unverified
@@ -9,13 +9,15 @@ tags: [content, fixture, validation]
 
 # First Cell
 
-## Build chapters 1 to 7 from scratch
+## Build chapters 1 to 8 from scratch
 
 Run this once from the repository root with Node 24, dependencies installed,
 and a released `sk` on PATH. Local provisioning needs the world-node plugin
 and its matching module assets configured. Use an unused port and a fresh
 node name. Chapters 1 to 5 were exercised with CLI 0.7.8 and world-node 4.4.1.
 Chapters 1 to 7 were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
+The rebuild with [Not enough for everyone](#not-enough-for-everyone) has not run
+on a local node yet.
 
 ```sh
 name="first-life-$(date +%s)"
@@ -27,8 +29,8 @@ sk node start "$name" --backend local --port 29180 &&
 [The rebuild script](./author/rebuild.mjs) accepts a local publisher profile.
 It checks for tick zero, no authored entities and no bundles. It sends the
 base, visitor role, Shaded Shallow, Currents, Food particles, Sensing, Violet fleck,
-Harm and shelter, Time and A cell with its own will in that order. Each file
-commits separately. If a step fails, inspect the partial world and start fresh with a new name. The script
+Harm and shelter, Time, A cell with its own will and Not enough for everyone in
+that order. Each file commits separately. If a step fails, inspect the partial world and start fresh with a new name. The script
 never resets a world. Stop the local node with `sk node stop "$name"` when
 finished. The visitor role alone enables no public access.
 
@@ -45,7 +47,7 @@ zero base protection. The script prints the following evidence.
 - The script lists the kinds checked only by receipt. They include movement
   defaults, the individual energy bounds, clock jobs, daylight, trace kind, roll table, modifiers
   and outcome graph. The released readers also omit or change outcome
-  booleans, the claim lock flag and action descriptions. A matching receipt
+  booleans, the claim lock flag, condition hooks and action descriptions. A matching receipt
   proves acceptance of those inputs but cannot confirm their stored values.
 
 The rebuild stops before play. The chapter instructions below exercise
@@ -468,6 +470,61 @@ mouthfuls remain. The last mouthful feeds only one of them.
 The [offline test](./tests/offline/will.test.js) plays the Second Cell with a
 fixed plan in a [small stand-in world](./tests/offline/pond.js) while the first
 Cell does nothing. It proves the authored rules. It runs no model and no server.
+
+## Not enough for everyone
+
+Apply [Not enough for everyone](./fixtures/scarcity.toml) once after A cell with
+its own will. It gives both cells Jostle and adds famine and remains to each,
+both at zero.
+
+⚠️ From the next tick an idle cell can die. Death is final in this chapter. Make
+sure that the players know before you apply it to a world with a running clock.
+
+### One particle, two cells
+
+**Two cells cannot absorb the same particle.** The first Absorb takes the fleck
+out of the world. The second attempt is refused and changes nothing.
+
+**Jostle** pushes a rival in the same place. Both cells roll one die and add
+their energy. The higher total wins, and a tie goes to the cell that was pushed.
+The loser is jostled: it cannot absorb, graze, scavenge or jostle until it
+chooses **Steady**. That gives the winner time to eat.
+
+```sh
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/jostle --target-ref "entity:$RIVAL_BODY_ID"
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/steady --target-ref "entity:$CELL_BODY_ID"
+```
+
+### Starvation and death
+
+Every four ticks the clock looks for empty cells, before hunger takes its unit.
+
+| Tick after the last energy is gone | What happens |
+| --- | --- |
+| 4 | The cell is starving and too weak for Feed Self |
+| 8, 12, 16, 20, 24 | Famine rises by one |
+| 28 | Famine reaches six and the cell dies |
+
+Any energy ends starvation at once and sets famine back to zero. A starving cell
+can still absorb, graze, bask or scavenge. In a world where the clock ran before
+this chapter arrived, the first check comes on the next tick, so a cell that is
+empty at that moment starves at once.
+
+**A dead cell cannot act.** The dead condition suppresses every ability. It also
+ends a stun, so the light cannot feed the dead. The body stays, because the
+clock cannot remove an entity and a playable body is protected. Its seat stays
+with its player.
+
+A dead cell holds two mouthfuls. **Scavenge** takes one for one energy:
+
+```sh
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/scavenge --target-ref "entity:$DEAD_BODY_ID"
+```
+
+A later place needs its own starvation job, as it needs its own hunger job. A
+later ability must be added to the list that death suppresses. The
+[offline test](./tests/offline/scarcity.test.js) fails when a cell has an ability
+that death leaves alive. It runs the authored rules, not a stored world.
 
 ## Optional public observation
 

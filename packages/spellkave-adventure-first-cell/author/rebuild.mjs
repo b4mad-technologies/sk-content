@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { isDeepStrictEqual } from "node:util";
 import { parse } from "smol-toml";
 
-const order = ["manifest", "visitor", "shaded-shallow", "currents", "particles", "sensing", "violet-fleck", "shelter", "time", "will"];
+const order = ["manifest", "visitor", "shaded-shallow", "currents", "particles", "sensing", "violet-fleck", "shelter", "time", "will", "scarcity"];
 const inputs = order.map((name) => readFileSync(new URL(`../fixtures/${name}.toml`, import.meta.url), "utf8"));
 
 function collect(files) {
@@ -76,7 +76,7 @@ export function rebuild(profile, run) {
   }
   const omitted = {
     outcome_templates: ["outcome_bool"],
-    condition_definitions: ["claim_lock", "suppresses_capability_while_active"],
+    condition_definitions: ["claim_lock", "suppresses_capability_while_active", "hooks"],
     action_definitions: ["description"],
   };
   const checked = ["bundles", "place_graphs", "place_nodes", "place_edges", "entities", "actors",
@@ -95,7 +95,7 @@ export function rebuild(profile, run) {
     ({ entity_key, state_id, value_int: String(value_int) })), state.rows);
   console.log("Read back at tick 0 with every seat unclaimed:", checked.join(", "));
   console.log("Receipt only:", Object.keys(expected).filter((kind) => !checked.includes(kind)).join(", "));
-  console.log("Receipt only fields: outcome_bool, claim_lock, action descriptions");
+  console.log("Receipt only fields: outcome_bool, claim_lock, condition hooks, action descriptions");
 }
 
 if (import.meta.main) {

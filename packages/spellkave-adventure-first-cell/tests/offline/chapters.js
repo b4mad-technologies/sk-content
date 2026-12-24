@@ -6,7 +6,7 @@ const fixture = (name) => parse(readFileSync(new URL(`../../fixtures/${name}.tom
 export const base = fixture("manifest");
 const shallow = fixture("shaded-shallow");
 const visitor = fixture("visitor");
-const chapters = ["currents", "particles", "sensing", "violet-fleck", "shelter", "time", "will"];
+const chapters = ["currents", "particles", "sensing", "violet-fleck", "shelter", "time", "will", "scarcity"];
 
 // Include only the chapters up to the one under test. The optional visitor
 // bundle participates in identity checks but has no gameplay dependencies.

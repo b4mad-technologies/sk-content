@@ -1,0 +1,457 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+# Two cells at one fleck: jostle the rival. Both roll, the fuller cell has the
+# advantage, and a tie goes to the cell that was pushed.
+[[capability_definitions]]
+bundle_id = "first_cell"
+capability_id = "first_cell/jostle"
+actor_kind = "player"
+display_name = "Jostle"
+description = "Push a rival away from food."
+default_visibility = "Public"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/cell"
+capability_id = "first_cell/jostle"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/jostle"
+source = "manifest"
+
+[[niche_definitions]]
+bundle_id = "first_cell"
+niche_id = "first_cell/rival"
+display_name = "Rival"
+description = "Another living cell within reach."
+provider = "actor"
+
+[[condition_definitions]]
+bundle_id = "first_cell"
+condition_definition_id = "first_cell/jostled"
+display_name = "Jostled"
+description = "Pushed off balance. The cell cannot absorb food until it steadies itself."
+gate_predicate_source = "1 == 1"
+stacking_rule = "first_cell/single"
+remove_time_policy = "first_cell/independent"
+suppresses_capability_while_active = ["first_cell/absorb", "first_cell/jostle"]
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/jostle/affordance"
+display_name = "Jostle"
+capability_id = "first_cell/jostle"
+niche_id = "first_cell/rival"
+outcome_template_id = "first_cell/jostle/outcome"
+predicate_source = "actor.has_capability('first_cell/jostle') && target.has_tag('srd.player_character') && target.status('first_cell/jostled') == false && target.status('first_cell/dead') == false"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/jostle/outcome"
+display_name = "Jostle"
+manipulation_action_id = "first_cell/jostle"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/jostle"
+display_name = "Jostle"
+description = "Push another cell off balance. Both roll one die and add their energy. The loser cannot absorb food until it steadies itself."
+required_capability = "first_cell/jostle"
+resolution_mode = "Stochastic"
+resolution_predicate_source = "1d6 + actor.stat('first_cell/energy') > 1d6 + target.stat('first_cell/energy')"
+on_success = "first_cell/jostle/success"
+on_failure = "first_cell/jostle/failure"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/jostle/success"
+description = "The rival tumbles away from the food."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/jostle/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "first_cell/jostled"
+target_kind = "entity"
+target_ref = "TargetActor"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/jostle/failure"
+description = "The push fails and the cell tumbles itself."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/jostle/failure"
+ordinal = 0
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "first_cell/jostled"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/steady/affordance"
+display_name = "Steady"
+capability_id = "first_cell/rest"
+niche_id = "first_cell/self"
+outcome_template_id = "first_cell/steady/outcome"
+predicate_source = "actor.has_capability('first_cell/rest') && actor.status('first_cell/jostled')"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/steady/outcome"
+display_name = "Steady"
+manipulation_action_id = "first_cell/steady"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/steady"
+display_name = "Steady"
+description = "Regain balance after being jostled."
+required_capability = "first_cell/rest"
+self_eligible = true
+self_only = true
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/rest') && actor.status('first_cell/jostled')"
+on_success = "first_cell/steady/success"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/steady/success"
+description = "The cell regains its balance."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/steady/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "first_cell/jostled"
+target_kind = "entity"
+target_ref = "Actor"
+source_match = "Any"
+
+# Starvation. A cell that stays empty for a whole hunger interval is starving
+# and too weak to filter food from the water. Any energy it gains ends that.
+[[resource_definitions]]
+bundle_id = "first_cell"
+resource_definition_id = "first_cell/famine"
+display_name = "Famine"
+description = "How long the cell has been starving. At six it dies."
+value_kind = "int"
+min_value = 0
+max_value = 6
+initial_value = 0
+recovery_rule = "persistent"
+
+[[object_state_definitions]]
+bundle_id = "first_cell"
+state_id = "first_cell/famine"
+display_name = "Famine"
+target_kind = "player"
+default_visibility = "Public"
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+state_id = "first_cell/famine"
+source_template_id = ""
+value_int = 0
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+state_id = "first_cell/famine"
+source_template_id = ""
+value_int = 0
+
+[[condition_definitions]]
+bundle_id = "first_cell"
+condition_definition_id = "first_cell/starving"
+display_name = "Starving"
+description = "Too weak to filter food from the water. A fleck, a mouthful of algae or warmth ends it."
+gate_predicate_source = "1 == 1"
+stacking_rule = "first_cell/single"
+remove_time_policy = "first_cell/independent"
+suppresses_capability_while_active = ["first_cell/feed"]
+
+[[condition_definitions.hooks]]
+event_kind = "Layer2.ResourceDelta"
+detail_filter_source = "$event.detail.entity_id == target.entity_id && $event.detail.resource_id == 'first_cell/energy' && $event.detail.delta > 0"
+expression_source = "invoke_outcome_graph('first_cell/starving/relief')"
+
+[[condition_definitions.hooks]]
+event_kind = "Layer2.ResourceDelta"
+detail_filter_source = "$event.detail.entity_id == target.entity_id && $event.detail.resource_id == 'first_cell/famine' && $event.detail.new_value >= 6"
+expression_source = "invoke_outcome_graph('first_cell/starving/death')"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/starving/relief"
+description = "Food ends the famine."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/relief"
+ordinal = 0
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "first_cell/starving"
+target_kind = "entity"
+target_ref = "Actor"
+source_match = "Any"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/relief"
+ordinal = 1
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/famine"
+delta_source = "-actor.stat('first_cell/famine')"
+
+# Death is a condition: the clock cannot remove an entity, and a playable body
+# is protected. The body stays, loses every ability and leaves two mouthfuls.
+[[resource_definitions]]
+bundle_id = "first_cell"
+resource_definition_id = "first_cell/remains"
+display_name = "Remains"
+description = "Mouthfuls of food left in a dead cell."
+value_kind = "int"
+min_value = 0
+max_value = 2
+initial_value = 0
+recovery_rule = "persistent"
+
+[[object_state_definitions]]
+bundle_id = "first_cell"
+state_id = "first_cell/remains"
+display_name = "Remains"
+target_kind = "player"
+default_visibility = "Public"
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/cell"
+state_id = "first_cell/remains"
+source_template_id = ""
+value_int = 0
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+state_id = "first_cell/remains"
+source_template_id = ""
+value_int = 0
+
+[[condition_definitions]]
+bundle_id = "first_cell"
+condition_definition_id = "first_cell/dead"
+display_name = "Dead"
+description = "The cell has starved. It can do nothing more, and its remains are food."
+gate_predicate_source = "1 == 1"
+stacking_rule = "first_cell/single"
+remove_time_policy = "first_cell/independent"
+suppresses_capability_while_active = ["first_cell/feed", "first_cell/swim", "first_cell/absorb", "first_cell/smell", "first_cell/bask", "first_cell/coat", "first_cell/rest", "first_cell/jostle"]
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/starving/death"
+description = "The cell dies and becomes food."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/death"
+ordinal = 0
+[consequence_frame_writes.frame_write.ApplyStatus]
+condition_definition_id = "first_cell/dead"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/death"
+ordinal = 1
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "first_cell/starving"
+target_kind = "entity"
+target_ref = "Actor"
+source_match = "Any"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/death"
+ordinal = 2
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "first_cell/stunned"
+target_kind = "entity"
+target_ref = "Actor"
+source_match = "Any"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/death"
+ordinal = 3
+[consequence_frame_writes.frame_write.RemoveCondition]
+condition_definition_id = "first_cell/jostled"
+target_kind = "entity"
+target_ref = "Actor"
+source_match = "Any"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starving/death"
+ordinal = 4
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/remains"
+delta_source = "2"
+
+# The clock only counts. This runs before hunger on the same tick, so a cell
+# that has just run empty keeps one whole interval to feed itself.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/scarcity"
+entity_def_id = "first_cell/passing_time"
+kind = "item"
+name = "Scarcity"
+place_node_id = ""
+quantity = 1
+
+# The server picks the cells of both writes before the first one runs. Without
+# the starving check a cell that dies here would be marked as starving again.
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/starvation"
+description = "An empty cell starves."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starvation"
+ordinal = 0
+[consequence_frame_writes.frame_write.ForEachActorInRadius]
+center_ref = "TargetSpatialRef"
+shape_id = "first_cell/here"
+shape_params_json = '{"ball_radius": 0}'
+predicate_source = "actor.status('first_cell/starving')"
+[[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
+[consequence_frame_writes.frame_write.ForEachActorInRadius.body.ModifyResource]
+actor = "Actor"
+resource = "first_cell/famine"
+delta_source = "1"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/starvation"
+ordinal = 1
+[consequence_frame_writes.frame_write.ForEachActorInRadius]
+center_ref = "TargetSpatialRef"
+shape_id = "first_cell/here"
+shape_params_json = '{"ball_radius": 0}'
+predicate_source = "actor.stat('first_cell/energy') == 0 && actor.status('first_cell/starving') == false && actor.status('first_cell/dead') == false"
+[[consequence_frame_writes.frame_write.ForEachActorInRadius.body]]
+[consequence_frame_writes.frame_write.ForEachActorInRadius.body.ApplyStatus]
+condition_definition_id = "first_cell/starving"
+target_kind = "entity"
+target_ref = "Actor"
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/starvation/pool"
+description = "Empty cells here starve."
+dsl_function = "first_cell/starvation"
+subject_entity_key = "first_cell/scarcity"
+anchor_place_node_id = "first_cell/pool_graph/pool"
+frequency_ms = 24000
+next_fire_at_ms = 24000
+repeats_remaining = 1000000
+priority = 0
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/starvation/shaded_shallow"
+description = "Empty cells here starve."
+dsl_function = "first_cell/starvation"
+subject_entity_key = "first_cell/scarcity"
+anchor_place_node_id = "first_cell/pool_graph/shaded_shallow"
+frequency_ms = 24000
+next_fire_at_ms = 24000
+repeats_remaining = 1000000
+priority = 0
+
+[[autonomy_jobs]]
+bundle_id = "first_cell"
+job_id = "first_cell/starvation/warm_vent"
+description = "Empty cells here starve."
+dsl_function = "first_cell/starvation"
+subject_entity_key = "first_cell/scarcity"
+anchor_place_node_id = "first_cell/pool_graph/warm_vent"
+frequency_ms = 24000
+next_fire_at_ms = 24000
+repeats_remaining = 1000000
+priority = 0
+
+[[niche_definitions]]
+bundle_id = "first_cell"
+niche_id = "first_cell/remains"
+display_name = "Remains"
+description = "A dead cell that still holds food."
+provider = "actor"
+
+[[affordance_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/scavenge/affordance"
+display_name = "Scavenge"
+capability_id = "first_cell/absorb"
+niche_id = "first_cell/remains"
+outcome_template_id = "first_cell/scavenge/outcome"
+predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.status('first_cell/dead') && target.stat('first_cell/remains') > 0"
+range_m = 0.0
+
+[[outcome_templates]]
+bundle_id = "first_cell"
+outcome_template_id = "first_cell/scavenge/outcome"
+display_name = "Scavenge"
+manipulation_action_id = "first_cell/scavenge"
+outcome_expression_source = "1 == 1"
+
+[[action_definitions]]
+bundle_id = "first_cell"
+action_id = "first_cell/scavenge"
+display_name = "Scavenge"
+description = "Take one mouthful from a dead cell for one energy."
+required_capability = "first_cell/absorb"
+resolution_mode = "Deterministic"
+resolution_predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.status('first_cell/dead') && target.stat('first_cell/remains') > 0"
+on_success = "first_cell/scavenge/success"
+
+[[consequence_templates]]
+bundle_id = "first_cell"
+template_id = "first_cell/scavenge/success"
+description = "The remains shrink and the living cell gains one energy."
+effect_refs_csv = ""
+traces_json = "[]"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/scavenge/success"
+ordinal = 0
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "TargetActor"
+resource = "first_cell/remains"
+delta_source = "-1"
+
+[[consequence_frame_writes]]
+template_id = "first_cell/scavenge/success"
+ordinal = 1
+[consequence_frame_writes.frame_write.ModifyResource]
+actor = "Actor"
+resource = "first_cell/energy"
+delta_source = "1"
