@@ -456,9 +456,8 @@ with the first Cell, applying content and stepping the clock are refused. No ver
 up to this chapter changes another cell. Bask aimed at a neighbour in the heat still hurts only the
 cell that basks.
 
-Two cells can meet at the same food. Grazing holds the mat for the cell that
-grazed last. Until ten ticks have passed without another bite, the world refuses
-the other cell with `claim_contended`.
+Two cells can meet at the same food. Both can graze the mat on the same tick while
+mouthfuls remain. The last mouthful feeds only one of them.
 
 The [offline test](./tests/offline/will.test.js) plays the Second Cell with a
 fixed plan in a [small stand-in world](./tests/offline/pond.js) while the first

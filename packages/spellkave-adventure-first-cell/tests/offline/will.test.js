@@ -118,18 +118,20 @@ it("goes hungry like any cell when its player does nothing", () => {
   expect(water.things.get(second)).toMatchObject({ at: pool, state: { [energy]: 0 } });
 });
 
-it("shares the mat in turns of ten ticks", () => {
+it("lets both cells graze on the same tick while mouthfuls remain", () => {
   const water = start();
   for (const key of [first, second]) {
     water.act(key, "feed", key);
     expect(water.swim(key, shallow)).toBe("ok");
   }
+  water.step(4);
+  const stock = () => water.things.get(mat).state["first_cell/algae_stock"];
+  expect(stock()).toBe(3);
   expect(water.act(second, "graze", mat)).toBe("ok");
-  water.step(9);
-  expect(water.things.get(mat).state["first_cell/algae_stock"]).toBeGreaterThan(0);
-  expect(water.act(first, "graze", mat)).toBe("claimed");
-  water.step();
   expect(water.act(first, "graze", mat)).toBe("ok");
+  expect(water.act(second, "graze", mat)).toBe("ok");
+  expect(stock()).toBe(0);
+  expect(water.act(first, "graze", mat)).toBe("predicate");
 });
 
 it("replays the same life for the same seed and differs for another", () => {
