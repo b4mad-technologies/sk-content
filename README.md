@@ -15,6 +15,7 @@ third-party credits and source changes.
 | [Violet fleck](packages/spellkave-adventure-first-cell/README.md#sensing) | `packages/spellkave-adventure-first-cell/fixtures/violet-fleck.toml` | First Cell through Sensing |
 | [Harm and shelter](packages/spellkave-adventure-first-cell/README.md#harm-and-shelter) | `packages/spellkave-adventure-first-cell/fixtures/shelter.toml` | First Cell through Sensing |
 | [Time](packages/spellkave-adventure-first-cell/README.md#time) | `packages/spellkave-adventure-first-cell/fixtures/time.toml` | First Cell through Harm and shelter |
+| [A cell with its own will](packages/spellkave-adventure-first-cell/README.md#a-cell-with-its-own-will) | `packages/spellkave-adventure-first-cell/fixtures/will.toml` | First Cell through Time |
 | SRD | `packages/spellkave-srd-cc/fixtures/manifest.toml` | — |
 | Shared DM | `packages/spellkave-srd-cc/fixtures/dm/manifest.toml` | SRD |
 | Kavemouth | `packages/spellkave-adventure-kavemouth/fixtures/adventure.manifest.toml` | SRD, Shared DM |

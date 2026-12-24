@@ -1,0 +1,99 @@
+#:schema https://spellkave.dev/schema/world-manifest-1.0.0.json
+schema_version = "1.0.0"
+
+# A second seat. The body gets the abilities of the first Cell and nothing else:
+# no login, no role and no authority. Whoever claims the seat plays this cell.
+[[entities]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+kind = "player"
+name = "Second Cell"
+description = "Another small cell drifts in the pool, with an empty energy reserve of its own."
+place_node_id = "first_cell/pool_graph/pool"
+
+[[actors]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+name = "Second Cell"
+
+[[actor_spatial_locations]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+place_node_id = "first_cell/pool_graph/pool"
+selection_path = "manifest:first_cell/second_cell"
+
+[[entity_tag]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+tag = "srd.player_character"
+source = "manifest"
+
+[[entity_resource_bound]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+resource_definition_id = "first_cell/energy"
+min_value = 0
+max_value = 3
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+state_id = "first_cell/energy"
+source_template_id = ""
+value_int = 0
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+state_id = "first_cell/integrity"
+source_template_id = ""
+value_int = 4
+
+[[object_state]]
+bundle_id = "first_cell"
+entity_key = "first_cell/second_cell"
+state_id = "first_cell/protection"
+source_template_id = ""
+value_int = 0
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/feed"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/swim"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/absorb"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/smell"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/bask"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/coat"
+source = "manifest"
+
+[[actor_capabilities]]
+bundle_id = "first_cell"
+actor_entity_key = "first_cell/second_cell"
+capability_id = "first_cell/rest"
+source = "manifest"
