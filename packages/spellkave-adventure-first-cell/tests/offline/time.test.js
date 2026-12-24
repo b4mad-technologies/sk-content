@@ -143,6 +143,8 @@ it("lets a cell graze only with stock, room and no stun, and moves one unit", ()
   expect(condition.suppresses_capability_while_active).toContain(graze.required_capability);
   expect(delta.affordance_templates[0].range_m).toBe(0);
   expect(graze.on_failure).toBeUndefined();
+  // Otherwise one mouthful claims the shared mat for ten ticks.
+  expect(graze.non_steering).toBe(true);
   expect(writes(graze.on_success).map((row) => row.ModifyResource)).toEqual([
     { actor: "TargetActor", resource: algae, delta_source: "-1" },
     { actor: "Actor", resource: energy, delta_source: "1" },
