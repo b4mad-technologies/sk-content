@@ -379,6 +379,11 @@ cell and lets it eat again. The clock recognises a basking cell by
 `first_cell/stunned`, whatever caused that stun. Later chapters must use their
 own condition for other harm, or the clock would feed those cells too.
 
+**Do not edit the files of chapters 1 to 5**, not even a comment. The server
+refuses a file it has already applied only while the bytes are the same. An
+edited copy is accepted and can reset stored values. The
+[byte check](./tests/offline/applied-files.test.js) fails on any such edit.
+
 Jobs that change a cell or the mat must have a finite repeat count. The dusk
 and dawn jobs have none because they change places. One million
 repeats of the fastest job last 19 years at the default pace, or 115 days at
