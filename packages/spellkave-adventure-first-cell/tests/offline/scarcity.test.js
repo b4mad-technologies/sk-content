@@ -46,6 +46,16 @@ it("gives one particle to one cell only", () => {
   }
 });
 
+it("claims a target only where one cell should hold it", () => {
+  // The server claims the target of these verbs for ten ticks. A new verb needs
+  // a decision here: does it take or control its target, or share it?
+  const shared = ["graze", "scavenge"];
+  const held = ["absorb", "bask", "jostle"];
+  const aimed = world.action_definitions.filter((row) => !row.self_only);
+  expect(aimed.map((row) => row.action_id).sort()).toEqual([...shared, ...held].map(id).sort());
+  for (const row of aimed) expect(Boolean(row.non_steering), row.action_id).toBe(shared.map(id).includes(row.action_id));
+});
+
 it("rolls for both cells when one jostles and lets a tie go to the one that was pushed", () => {
   const { resolution_mode, resolution_predicate_source: roll } = delta.action_definitions.find((row) => row.action_id === id("jostle"));
   expect(resolution_mode).toBe("Stochastic");
@@ -175,6 +185,8 @@ it("turns a dead cell into two mouthfuls for the living", () => {
   for (const left of [1, 0]) {
     expect(water.act(second, "scavenge", first)).toBe("ok");
     expect(cell.state[remains]).toBe(left);
+    // A mouthful must not claim the remains, or no other cell could eat.
+    expect(cell.claim).toBeNull();
   }
   expect(other.state[energy]).toBe(3);
   water.step(4);

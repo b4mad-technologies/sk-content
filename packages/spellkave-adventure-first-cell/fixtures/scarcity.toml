@@ -432,6 +432,9 @@ required_capability = "first_cell/absorb"
 resolution_mode = "Deterministic"
 resolution_predicate_source = "actor.has_capability('first_cell/absorb') && actor.stat('first_cell/energy') < actor.resource_max('first_cell/energy') && target.status('first_cell/dead') && target.stat('first_cell/remains') > 0"
 on_success = "first_cell/scavenge/success"
+# The remains are shared, like the mat. Without this line each mouthful would
+# claim them for ten ticks and shut out every other cell.
+non_steering = true
 
 [[consequence_templates]]
 bundle_id = "first_cell"

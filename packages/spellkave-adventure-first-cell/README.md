@@ -506,7 +506,9 @@ out of the world. The second attempt is refused and changes nothing.
 **Jostle** pushes a rival in the same place. Both cells roll one die and add
 their energy. The higher total wins, and a tie goes to the cell that was pushed.
 The loser is jostled: it cannot absorb, graze, scavenge or jostle until it
-chooses **Steady**. That gives the winner time to eat.
+chooses **Steady**. That gives the winner time to eat. A push also claims the
+pushed cell for ten ticks. It can still act and push back, but no third cell can
+push it during that time.
 
 ```sh
 sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/jostle --target-ref "entity:$RIVAL_BODY_ID"
@@ -531,7 +533,8 @@ ends a stun, so the light cannot feed the dead. The body stays, because the
 clock cannot remove an entity and a playable body is protected. Its seat stays
 with its player.
 
-A dead cell holds two mouthfuls. **Scavenge** takes one for one energy:
+A dead cell holds two mouthfuls. **Scavenge** takes one for one energy. The
+remains are shared like the algae mat, so several cells can eat on the same tick:
 
 ```sh
 sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/scavenge --target-ref "entity:$DEAD_BODY_ID"
