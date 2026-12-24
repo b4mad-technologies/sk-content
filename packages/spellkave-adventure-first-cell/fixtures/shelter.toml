@@ -64,6 +64,8 @@ stacking_rule = "first_cell/single"
 remove_time_policy = "first_cell/independent"
 modifier_template_id = "first_cell/membrane/bonus"
 
+# Only Bask applies this stun. The Time chapter feeds any cell that carries it
+# in heat or daylight. Another source of harm must define its own condition.
 [[condition_definitions]]
 bundle_id = "first_cell"
 condition_definition_id = "first_cell/stunned"
