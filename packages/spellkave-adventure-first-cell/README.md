@@ -1,6 +1,6 @@
 ---
 title: "First Cell fixture"
-summary: "Rebuild First Life through chapter five, check the fresh world and play the Cell."
+summary: "Rebuild First Life through chapter six, check the fresh world and play the Cell."
 kind: guide
 audience: [author, developer, player]
 quality: unverified
@@ -9,12 +9,13 @@ tags: [content, fixture, validation]
 
 # First Cell
 
-## Build chapters 1 to 5 from scratch
+## Build chapters 1 to 6 from scratch
 
 Run this once from the repository root with Node 24, dependencies installed,
 and a released `sk` on PATH. Local provisioning needs the world-node plugin
 and its matching module assets configured. Use an unused port and a fresh
-node name. This sequence was exercised with CLI 0.7.8 and world-node 4.4.1.
+node name. Chapters 1 to 5 were exercised with CLI 0.7.8 and world-node 4.4.1.
+The rebuild with [Time](#time) has not run on a local node yet.
 
 ```sh
 name="first-life-$(date +%s)"
@@ -25,14 +26,14 @@ sk node start "$name" --backend local --port 29180 &&
 
 [The rebuild script](./author/rebuild.mjs) accepts a local publisher profile.
 It checks for tick zero, no authored entities and no bundles. It sends the
-base, visitor role, Shaded Shallow, Currents, Food particles, Sensing, Violet fleck
-and Harm and shelter in that order. Each file commits separately. If a step
+base, visitor role, Shaded Shallow, Currents, Food particles, Sensing, Violet fleck,
+Harm and shelter and Time in that order. Each file commits separately. If a step
 fails, inspect the partial world and start fresh with a new name. The script
 never resets a world. Stop the local node with `sk node stop "$name"` when
 finished. The visitor role alone enables no public access.
 
 A successful run ends with the Cell in the Pool, one unclaimed seat, six
-flecks, zero energy, four integrity and zero base protection. The script
+flecks, an algae mat, zero energy, four integrity and zero base protection. The script
 prints the following evidence.
 
 - Each successful delta receipt must match the SHA-256 of the entire input.
@@ -42,7 +43,7 @@ prints the following evidence.
   condition, entity, capability, niche and role definitions. Separate reads
   check the seat and the tick-zero values.
 - The script lists the kinds checked only by receipt. They include movement
-  defaults, the individual energy bound, trace kind, roll table, modifiers
+  defaults, the individual energy bound, clock jobs, daylight, trace kind, roll table, modifiers
   and outcome graph. The released readers also omit or change outcome
   booleans, the claim lock flag and action descriptions. A matching receipt
   proves acceptance of those inputs but cannot confirm their stored values.
@@ -344,6 +345,50 @@ A membrane subtracts one from each damage roll. Even a fully absorbed
 pulse stuns the Cell. The stored protection stays at zero because the
 membrane modifies the effective value. Check `self_summary` for one
 membrane. A second attempt to form it must fail.
+
+## Time
+
+Apply [Time](./fixtures/time.toml) once after Harm and shelter. It adds rows
+only. Nothing changes until the clock runs. One tick is 6,000 ms of fiction
+time. By default the server waits 300 real seconds between ticks.
+
+| The clock changes | When |
+| --- | --- |
+| Daylight in the Pool and Shaded Shallow | Six ticks of day, then six of night |
+| Energy of every cell, minus one down to zero | Every four ticks |
+| Algae on the mat in Shaded Shallow, plus one up to three | Every two ticks, by day |
+| Energy of a basking cell, plus one up to its limit | Every two ticks, at the vent always, in the shallow by day |
+
+**The clock never decides for a cell.** It changes values. It never moves a
+cell, eats for it, starts Bask or ends it. A cell that does nothing goes
+hungry beside a full mat.
+
+Swim to Shaded Shallow and take the mat's numeric ID from `sk scene` as
+`MAT_ID`. **Graze** takes one mouthful for one energy. It fails on a bare mat,
+with full energy, from another place and while stunned. Unlike a fleck, the
+mat stays and grows back. The clock cannot create flecks, so eaten flecks
+stay gone.
+
+```sh
+sk --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" manipulate --action-id first_cell/graze --target-ref "entity:$MAT_ID"
+```
+
+Bask now has a reward. It still hurts and stuns, but the stunned cell gains
+energy while it stays in the heat or the light. Rest ends the gain, repairs the
+cell and lets it eat again.
+
+Jobs that change a cell or the mat must have a finite repeat count. One million
+repeats of the fastest job last 19 years at the default pace, or 115 days at
+the shortest interval of five seconds per tick. The server refuses the same
+file a second time. An edited file is accepted, but it resets the counts, the
+job times and the stock of the mat.
+
+The jobs name each place. A new place needs its own hunger job. The unplaced
+Passing time entity is the responsible entity of the jobs and cannot act.
+
+The [offline test](./tests/offline/time.test.js) runs the authored jobs with
+a mock clock in the order the server documents. It proves the authored rules
+and their order, not a stored world.
 
 ## Optional public observation
 
