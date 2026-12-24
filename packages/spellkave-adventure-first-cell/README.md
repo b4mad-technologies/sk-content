@@ -477,8 +477,26 @@ Apply [Not enough for everyone](./fixtures/scarcity.toml) once after A cell with
 its own will. It gives both cells Jostle and adds famine and remains to each,
 both at zero.
 
-⚠️ From the next tick an idle cell can die. Death is final in this chapter. Make
-sure that the players know before you apply it to a world with a running clock.
+### Before this chapter reaches a lasting world
+
+⚠️ **This chapter kills cells whose players are away, and death is final.** The
+clock does not wait for a player. Do not apply it to a lasting world until the
+owner of that world has accepted these times:
+
+| Idle cell | Starving after | Dead after | Dead after, at 300 seconds per tick |
+| --- | --- | --- | --- |
+| Empty, chapter applied at tick 0 | 4 ticks | 28 ticks | About 2 hours 20 minutes |
+| Full (three energy), chapter applied at tick 0 | 16 ticks | 40 ticks | About 3 hours 20 minutes |
+| Empty, chapter applied after the clock has run | As little as 1 tick | As little as 22 ticks | About 1 hour 50 minutes |
+
+- **A late apply gives no grace.** The overdue starvation check runs on the next
+  tick, so a cell that is empty at that moment starves at once.
+- **One night away is enough.** Even a full cell does not last until morning.
+- **Nothing in this chapter revives a cell.** The dead body stays, and its seat
+  stays with its player.
+
+Tell the players first, and let them fill their cells before you apply it. The
+times come from the server source at release 4.6.2, run in its test harness.
 
 ### One particle, two cells
 
@@ -506,9 +524,7 @@ Every four ticks the clock looks for empty cells, before hunger takes its unit.
 | 28 | Famine reaches six and the cell dies |
 
 Any energy ends starvation at once and sets famine back to zero. A starving cell
-can still absorb, graze, bask or scavenge. In a world where the clock ran before
-this chapter arrived, the first check comes on the next tick, so a cell that is
-empty at that moment starves at once.
+can still absorb, graze, bask or scavenge.
 
 **A dead cell cannot act.** The dead condition suppresses every ability. It also
 ends a stun, so the light cannot feed the dead. The body stays, because the
