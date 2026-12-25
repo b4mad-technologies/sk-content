@@ -559,9 +559,9 @@ later ability must be added to the list that death suppresses. The
 that death leaves alive. It runs the authored rules, not a stored world.
 
 Before this chapter merged, it was also played on a local world. A fleck went to
-one cell only, a jostled cell lost its meal, an unfed cell starved and later
-died, and other cells scavenged the body. A fixed plan played the cells, not a
-model.
+one cell only, a jostled cell could not eat, an unfed cell starved and later
+died, and the other cell, and a third cell added for the test, scavenged the
+body. A fixed plan played the cells, not a model.
 
 ## Optional public observation
 
