@@ -162,20 +162,30 @@ play. The seat's `actor_id` is the claim identifier; its `entity_id` is the body
 identifier used by PLAYER tools. Do not substitute the authored key
 `first_cell/cell` or assume that these numeric IDs are equal.
 
-CLI 0.7.1 has no `sk` command to list or claim seats. `--actor` selects an
-already controlled body; it does not claim a seat or grant rights. The released
-guides `sk docs playable-seats` and `sk docs client/identity-and-seats --full`
-describe the separate seat read and claim contract. A seat client must confirm
-an embodied, unclaimed offer, claim its actor as `primary` using the player's
-identity, and read back that player's binding and controlled location. A second
-identity must be refused once the cell is held. Do not use author bindings or
-an owner profile to stand in for the separate player. This missing `sk` step
-prevents a complete CLI-only walkthrough here.
+CLI 0.10.0 has the seat commands. On a local world the owner creates the player
+and its seat binding in one step. `AUTHOR_PROFILE` is the local publisher
+profile, `world-<name>` after the rebuild. `seat held` confirms the body.
+`seat list` shows each offered seat with its `actor_id`, its `entity_id` and
+whether it is claimed:
 
-Once the player has that binding and a player connection profile, set
-`PLAYER_PROFILE` to its name and `CELL_BODY_ID` to the confirmed runtime body ID.
-These commands use flags checked against released help; their world results
-remain unverified:
+```sh
+sk player create "$PLAYER_PROFILE" --body first_cell/cell --operator-profile "$AUTHOR_PROFILE"
+sk --profile "$PLAYER_PROFILE" seat held
+sk --profile "$PLAYER_PROFILE" seat list
+```
+
+`--actor` selects an already controlled body; it does not claim a seat or grant
+rights. **A second identity is refused once the cell is held.** `sk seat claim`
+with the cell's `actor_id` from another player profile ended with exit 2 and
+`seat_claim_refused`, and both players kept their own seat. A signed-in player
+on a hosted world claims an offered seat with `sk seat claim <actor-id>`; a
+successful claim was not run for this guide. The released guides
+`sk docs playable-seats` and `sk docs client/identity-and-seats --full` describe
+the seat read and claim contract. Do not use author bindings or an owner profile
+to stand in for the separate player.
+
+Set `CELL_BODY_ID` to the `body_id` that `sk player create` prints. The commands
+below were run with CLI 0.10.0 on a local world on 2026-12-25:
 
 ```sh
 sk --format json --profile "$PLAYER_PROFILE" --actor "$CELL_BODY_ID" orient
@@ -198,8 +208,11 @@ again. Require a world refusal and energy still one, even if discovery no
 longer presents the action. CLI exit 2 denotes a world rejection; exit 1 is a
 usage or infrastructure error and cannot prove the rule. Keep the receipt and
 evaluation evidence: an unchanged clamped reserve alone does not prove refusal.
-No hosted claim, discovery, feeding result or independent reader pass is
-established by these offline checks.
+
+The local run showed the Pool, the Cell, energy zero and Feed Self, then
+`Energy: 0 → 1` and a stored energy of one. A second meal was rejected with exit
+2 and left the energy at one. No hosted claim, discovery or feeding result is
+established by a local run.
 
 ## Currents
 
@@ -411,18 +424,45 @@ Rules on the server use the row with the empty `bundle_id`. A client or tester
 who reads `spatial_environment_state` directly must do the same, or the water
 seems lit at night. The vent keeps only its seeded row, which is false.
 
-CLI 0.9.3 serves this kind neither through `sk get spatial_environment_state`
-nor through `sk query --kind spatial_environment_state`. Read the public
-`spatial_environment_state` with anonymous SQL. For energy and algae use
+From CLI 0.10.0 the live query picks the row in force. It lists one row per
+place, and a read of one row shows its value and who set it:
+
+```sh
+sk --live --profile "$AUTHOR_PROFILE" query --kind spatial_environment_state --source live
+sk --live --profile "$AUTHOR_PROFILE" query --kind spatial_environment_state --source live --refs none --id first_cell/pool_graph/pool::first_cell/daylight
+```
+
+Before the first dusk the Pool row has `value_bool` true and `set_by` `bundle`.
+From dusk on it has `set_by` `world`, and `updated_tick` names the tick of the
+last change. The vent row stays false with `set_by` `bundle`. A player profile
+reads the same list. With `--live`, `--source live` may be left out. Without
+`--live` the query is refused, with or without `--source live`, and so is
+`sk get spatial_environment_state`. CLI 0.9.3 has no such query; read the public
+`spatial_environment_state` with anonymous SQL there. For energy and algae use
 `sk get object_state` with the local publisher profile.
 
 ### What has been checked
 
 The run on 2026-12-24 stepped a local node to tick 14. Light changed at ticks
 6 and 12, the vent stayed dark, the algae grew from one to three and stopped,
-and the unclaimed Cell was neither moved nor changed. Hunger from a positive
-energy, Graze, the Bask reward and the pause in growth at night need a claimed
-seat and have not been exercised on a node.
+and the unclaimed Cell was neither moved nor changed.
+
+A second run on 2026-12-25 used CLI 0.10.0, world-node 4.6.3 and both cells with
+claimed seats, on a world that also held the two later chapters. `sk node step`
+took a local node from tick 1 to tick 14, one tick at a time.
+
+| Rule | What the run showed |
+| --- | --- |
+| Graze | A mouthful at tick 1 left the mat at zero and took the Cell from one energy to two. A mouthful at night, at tick 6, also worked. |
+| Growth by day | The mat grew by one at ticks 2, 4, 12 and 14. |
+| Pause at night | The mat did not grow at ticks 6, 8 and 10. |
+| Hunger from a positive energy | The grazing Cell lost one energy at ticks 4, 8 and 12. |
+| Bask reward | The Second Cell basked at the vent at tick 1. Its energy went from one to two at tick 2 and to three at tick 6, and stayed at three to tick 14. At tick 4 it stayed at two. |
+| Daylight | The Pool and Shaded Shallow turned dark at tick 6 and light again at tick 12. The vent stayed dark. |
+
+Not exercised on a node: the Bask reward in Shaded Shallow, Rest ending the gain,
+the refusals of Graze, two cells grazing on the same tick, and the server's own
+timer between ticks.
 
 The [offline test](./tests/offline/time.test.js) runs the authored jobs with
 a mock clock in the order the server documents. It proves the authored rules
