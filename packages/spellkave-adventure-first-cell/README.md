@@ -16,8 +16,7 @@ and a released `sk` on PATH. Local provisioning needs the world-node plugin
 and its matching module assets configured. Use an unused port and a fresh
 node name. Chapters 1 to 5 were exercised with CLI 0.7.8 and world-node 4.4.1.
 Chapters 1 to 7 were rebuilt with CLI 0.9.3 and world-node 4.6.2 on 2026-12-24.
-The rebuild with [Not enough for everyone](#not-enough-for-everyone) has not run
-on a local node yet.
+Chapters 1 to 8 were rebuilt with CLI 0.10.0 and world-node 4.6.3 on 2026-12-25.
 
 ```sh
 name="first-life-$(date +%s)"
@@ -441,18 +440,28 @@ play it. The world owner creates a separate player profile for the agent:
 ```sh
 sk player create "$AGENT_PROFILE" --body first_cell/second_cell --operator-profile "$AUTHOR_PROFILE"
 sk --profile "$AGENT_PROFILE" seat held
-sk agent player "$AGENT_PROFILE" --model "$MODEL" --headless --brief "$BRIEF" --transcript "$TRANSCRIPT"
+sk agent player "$AGENT_PROFILE" --model "$MODEL" --headless --brief "$BRIEF" --transcript "$TRANSCRIPT" --max-seconds 900 --max-turns 20
 ```
 
-`seat held` prints a `bodyId`. Pass that number to `--actor` as `CELL_BODY_ID` in
-the commands of this guide. The `actor_id` that `sk player create` prints names
-the seat, not the body. Do not pass it to `--actor`. `sk seat list` shows no body ID.
+From CLI 0.10.0, `sk player create` prints a `body_id` next to the `actor_id`.
+The `body_id` is the body. Pass that number to `--actor` as `CELL_BODY_ID` in the
+commands of this guide. `seat held` prints the same number as `bodyId`, and
+`sk seat list` shows it as the `entity_id` of the seat. An earlier CLI prints no
+`body_id`; read `bodyId` from `seat held` there.
+
+**The `actor_id` names the seat, not the body.** Do not pass it to `--actor`. The
+two numbers can differ. On the rebuild of 2026-12-25 the Second Cell had
+`actor_id` 2 and `body_id` 10, and `--actor 2` was refused with
+`actor_not_controlled`.
 
 Write the goal into the brief: read your energy, feed when it is empty, swim to
 Shaded Shallow, graze or absorb below three energy, then stop. `sk agent player`
-offers player tools only. CLI 0.9.3 has no option for a turn or cost limit, so
-name a small number of turns in the brief and stop the run from outside after a
-fixed time.
+offers player tools only. From CLI 0.10.0, `--max-seconds`, `--max-turns` and
+`--max-tokens` bound a headless run; `--max-tokens` needs `--max-turns`. Seconds
+are checked always, turns and tokens between turns. Name a small number of turns
+in the brief as well. An earlier CLI has no such option, so stop the run from
+outside after a fixed time. The limit flags are checked against released help,
+not in a run with a model.
 
 **The agent controls only its own cell.** This chapter contains no login, role or
 authority. The world checks each request against the seat of the sender. Acting
@@ -470,6 +479,10 @@ mouthfuls remain. The last mouthful feeds only one of them.
 The [offline test](./tests/offline/will.test.js) plays the Second Cell with a
 fixed plan in a [small stand-in world](./tests/offline/pond.js) while the first
 Cell does nothing. It proves the authored rules. It runs no model and no server.
+
+Before this chapter merged, it was also played on a local world. Both seats were
+claimed and the Second Cell acted for itself. A fixed plan played the cells, not
+a model.
 
 ## Not enough for everyone
 
@@ -544,6 +557,11 @@ A later place needs its own starvation job, as it needs its own hunger job. A
 later ability must be added to the list that death suppresses. The
 [offline test](./tests/offline/scarcity.test.js) fails when a cell has an ability
 that death leaves alive. It runs the authored rules, not a stored world.
+
+Before this chapter merged, it was also played on a local world. A fleck went to
+one cell only, a jostled cell could not eat, an unfed cell starved and later
+died, and the other cell, and a third cell added for the test, scavenged the
+body. A fixed plan played the cells, not a model.
 
 ## Optional public observation
 
