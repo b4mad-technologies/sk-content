@@ -435,8 +435,8 @@ sk --live --profile "$AUTHOR_PROFILE" query --kind spatial_environment_state --s
 Before the first dusk the Pool row has `value_bool` true and `set_by` `bundle`.
 From dusk on it has `set_by` `world`, and `updated_tick` names the tick of the
 last change. The vent row stays false with `set_by` `bundle`. A player profile
-reads the same list. `sk query --kind spatial_environment_state` without
-`--live` and `--source live` is refused, and so is
+reads the same list. With `--live`, `--source live` may be left out. Without
+`--live` the query is refused, with or without `--source live`, and so is
 `sk get spatial_environment_state`. CLI 0.9.3 has no such query; read the public
 `spatial_environment_state` with anonymous SQL there. For energy and algae use
 `sk get object_state` with the local publisher profile.
